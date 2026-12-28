@@ -1,6 +1,8 @@
 'use strict'
 // Name resolution against the rules corpus (SPEC "Corpus"): exact nameKey, then alias, then miss.
 // Lookups are batched and cached up front (`prefetch`), so the sheet assembly itself is synchronous.
+// One resolver serves a warm instance; each sheet takes a `request()` from it, which holds every name it
+// prefetched, so the bounded shared cache can never evict a name from under a request.
 //
 // Store contract (store.js for Firestore, test/memoryStore.js in tests):
 //   byNameKeys(keys[<=30]) -> [{id, data}]   entries whose nameKey is in keys
@@ -48,8 +50,17 @@ function createResolver({ store, cacheMax = DEFAULT_CACHE_MAX }) {
     while (cache.size > cacheMax) cache.delete(cache.keys().next().value)
   }
 
-  async function fetchKeys(keys) {
-    const wanted = [...new Set(keys)].filter((k) => k && !cache.has(k))
+  /** Puts every key's lookup into `held`, from the shared cache or the store. */
+  async function fetchKeys(keys, held) {
+    const wanted = []
+    for (const k of new Set(keys)) {
+      if (!k || held.has(k)) continue
+      const cached = cache.get(k)
+      if (cached) {
+        held.set(k, cached)
+        remember(k, cached)
+      } else wanted.push(k)
+    }
     if (!wanted.length) return
     const chunks = []
     for (let i = 0; i < wanted.length; i += CHUNK) chunks.push(wanted.slice(i, i + CHUNK))
@@ -64,7 +75,11 @@ function createResolver({ store, cacheMax = DEFAULT_CACHE_MAX }) {
       const aliasDocs = (await Promise.all(aChunks.map((c) => store.byAliases(c)))).flat()
       for (const d of aliasDocs) for (const a of d.data.aliases || []) if (alias.has(a)) alias.get(a).push(d)
     }
-    for (const k of wanted) remember(k, { exact: exact.get(k), alias: alias.has(k) ? alias.get(k) : null })
+    for (const k of wanted) {
+      const value = { exact: exact.get(k), alias: alias.has(k) ? alias.get(k) : null }
+      held.set(k, value)
+      remember(k, value)
+    }
   }
 
   function pick(candidates, types) {
@@ -83,58 +98,66 @@ function createResolver({ store, cacheMax = DEFAULT_CACHE_MAX }) {
     })[0]
   }
 
-  /** @returns {{entry: {id, data}, via: 'exact'|'alias'} | null} */
-  function resolve(name, types) {
-    const hit = cache.get(nameKey(name))
-    if (!hit) return null
-    if (hit.exact.length) return { entry: pick(hit.exact, types), via: 'exact' }
-    if (hit.alias && hit.alias.length) return { entry: pick(hit.alias, types), via: 'alias' }
-    return null
-  }
-
-  function genericFor(family, rank, itemTypes) {
-    for (const n of genericItemNames(family, rank)) {
-      const hit = resolve(n, itemTypes)
-      if (hit) return hit
-    }
-    return null
-  }
-
-  /** Items: exact or alias first, then `Scroll|Wand of <Spell>` through the spell and the generic item. */
-  function resolveItem(name, types) {
-    const direct = resolve(name, types)
-    if (direct) return direct
-    const sw = parseScrollOrWand(name)
-    if (!sw) return null
-    const spell = resolve(sw.spell, ['spell'])
-    if (!spell || spell.entry.data.type !== 'spell') return null
-    const rank = sw.rank !== null ? sw.rank : spell.entry.data.spell && spell.entry.data.spell.rank != null ? spell.entry.data.spell.rank : spell.entry.data.level || 1
-    const generic = genericFor(sw.family, rank, types)
-    if (!generic) return null
-    return { entry: generic.entry, via: generic.via, linked: { name: spell.entry.data.name, rank, entry: spell.entry } }
-  }
-
-  /** @param {{name: string}[]} requests */
-  async function prefetch(requests) {
-    const names = requests.map((r) => r.name).filter(Boolean)
-    const sw = names.map(parseScrollOrWand).filter(Boolean)
-    await fetchKeys([...names, ...sw.map((s) => s.spell)].map(nameKey))
-    const generics = []
-    for (const s of sw) {
-      const spell = resolve(s.spell, ['spell'])
-      if (!spell || spell.entry.data.type !== 'spell') continue
-      const rank = s.rank !== null ? s.rank : spell.entry.data.spell && spell.entry.data.spell.rank != null ? spell.entry.data.spell.rank : spell.entry.data.level || 1
-      generics.push(...genericItemNames(s.family, rank))
-    }
-    await fetchKeys(generics.map(nameKey))
-  }
-
   async function corpusSha() {
     const meta = await store.meta()
     return (meta && meta.sha) || 'unknown'
   }
 
-  return { prefetch, resolve, resolveItem, corpusSha, cacheSize: () => cache.size }
+  /** The lookups of one sheet request; `resolve` and `resolveItem` answer for the names it prefetched. */
+  function request() {
+    // nameKey -> the cache value, kept for the life of the request
+    const held = new Map()
+
+    /** @returns {{entry: {id, data}, via: 'exact'|'alias'} | null} */
+    function resolve(name, types) {
+      const hit = held.get(nameKey(name))
+      if (!hit) return null
+      if (hit.exact.length) return { entry: pick(hit.exact, types), via: 'exact' }
+      if (hit.alias && hit.alias.length) return { entry: pick(hit.alias, types), via: 'alias' }
+      return null
+    }
+
+    function genericFor(family, rank, itemTypes) {
+      for (const n of genericItemNames(family, rank)) {
+        const hit = resolve(n, itemTypes)
+        if (hit) return hit
+      }
+      return null
+    }
+
+    /** Items: exact or alias first, then `Scroll|Wand of <Spell>` through the spell and the generic item. */
+    function resolveItem(name, types) {
+      const direct = resolve(name, types)
+      if (direct) return direct
+      const sw = parseScrollOrWand(name)
+      if (!sw) return null
+      const spell = resolve(sw.spell, ['spell'])
+      if (!spell || spell.entry.data.type !== 'spell') return null
+      const rank = sw.rank !== null ? sw.rank : spell.entry.data.spell && spell.entry.data.spell.rank != null ? spell.entry.data.spell.rank : spell.entry.data.level || 1
+      const generic = genericFor(sw.family, rank, types)
+      if (!generic) return null
+      return { entry: generic.entry, via: generic.via, linked: { name: spell.entry.data.name, rank, entry: spell.entry } }
+    }
+
+    /** @param {{name: string}[]} requests */
+    async function prefetch(requests) {
+      const names = requests.map((r) => r.name).filter(Boolean)
+      const sw = names.map(parseScrollOrWand).filter(Boolean)
+      await fetchKeys([...names, ...sw.map((s) => s.spell)].map(nameKey), held)
+      const generics = []
+      for (const s of sw) {
+        const spell = resolve(s.spell, ['spell'])
+        if (!spell || spell.entry.data.type !== 'spell') continue
+        const rank = s.rank !== null ? s.rank : spell.entry.data.spell && spell.entry.data.spell.rank != null ? spell.entry.data.spell.rank : spell.entry.data.level || 1
+        generics.push(...genericItemNames(s.family, rank))
+      }
+      await fetchKeys(generics.map(nameKey), held)
+    }
+
+    return { prefetch, resolve, resolveItem, corpusSha }
+  }
+
+  return { request, cacheSize: () => cache.size }
 }
 
 module.exports = { createResolver, parseScrollOrWand, genericItemNames, ordinal }

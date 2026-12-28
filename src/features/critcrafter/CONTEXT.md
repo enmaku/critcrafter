@@ -52,6 +52,12 @@ A number the user adds to one stat of an **Editor character** (a weapon's attack
 
 _Avoid_: "Override" (it adds to the computed number, never replaces it); "buff" (Pathbuilder's term).
 
+### GM award
+
+Planned for the **Desktop editor** ([table parity map](https://github.com/enmaku/critcrafter/issues/5)): something the GM hands a character beyond what the rules give, with a note saying why. It can grant an extra cantrip or spell, a feat, a trained skill or Lore, or a language, and is filled by a real choice from the rules content.
+
+_Avoid_: **Custom modifier** (that adds a number to a stat); "awarded feat" for the whole idea (Pathbuilder's term, which also covers feats the rules grant).
+
 ### Dormant pick
 
 A pick kept on an **Editor character** while the variant rule that gave its slot is off (a Free Archetype feat, say), along with whatever it grants. Not counted, and used again when the rule is turned back on. Runes beyond an item's slots are dormant in the same sense.

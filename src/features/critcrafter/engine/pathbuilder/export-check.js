@@ -302,19 +302,17 @@ function sheetItems(sheet, session, exported) {
   } else if (!sources.length && (focusAtk !== null || focusDc !== null)) {
     add('focus-missing-engine', 'focus', { attack: focusAtk, dc: focusDc }, null)
   }
-  // #688: one attack and DC for the whole focus block, though each tradition has its own.
-  const blocks = []
+  // Each focus spell shows the numbers of the tradition entry it is listed under. Unassigned is no tradition.
   for (const [tradition, byAbility] of Object.entries(exported.build.focus || {})) {
+    if (tradition === 'Unassigned') continue
     for (const [ability, block] of Object.entries(byAbility || {})) {
-      const bonus = (Number(block?.abilityBonus) || 0) + (Number(block?.proficiency) || 0) + ((Number(block?.proficiency) || 0) > 0 ? exported.build.level : 0) + (Number(block?.itemBonus) || 0)
-      blocks.push({ tradition, ability, attack: bonus, dc: 10 + bonus, spells: [...(block?.focusCantrips || []), ...(block?.focusSpells || [])] })
-    }
-  }
-  const best = blocks.reduce((a, b) => (!a || b.attack > a.attack ? b : a), null)
-  if (blocks.length > 1) {
-    for (const block of blocks) {
-      if (!block.spells.length || block.attack === best.attack) continue
-      add('focus-second-tradition', `${block.tradition}/${block.ability}`, { attack: focusAtk, dc: focusDc }, { attack: block.attack, dc: block.dc }, { spells: block.spells })
+      const spells = [...(block?.focusCantrips || []), ...(block?.focusSpells || [])]
+      if (!spells.length) continue
+      const bonus = (Number(block.abilityBonus) || 0) + (Number(block.proficiency) || 0) + ((Number(block.proficiency) || 0) > 0 ? exported.build.level : 0) + (Number(block.itemBonus) || 0)
+      const group = focus?.groups?.find((g) => g.tradition === tradition && [...g.cantrips, ...g.spells].some((s) => s.name === spells[0]))
+      const shown = group ? { attack: group.attack.value, dc: group.dc.value } : { attack: focusAtk, dc: focusDc }
+      if (shown.attack === bonus && shown.dc === 10 + bonus) continue
+      add('focus-second-tradition', `${tradition}/${ability}`, shown, { attack: bonus, dc: 10 + bonus }, { spells })
     }
   }
   const strikes = Object.entries(stats).filter(([key]) => key.startsWith('strike:')).map(([key, stat]) => ({
@@ -442,7 +440,6 @@ function reasonFor(item, context) {
 }
 
 function sheetReason(item, context) {
-  if (item.kind === 'focus-second-tradition') return 'sheet-focus-688'
   if (item.kind === 'caster-missing-engine') {
     const name = item.name || ''
     if (name === 'Eidolon') return 'eidolon-innate'
@@ -545,9 +542,6 @@ const REASONS = {
   },
   'sheet-abp-679': {
     citation: 'Issue #679 (open 2026-12-26): Pathfinder GM Core, Automatic Bonus Progression (p. 83) makes a potency bonus to saves, Perception and skills; the sheet function drops "Potency Bonus" from build.mods, so its numbers are lower. Remove this reason and its entries when #679 is fixed.',
-  },
-  'sheet-focus-688': {
-    citation: 'Issue #688 (open 2026-12-26): Pathfinder Player Core, Focus Spells: each focus spell uses the attack and DC of the tradition that grants it; the sheet function uses one entry for the whole focus block. Remove this reason and its entries when #688 is fixed.',
   },
   'sheet-kept-content': {
     citation: 'Spec #714 content boundary and #800/#801: Pathbuilder content the rules bundle does not model is kept by name (Unsupported); the sheet function reads the name and shows a number the engine does not compute.',

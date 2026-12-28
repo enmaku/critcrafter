@@ -224,6 +224,26 @@ test('spells: casters with slots, rank groups, merged duplicates, focus and ritu
   assertValidSheet(sheet)
 })
 
+test('spells: focus spells of two traditions are grouped, each group with its own attack and DC', async () => {
+  const build = syntheticBuild({
+    level: 9,
+    focusPoints: 2,
+    focus: {
+      arcane: { int: { abilityBonus: 4, proficiency: 4, itemBonus: 0, focusCantrips: [], focusSpells: ['Dimensional Assault'] } },
+      occult: { int: { abilityBonus: 4, proficiency: 2, itemBonus: 0, focusCantrips: ['Imaginary Weapon'], focusSpells: [] } },
+    },
+  })
+  const sheet = await sheetFor(build, [spellDoc('Dimensional Assault', 1), spellDoc('Imaginary Weapon', 0)])
+  const { focus } = sheet.spells
+  const [arcane, occult] = focus.groups
+  assert.deepEqual([arcane.tradition, arcane.attack.value, arcane.dc.value], ['arcane', 17, 27])
+  assert.deepEqual([occult.tradition, occult.attack.value, occult.dc.value], ['occult', 15, 25])
+  assert.deepEqual(arcane.spells, focus.spells)
+  assert.deepEqual(arcane.cantrips, [])
+  assert.deepEqual(occult.cantrips, focus.cantrips)
+  assertValidSheet(sheet)
+})
+
 test('no casters, focus or rituals leaves the spells section empty for the viewer to hide', async () => {
   const sheet = await sheetFor(syntheticBuild(), [])
   assert.deepEqual(sheet.spells, { casters: [], focus: null, rituals: [] })

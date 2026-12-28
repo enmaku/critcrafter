@@ -278,9 +278,6 @@
       "outside-boundary": [
         "roundtrip .spellCasters.{\"name\":\"Magus\",\"magicTradition\":\"arcane\",\"spellcastingType\":\"prepared\",\"ability\":\"int\",\"innate\":false,\"spells\":[\"Blazing Bolt\",\"Blur\",\"Brine Dragon Bile\",\"Bullhorn\",\"Charm\",\"Cozy Cabin\",\"Create Food\",\"Create Water\",\"Darkvision\",\"Detect Magic\",\"Draw the Lightning\",\"Electric Arc\",\"Gecko Grip\",\"Gentle Landing\",\"Gouging Claw\",\"Illusory Object\",\"Mercurial Stride\",\"Message\",\"Plasma Whirl\",\"Prestidigitation\",\"Radiant Globe\",\"Shared Invisibility\",\"Shielded Arm\",\"Sure Strike\",\"Tailwind\",\"Tangle Vine\",\"Telekinetic Hand\",\"Thunderstrike\",\"Time Jump\",\"Translocate\",\"Unfettered Movement\",\"Wall of Stone\",\"Warping Pull\",\"Water Breathing\"],\"prepared\":[\"Blur\",\"Bullhorn\",\"Create Water\",\"Draw the Lightning\",\"Electric Arc\",\"Gecko Grip\",\"Gentle Landing\",\"Illusory Object\",\"Mercurial Stride\",\"Message\",\"Prestidigitation\",\"Radiant Globe\",\"Shared Invisibility\",\"Sure Strike\",\"Telekinetic Hand\",\"Wall of Stone\"]} 1/null"
       ],
-      "sheet-focus-688": [
-        "sheet focus-second-tradition occult/int {\"attack\":16,\"dc\":26}/{\"attack\":15,\"dc\":25}"
-      ],
       "spell-kept": [
         "roundtrip .focus.occult/int.{\"cantrips\":[\"Imaginary Weapon\",\"Shield (Archetype)\"],\"spells\":[]} 1/null"
       ],
@@ -5480,9 +5477,6 @@
       ],
       "raised-by-belief": [
         "roundtrip .feats.[\"Student of the Canon\",null] 1/null"
-      ],
-      "sheet-focus-688": [
-        "sheet focus-second-tradition Unassigned/General {\"attack\":20,\"dc\":30}/{\"attack\":0,\"dc\":10}"
       ],
       "unsupported-content": [
         "roundtrip .lores.None 1/null"

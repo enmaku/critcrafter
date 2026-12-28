@@ -258,9 +258,7 @@ function roundTripItems(original, exported, context) {
   }))
 }
 
-const statLabel = (key) => (key === 'perception' ? 'Perception' : key.startsWith('save:') ? capital(key.slice(5)) : null)
-
-/** The sheet function's numbers against the engine's, plus the two open sheet bugs. */
+/** The sheet function's numbers against the engine's, plus the open sheet bug. */
 function sheetItems(sheet, session, exported) {
   const stats = session.view.sheet.stats
   const out = []
@@ -388,7 +386,7 @@ function reasonFor(item, context) {
   const path = item.path
   const names = reportNames(report)
   const name = contentName(item.content)
-  // The two open sheet bugs and the engine's own rules differences have their own reasons.
+  // The open sheet bug and the engine's own rules differences have their own reasons.
   if (path.startsWith('.identity.dualClass')) return 'dual-class'
   if (path.startsWith('.identity')) return acceptedReason(file, name) || (names.unsupported.has(nameKey(name)) ? 'unsupported-content' : 'pathbuilder-name')
   if (path.startsWith('.feats')) {
@@ -449,13 +447,6 @@ function sheetReason(item, context) {
   }
   if (item.kind === 'focus-missing-engine') return 'sheet-kept-content'
   if (item.kind === 'weapon-missing-engine') return 'sheet-kept-content'
-  // #679: a "Potency Bonus" in the file the sheet function drops.
-  const skillLabel = () => item.key.replace(/^(.*) Lore$/, 'Lore: $1')
-  const label = item.kind === 'save' ? capital(item.key) : item.kind === 'perception' ? 'Perception' : item.kind === 'skill' ? skillLabel() : statLabel(item.key)
-  if (label) {
-    const potency = Number((context.exported.build.mods || {})[label]?.['Potency Bonus']) || 0
-    if (potency && Number(item.engine) - Number(item.sheet) === potency) return 'sheet-abp-679'
-  }
   if (item.kind === 'skill' || item.kind === 'save' || item.kind === 'perception' || item.kind === 'class-dc' || item.kind === 'hp' || item.kind === 'speed' || item.kind === 'ability') {
     const key = item.kind === 'skill' ? `skill:${skillId(item.key)}` : item.kind === 'save' ? `save:${item.key}` : item.kind
     const reason = numberReason(context.file, key, item.engine)
@@ -539,9 +530,6 @@ function assertNoFailures(failures) {
 const REASONS = {
   'eidolon-innate': {
     citation: 'Pathfinder Impossible Magic, Summoner Evolution Feats (innate spells): the eidolon\'s spells are read onto its card, not as a caster of the character, and written back as Pathbuilder\'s Eidolon caster without what no feat has room for (#1048).',
-  },
-  'sheet-abp-679': {
-    citation: 'Issue #679 (open 2026-12-26): Pathfinder GM Core, Automatic Bonus Progression (p. 83) makes a potency bonus to saves, Perception and skills; the sheet function drops "Potency Bonus" from build.mods, so its numbers are lower. Remove this reason and its entries when #679 is fixed.',
   },
   'sheet-kept-content': {
     citation: 'Spec #714 content boundary and #800/#801: Pathbuilder content the rules bundle does not model is kept by name (Unsupported); the sheet function reads the name and shows a number the engine does not compute.',

@@ -5425,14 +5425,6 @@
         "roundtrip .feats.[\"Acrobat Dedication\",null] 1/null",
         "roundtrip .feats.[\"Kip Up\",null] 1/null"
       ],
-      "sheet-abp-679": [
-        "sheet skill Arcana 19/20",
-        "sheet skill Undead Lore 19/21",
-        "sheet perception perception 15/16",
-        "sheet save fortitude 16/17",
-        "sheet save reflex 16/17",
-        "sheet save will 15/16"
-      ],
       "sheet-kept-content": [
         "sheet caster-missing-engine Arcane Sense:attack 13/null",
         "sheet caster-missing-engine Arcane Sense:dc 23/null"

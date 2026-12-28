@@ -4,6 +4,7 @@
 const { deriveStats } = require('./derived')
 const { CORE_SKILLS } = require('./derived/skills')
 const { nameKey } = require('./nameKey')
+const { variantSuffixes } = require('./variants')
 const { buildPets } = require('./pets')
 const { bardingNames } = require('./pets/animalCompanion')
 const {
@@ -438,7 +439,7 @@ function assembleSheet(build, { resolver, corpusSha, now = () => new Date(), pet
 
 /** Prefetch everything the assembly needs, then assemble. */
 async function buildSheetFor(build, { resolver: shared, now, petAnswers }) {
-  const resolver = shared.request()
+  const resolver = shared.request({ suffixes: variantSuffixes(build) })
   await resolver.prefetch(collectRequests(build))
   await resolver.prefetch(collectEmbeddedRequests(build, resolver))
   return assembleSheet(build, { resolver, corpusSha: await resolver.corpusSha(), now, petAnswers })

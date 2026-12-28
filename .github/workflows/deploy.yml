@@ -28,8 +28,8 @@ jobs:
       # Vite inlines VITE_* at build time (public web-app settings).
       - name: Install and build
         env:
-          # `/critcrafter/` for the github.io project URL; set the variable to `/` once the custom domain is live.
-          GH_PAGES_BASE: ${{ vars.GH_PAGES_BASE || '/critcrafter/' }}
+          # Served at the root of https://critcrafter.com.
+          GH_PAGES_BASE: /
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_DATABASE_URL: ${{ secrets.VITE_FIREBASE_DATABASE_URL }}

@@ -1,6 +1,6 @@
 # CritCrafter
 
-A desktop character builder for Pathfinder 2e (remaster). Vue 3 and Quasar 2, published to GitHub Pages by
+A desktop character builder for Pathfinder 2e (remaster). Vue 3 and Quasar 2, published at <https://critcrafter.com> by
 `.github/workflows/deploy.yml`.
 
 ## Develop

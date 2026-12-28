@@ -8,6 +8,9 @@ import { realpathSync } from 'node:fs'
 /** Public path for assets/router. CI sets `GH_PAGES_BASE` (root `/` for custom domain; `/<repo>/` only for github.io without a custom domain). */
 const pagesBase = process.env.GH_PAGES_BASE || '/'
 
+/** Cloudflare Web Analytics token. CI sets it from the repo variable CF_BEACON_TOKEN; unset = no beacon. */
+const cfBeaconToken = process.env.CF_BEACON_TOKEN || ''
+
 export default defineConfig((/* ctx */) => {
   return {
     // https://v2.quasar.dev/quasar-cli-vite/prefetch-feature
@@ -16,6 +19,8 @@ export default defineConfig((/* ctx */) => {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
+    htmlVariables: { cfBeaconToken },
+
     boot: [],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#css

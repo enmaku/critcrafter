@@ -48,6 +48,7 @@ import { LIBRARY_PATH } from '../critcrafter/editor/library/paths.js'
         <h2 class="text-h6 q-mb-xs">Other companies involved</h2>
         <ul>
           <li><b>GitHub Pages</b> serves the site.</li>
+          <li><b>Cloudflare Web Analytics</b> counts page visits, without cookies.</li>
           <li><b>Google</b> provides Firebase (sign-in, database and server functions) and the fonts.</li>
         </ul>
 

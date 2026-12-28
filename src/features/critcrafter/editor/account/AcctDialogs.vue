@@ -56,7 +56,7 @@ async function delAccount() {
   <q-dialog aria-label="Delete account" :model-value="kind === 'delAccount'" :persistent="busy === 'delete'" @update:model-value="close"><q-card v-if="acct.user" class="tt-dialog-card" style="width:480px">
     <q-card-section class="text-h6">Delete your account?</q-card-section>
     <q-card-section class="q-pt-none">This account is shared by every project on this site. Deleting it deletes, for good:
-      <ul class="q-my-sm"><li>{{ deleteAccountChars(cloudChars.length) }}</li><li>Everything in Time Tracker, including shared invoices</li><li>Everything in Game Manager</li></ul>
+      <ul class="q-my-sm"><li>{{ deleteAccountChars(cloudChars.length) }}</li></ul>
       Characters saved in this browser stay.
       <q-banner v-if="err" role="alert" dense rounded class="bg-negative text-white q-mt-md">{{ err }}</q-banner>
       <div class="q-mt-md"><q-btn v-if="google" outline no-caps :disable="reauthed || !!busy" :loading="busy === 'google'" :icon="reauthed ? 'check' : 'img:https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg'" :label="reauthed ? 'Confirmed with Google' : 'Confirm with Google'" @click="withGoogle" /><q-input v-else v-model="pw" data-protonpass-ignore="true" data-1p-ignore data-lpignore="true" dense outlined type="password" label="Your password" autocomplete="current-password" :disable="!!busy" @keyup.enter="delAccount" /></div>

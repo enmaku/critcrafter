@@ -35,5 +35,13 @@
   </head>
   <body>
     <!-- quasar:entry-point -->
+    <% if (cfBeaconToken) { %>
+    <!-- Cloudflare Web Analytics (token injected at build time from CF_BEACON_TOKEN) -->
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "<%= cfBeaconToken %>"}'
+    ></script>
+    <% } %>
   </body>
 </html>

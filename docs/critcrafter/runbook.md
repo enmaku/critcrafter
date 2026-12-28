@@ -2,7 +2,7 @@
 
 Operating the rules corpus and the `critcrafterSheet` function. Decisions are in [SPEC.md](SPEC.md) (Corpus, Function boundary, Ops and tests); this file is the procedure.
 
-Firebase project: `enmaku-portfolio-site` (`.firebaserc`). Region `us-central1`. Firestore emulator port `8080`, Functions emulator port `5001` (`firebase.json`).
+Firebase project: `critcrafter` (`.firebaserc`). Region `us-central1`. Firestore emulator port `8080`, Functions emulator port `5001` (`firebase.json`).
 
 > **Status:** the ingest script (`scripts/critcrafter-ingest.mjs`, `npm run critcrafter:ingest`) and the `critcrafterSheet` function (`functions/critcrafter/`) are implemented and rehearsed against the emulators; this runbook matches their real flags and log fields. Where this runbook and the code disagree, fix whichever is wrong and keep them in step.
 
@@ -140,7 +140,7 @@ Not part of the ingest and never run in CI. The pet base tables under `functions
 
 ## Monitoring
 
-Monitoring is the function's structured logs plus two saved queries in Logs Explorer (Google Cloud console, project `enmaku-portfolio-site`). There are no dashboards or alert policies.
+Monitoring is the function's structured logs plus two saved queries in Logs Explorer (Google Cloud console, project `critcrafter`). There are no dashboards or alert policies.
 
 The function writes one structured entry per request, with **only** these fields, never the body, names, item names, `warnings[].detail` or the Pathbuilder id:
 
@@ -190,7 +190,7 @@ To count a code per corpus SHA, add a field filter (for example `AND jsonPayload
 SELECT JSON_VALUE(json_payload.corpusSha) AS corpus_sha,
        COUNT(*) AS requests,
        SUM(CAST(JSON_VALUE(json_payload.warningCounts.name_unmatched) AS INT64)) AS name_unmatched
-FROM `enmaku-portfolio-site.global._Default._AllLogs`
+FROM `critcrafter.global._Default._AllLogs`
 WHERE JSON_VALUE(json_payload.message) = 'critcrafter.sheet'
 GROUP BY corpus_sha
 ORDER BY MAX(timestamp) DESC

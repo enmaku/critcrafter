@@ -20,9 +20,14 @@ npm run build          # dist/spa
 
 ## Backend
 
-CritCrafter uses the Firebase project of [portfolio-site](https://github.com/enmaku/portfolio-site), which also serves
-other apps. Cloud Functions and `firestore.rules` are **deployed from that repo only**. The copies here are for the
-emulators; keep them in step, and never deploy from this repo.
+CritCrafter has its own Firebase project, `critcrafter`. Its Cloud Functions, `firestore.rules` and sign-in providers
+are deployed from this repo:
+
+```bash
+firebase deploy --only functions,firestore,auth
+```
+
+Pushing to `main` deploys the site only, not the backend.
 
 ## Licences
 

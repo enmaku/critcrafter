@@ -38,6 +38,6 @@ async function submit() {
       <q-btn v-if="mode === 'in'" flat dense no-caps label="Create account" @click="mode = 'up'" /><q-btn v-else flat dense no-caps label="Back to sign in" @click="mode = 'in'" />
       <q-btn v-if="mode === 'in'" flat dense no-caps color="grey-5" label="Forgot password?" @click="mode = 'reset'" />
     </div>
-    <div class="text-caption text-grey-5">One account for CritCrafter, Time Tracker and Game Manager. <router-link class="text-light-blue-3" :to="PRIVACY_PATH" target="_blank">Privacy</router-link></div>
+    <div class="text-caption text-grey-5"><router-link class="text-light-blue-3" :to="PRIVACY_PATH" target="_blank">Privacy</router-link></div>
   </q-form>
 </template>

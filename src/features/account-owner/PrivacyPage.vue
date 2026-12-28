@@ -15,7 +15,7 @@ import { LIBRARY_PATH } from '../critcrafter/editor/library/paths.js'
     </q-header>
     <q-page-container>
       <q-page class="q-pa-lg q-mx-auto" style="max-width:860px">
-        <p>This page covers the CritCrafter character editor. Its account is shared with the Time Tracker and Game Manager apps at <a class="text-light-blue-3" href="https://focusdisorder.com/privacy">focusdisorder.com</a>, which have their own privacy page.</p>
+        <p>This page covers the CritCrafter character editor.</p>
 
         <h2 class="text-h6 q-mb-xs">Stored in your browser</h2>
         <p>This stays on your device. It is kept until you delete it or clear this site's data in your browser.</p>
@@ -48,18 +48,17 @@ import { LIBRARY_PATH } from '../critcrafter/editor/library/paths.js'
         <h2 class="text-h6 q-mb-xs">Other companies involved</h2>
         <ul>
           <li><b>GitHub Pages</b> serves the site.</li>
+          <li><b>Cloudflare Web Analytics</b> counts page visits, without cookies.</li>
           <li><b>Google</b> provides Firebase (sign-in, database and server functions) and the fonts.</li>
         </ul>
 
         <h2 class="text-h6 q-mb-xs">Deleting your cloud characters</h2>
-        <p>In the <router-link class="text-light-blue-3" :to="LIBRARY_PATH">CritCrafter editor</router-link>, sign in, open the account menu, choose <b>Account…</b>, then <b>Delete my cloud characters</b>. This deletes every cloud character with its table state and viewer link. Your account, your browser characters, and any Time Tracker and Game Manager data stay. To delete one character, delete it in the library.</p>
+        <p>In the <router-link class="text-light-blue-3" :to="LIBRARY_PATH">CritCrafter editor</router-link>, sign in, open the account menu, choose <b>Account…</b>, then <b>Delete my cloud characters</b>. This deletes every cloud character with its table state and viewer link. Your account, your browser characters stay. To delete one character, delete it in the library.</p>
 
         <h2 class="text-h6 q-mb-xs">Deleting your account</h2>
-        <p>In the same <b>Account…</b> window, choose <b>Delete my account</b> and confirm with Google or your password. This works for Time Tracker and Game Manager users too. It deletes, for good:</p>
+        <p>In the same <b>Account…</b> window, choose <b>Delete my account</b> and confirm with Google or your password. It deletes, for good:</p>
         <ul>
           <li>your CritCrafter cloud characters, their table state and viewer links;</li>
-          <li>everything in Time Tracker, including client invoice links;</li>
-          <li>everything in Game Manager;</li>
           <li>the account itself.</li>
         </ul>
         <p>If it stops partway, try again to finish.</p>

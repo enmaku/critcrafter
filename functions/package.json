@@ -1,6 +1,6 @@
 {
-  "name": "portfolio-site-functions",
-  "description": "Firebase Cloud Functions for portfolio-site (Game Manager BGG catalog proxy)",
+  "name": "critcrafter-functions",
+  "description": "Firebase Cloud Functions for CritCrafter",
   "private": true,
   "main": "index.js",
   "engines": {

@@ -1,12 +1,11 @@
 'use strict'
 
-// "Delete my account" (#756): everything the site keeps under one Firebase Auth user, then the user. The account is shared by
-// CritCrafter, Time Tracker and Game Manager, so it all goes. A new per-user place in firestore.rules must be added here.
+// "Delete my account" (#756): everything the site keeps under one Firebase Auth user, then the user. A new per-user place in firestore.rules must be added here.
 //
 // Every step can be repeated: running it again after a partial failure finishes the job.
 
 /** Collections with one document per user, its id the uid, with everything below it. */
-const OWNER_ROOTS = ['critcrafterOwners', 'gameManagerOwners', 'timeTrackerOwners']
+const OWNER_ROOTS = ['critcrafterOwners']
 const RECENT_SECONDS = 5 * 60
 const BATCH = 200 // documents (and, for a viewer link, pairs): under the 500 writes a batch takes
 
@@ -51,7 +50,6 @@ async function deleteData(db, uid) {
   await deleteFound(db, db.collection('critcrafterShareOwners').where('uid', '==', uid), (record) => [
     db.collection('critcrafterShares').doc(record.id),
   ])
-  await deleteFound(db, db.collection('timeTrackerInvoiceLinks').where('ownerUid', '==', uid))
   for (const root of OWNER_ROOTS) await db.recursiveDelete(db.collection(root).doc(uid))
 }
 

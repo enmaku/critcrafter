@@ -13,7 +13,7 @@ Needs the Firebase CLI (`npm install -g firebase-tools`), a Java runtime, and Pl
 ## When it is required
 
 Before a CritCrafter editor release, and after a change to what it covers: the editor's screens, saving, sign-in, or
-the site's Firebase sign-in (also used by Game Manager and Time Tracker). It is not part of `npm test`, `npm run lint`
+the Firebase sign-in. It is not part of `npm test`, `npm run lint`
 or the deploy workflow.
 
 ## What the command does

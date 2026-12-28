@@ -1,0 +1,47 @@
+name: Character export checks
+
+# The slow checks of every saved export. Separate from the deploy, which never waits for them.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/features/critcrafter/engine/**'
+      - 'src/features/critcrafter/editor/rules/**'
+      - 'public/critcrafter/rules/**'
+      - 'docs/critcrafter/fixtures/**'
+      - 'functions/critcrafter/**'
+      - 'package-lock.json'
+      - '.github/workflows/corpus.yml'
+  pull_request:
+    paths:
+      - 'src/features/critcrafter/engine/**'
+      - 'src/features/critcrafter/editor/rules/**'
+      - 'public/critcrafter/rules/**'
+      - 'docs/critcrafter/fixtures/**'
+      - 'functions/critcrafter/**'
+      - 'package-lock.json'
+      - '.github/workflows/corpus.yml'
+  schedule:
+    - cron: '0 9 * * 1' # Mondays, as a backstop for anything the paths miss
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: corpus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run test:corpus

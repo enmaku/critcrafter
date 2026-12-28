@@ -21,6 +21,8 @@
     "dev:poll": "CHOKIDAR_USEPOLLING=1 CHOKIDAR_INTERVAL=300 quasar dev",
     "build": "quasar build",
     "test": "node --experimental-test-module-mocks --test \"src/**/*.test.{js,mjs}\" \"scripts/**/*.test.mjs\" \"functions/{account,critcrafter}/**/*.test.js\"",
+    "test:corpus": "node --test \"src/**/*.corpus-test.js\"",
+    "test:all": "npm test && npm run test:corpus",
     "prebuild": "npm run critcrafter:coverage",
     "postbuild": "node -e \"require('fs').copyFileSync('dist/spa/index.html','dist/spa/404.html')\"",
     "postinstall": "quasar prepare"

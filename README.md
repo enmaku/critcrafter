@@ -10,7 +10,9 @@ npm ci
 cp .env.example .env   # fill in the Firebase web-app settings
 npm run dev            # http://localhost:9000/
 npm run lint
-npm test
+npm test              # everyday tests
+npm run test:corpus   # slow: every saved character export
+npm run test:all      # both
 npm run build          # dist/spa
 ```
 

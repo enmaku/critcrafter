@@ -1,5 +1,4 @@
-// A copy of CritCrafter's two functions, for the emulators (npm run test:critcrafter-editor). The live ones are
-// deployed from enmaku/portfolio-site, which shares this Firebase project: do not deploy from this repo.
+// CritCrafter's two functions, deployed from this repo to the `critcrafter` Firebase project.
 const { onCall, onRequest } = require('firebase-functions/v2/https')
 
 const region = 'us-central1'

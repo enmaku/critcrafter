@@ -1,5 +1,4 @@
-// #697, #751: who is signed in, and what waits for a sign-in. Sign-in is the site's shared one (features/account-owner), so
-// signing in or out here does the same in Time Tracker and Game Manager.
+// #697, #751: who is signed in, and what waits for a sign-in. Sign-in lives in features/account-owner.
 import { reactive, computed, watch } from 'vue'
 import {
   createAccountWithEmailPassword, getPortfolioAuth, isAccountOwnerUser, isPortfolioFirebaseConfigured, reauthenticateAccountOwner,

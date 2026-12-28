@@ -83,17 +83,11 @@ test('deleting the cloud characters leaves nothing of them, the account, and the
 
 test('deleting the account takes the password, then removes everything of it and leaves browser characters', async () => {
   const uid = await settledIn()
-  await put(`timeTrackerOwners/${uid}/clients/k`, { name: 'Client' })
-  await put(`gameManagerOwners/${uid}/people/p`, { name: 'Person' })
-  await put('timeTrackerInvoiceLinks/mine', { ownerUid: uid })
-  await put('timeTrackerInvoiceLinks/theirs', { ownerUid: 'somebody-else' })
   await row('Brakka').click()
   await button(/Armor class/i).waitFor()
 
   await accountDialog('Delete my account')
   const ask = dialog('Delete account')
-  await ask.getByText('Everything in Time Tracker, including shared invoices').waitFor()
-  await ask.getByText('Everything in Game Manager').waitFor()
   await ask.getByText('2 CritCrafter cloud characters').waitFor()
   const go = ask.getByRole('button', { name: 'Delete account' })
   assert.equal(await go.isDisabled(), true)
@@ -107,11 +101,10 @@ test('deleting the account takes the password, then removes everything of it and
   await page.getByRole('alert').filter({ hasText: 'Account deleted' }).waitFor({ timeout: 90000 })
   await button('Sign in').waitFor()
   assert.deepEqual(await queryAccounts(AUTH), [])
-  for (const path of [`critcrafterOwners/${uid}/characters`, `critcrafterOwners/${uid}/characterMeta`, `timeTrackerOwners/${uid}/clients`, `gameManagerOwners/${uid}/people`, 'critcrafterShares', 'critcrafterShareOwners']) {
+  for (const path of [`critcrafterOwners/${uid}/characters`, `critcrafterOwners/${uid}/characterMeta`, 'critcrafterShares', 'critcrafterShareOwners']) {
     assert.deepEqual(await list(path), [], path)
   }
   assert.ok((await found(`critcrafterOwners/${uid}`)).error)
-  assert.deepEqual((await list('timeTrackerInvoiceLinks')).map((d) => d.name.split('/').pop()), ['theirs'])
   await row('Pip').getByText('This browser').waitFor()
   await page.reload()
   await row('Pip').waitFor()

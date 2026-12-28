@@ -86,7 +86,8 @@ changed), so only the file shape is relied on here.
   no sample has a second class with more HP than the first.
 
 **Might have to be asked:** any subclass choice `specials` does not name, the second key attribute if a file has only one class
-boost, and whether an off-rules pick is a GM award (below). Nothing about the two sample characters' second class clearly needs
+boost, and whether an off-rules pick is a GM award. One exists: Lithrei, an Oracle, has an awarded
+`Oracle Dedication` and an `Archetype Oracle` caster, which the own-class dedication rule forbids. Nothing about the two sample characters' second class clearly needs
 asking; this was not tested, because the engine cannot yet build one.
 
 ## What spec #714 left unmodelled

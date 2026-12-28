@@ -1,0 +1,13 @@
+.DS_Store
+node_modules
+.quasar
+/dist
+/quasar.config.*.temporary.compiled*
+.vscode/
+.idea
+.env
+.env.local*
+*.log
+/artifacts/
+/.tmp*/
+.claude/worktrees/

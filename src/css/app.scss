@@ -1,0 +1,20 @@
+// app global css in SCSS form
+//
+// Quasar toggles dark mode by applying `body--dark` to <body>.
+// These overrides keep the page background consistent with the dark palette.
+
+@use 'sass:color';
+
+.body--dark {
+  background-color: $dark-page;
+
+  // $primary is for chrome and buttons; on dark surfaces it is too dim for inline links.
+  a.text-primary:not(.q-btn):not(.q-item) {
+    color: $info;
+
+    &:hover,
+    &:focus-visible {
+      color: color.adjust($info, $lightness: 12%);
+    }
+  }
+}

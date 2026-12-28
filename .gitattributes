@@ -1,0 +1,2 @@
+# Generated rules bundle: regenerate on conflict, never merge by hand (docs/critcrafter/runbook.md).
+public/critcrafter/rules/**/*.json -text -diff -merge linguist-generated=true

@@ -428,7 +428,8 @@ function assembleSheet(build, { resolver, corpusSha, now = () => new Date(), pet
 }
 
 /** Prefetch everything the assembly needs, then assemble. */
-async function buildSheetFor(build, { resolver, now, petAnswers }) {
+async function buildSheetFor(build, { resolver: shared, now, petAnswers }) {
+  const resolver = shared.request()
   await resolver.prefetch(collectRequests(build))
   await resolver.prefetch(collectEmbeddedRequests(build, resolver))
   return assembleSheet(build, { resolver, corpusSha: await resolver.corpusSha(), now, petAnswers })

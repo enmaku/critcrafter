@@ -12,7 +12,7 @@ import { launchBrowser, servers } from './harness.mjs'
 
 const ANYA = fileURLToPath(new URL('../../docs/critcrafter/fixtures/pathbuilder-exports/anya.json', import.meta.url))
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 
 let APP, browser, context, page, errors
@@ -24,7 +24,7 @@ beforeEach(async () => {
   page = await context.newPage()
   page.setDefaultTimeout(20000)
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
 })
 afterEach(async () => { await context.close(); assert.deepEqual(errors, []) })
 
@@ -52,7 +52,7 @@ test('the Library and the sheet of a character have no WCAG 2.2 AA failures', as
   await audit(page, 'an empty Library')
   await create('Anya')
   await audit(page, 'the sheet')
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   await page.locator('tr[data-row]', { hasText: 'Anya' }).waitFor()
   await audit(page, 'the Library with a character in it')
 })

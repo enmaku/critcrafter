@@ -6,7 +6,7 @@ import test, { after, before, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { launchBrowser, servers } from './harness.mjs'
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 
 let APP, browser, context, page, errors
@@ -18,7 +18,7 @@ beforeEach(async () => {
   page = await context.newPage()
   page.setDefaultTimeout(20000)
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
 })
 afterEach(async () => { await context.close(); assert.deepEqual(errors, []) })
 

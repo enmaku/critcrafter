@@ -6,7 +6,7 @@ import test, { after, before, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { launchBrowser, servers } from './harness.mjs'
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 
 let APP, browser, context, page, errors
@@ -16,7 +16,7 @@ beforeEach(async () => {
   context = await browser.newContext({ viewport: { width: 1500, height: 950 } })
   errors = []
   page = await newPage()
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
 })
 afterEach(async () => { await context.close(); assert.deepEqual(errors, []) })
 async function newPage() {
@@ -129,9 +129,9 @@ test('two tabs: the second one to save is asked first', async () => {
 })
 
 test('an address of a character that is not here leads to the Library', async () => {
-  await page.goto(`${APP}${EDIT}/0c3f9a71-3b84-4c0e-b1f5-0e8a7c3d2b44`)
+  await page.goto(`${APP}/edit/0c3f9a71-3b84-4c0e-b1f5-0e8a7c3d2b44`)
   await page.getByText('No characters yet').waitFor()
-  assert.equal(new URL(page.url()).pathname, EDIT)
+  assert.equal(new URL(page.url()).pathname, LIBRARY)
 })
 
 test('a deleted character is gone after a reload', async () => {

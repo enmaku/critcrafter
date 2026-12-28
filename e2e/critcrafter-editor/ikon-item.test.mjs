@@ -15,7 +15,7 @@ test('an ikon with no item to go into says what it needs, and one added from the
   page.setDefaultTimeout(20000)
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + '/edit')
+  await page.goto(APP + '/')
   await page.getByText('No characters yet').waitFor({ timeout: 120000 })
   await page.getByRole('button', { name: /New character/ }).first().click()
   await page.getByRole('button', { name: /Armor class/i }).waitFor()

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 
 const APP = process.env.E2E_APP_URL || 'http://localhost:9051'
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 
 let browser
@@ -22,7 +22,7 @@ async function computer() {
   const page = await context.newPage()
   page.setDefaultTimeout(20000)
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   return { context, page }
 }
 const button = (p, name) => p.getByRole('button', { name, exact: typeof name === 'string' }).first()
@@ -48,7 +48,7 @@ test('the Pathbuilder JSON export lists what that format loses, then downloads i
   await p.getByRole('dialog').waitFor({ state: 'detached' })
   await p.keyboard.press('Control+s')
   await saveAs(p, 'Ezren')
-  await p.goto(APP + EDIT)
+  await p.goto(APP + LIBRARY)
   await button(p, 'Ezren: more actions').click()
   await p.getByRole('menuitem', { name: /Export/ }).click()
   const dialog = p.getByRole('dialog')
@@ -76,7 +76,7 @@ test('a character exported here opens in another browser with the same numbers',
   await p.keyboard.press('Control+s')
   await saveAs(p, 'Brakka')
   const was = await sheet(p)
-  await p.goto(APP + EDIT)
+  await p.goto(APP + LIBRARY)
   await button(p, 'Brakka: more actions').click()
   await p.getByRole('menuitem', { name: /Export/ }).click()
   const [download] = await Promise.all([p.waitForEvent('download'), p.getByRole('dialog').getByRole('button', { name: 'Export' }).click()])
@@ -93,13 +93,13 @@ test('a character exported here opens in another browser with the same numbers',
   assert.equal(await sheet(p), was)
 
   // The same file again: it is already here, and can replace it.
-  await p.goto(APP + EDIT)
+  await p.goto(APP + LIBRARY)
   await choose(p, null, text)
   await p.getByRole('button', { name: 'Replace mine' }).click()
   await p.getByText('Replaced “Brakka”').waitFor()
   assert.equal(await sheet(p), was)
 
-  await p.goto(APP + EDIT)
+  await p.goto(APP + LIBRARY)
   for (const [bad, message] of [[text.slice(0, 100), /damaged/], ['{"a":1}', /isn't a CritCrafter/], [text.replace('"schemaVersion": 1', '"schemaVersion": 9'), /newer version/]]) {
     await choose(p, null, bad)
     await p.getByText(message).waitFor()
@@ -114,7 +114,7 @@ test('a backup restores into this browser, and a clash keeps both', async () => 
   await sheet(p)
   await p.keyboard.press('Control+s')
   await saveAs(p, 'Brakka')
-  await p.goto(APP + EDIT)
+  await p.goto(APP + LIBRARY)
   const [download] = await Promise.all([p.waitForEvent('download'), button(p, 'Back up all characters').click()])
   const backup = JSON.parse(readFileSync(await download.path(), 'utf8'))
   assert.equal(backup.format, 'critcrafter-backup')

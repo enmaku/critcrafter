@@ -19,7 +19,7 @@ test('choosing Alarm hides the other rank 1 spells, and Show ineligible lists th
   page.setDefaultTimeout(30000)
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + '/edit')
+  await page.goto(APP + '/')
   // The same wizard with Spell Mastery as the level 20 feat, and two rank 1 spells sure to be in the book.
   const data = JSON.parse(readFileSync(WIZARD, 'utf8'))
   const build = data.build ?? data

@@ -6,7 +6,7 @@ import test, { after, before, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { launchBrowser, PROJECT, servers, createAccount, queryAccounts, wipeEmulators } from './harness.mjs'
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 const PW = 'correct horse battery'
 const ROBIN = 'robin@example.com'
@@ -47,7 +47,7 @@ async function make(name, where) {
 /** Signed in, with a browser character and two cloud ones. */
 async function settledIn() {
   await createAccount(AUTH, ROBIN, PW)
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   await button('Sign in').click()
   const form = page.getByRole('dialog').last()
   await form.getByLabel('Email').fill(ROBIN)
@@ -119,7 +119,7 @@ test('deleting the account takes the password, then removes everything of it and
 })
 
 test('a Google account confirms with Google before it can be deleted', async () => {
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   const throughGoogle = async (click) => {
     const [popup] = await Promise.all([page.waitForEvent('popup'), click()])
     // The account made before is offered by its address; the first time there is none.

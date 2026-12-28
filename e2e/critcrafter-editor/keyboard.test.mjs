@@ -7,7 +7,7 @@ import test, { after, before } from 'node:test'
 import assert from 'node:assert/strict'
 import { launchBrowser, servers } from './harness.mjs'
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 
 let APP, browser, context, page, errors
@@ -39,7 +39,7 @@ test('create, level up, change HP and conditions, and save with the keyboard alo
   page = await context.newPage()
   page.setDefaultTimeout(20000)
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   await page.getByText('No characters yet').waitFor()
 
   await tabTo(page, /New character/)
@@ -92,7 +92,7 @@ test('create, level up, change HP and conditions, and save with the keyboard alo
   await page.getByRole('dialog').waitFor({ state: 'detached' })
 
   assert.match(await hero(), /15\s*\/\s*20/, 'the sheet took the 5 the keypad read')
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   await page.locator('tr[data-row]', { hasText: 'Kayla' }).waitFor()
 
   await context.close()

@@ -33,7 +33,7 @@ test('the app serves its icon font', async () => {
   const browser = await launchBrowser()
   try {
     const page = await browser.newPage()
-    await page.goto(`${APP}/edit`)
+    await page.goto(`${APP}/`)
     await page.locator('.material-icons').first().waitFor()
     assert.equal(await page.evaluate(() => document.fonts.load('24px "Material Icons"').then((faces) => faces.length, () => 0)), 1)
   } finally {

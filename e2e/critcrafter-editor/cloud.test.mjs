@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 import { audit } from './axe.mjs'
 import { launchBrowser, PROJECT, servers, createAccount, queryAccounts, wipeEmulators, wipeFirestore } from './harness.mjs'
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const ONE = /\/edit\/[0-9a-f-]{36}$/
 const EMAIL = 'robin@example.com'
 const PW = 'correct horse battery'
@@ -31,7 +31,7 @@ async function computer() {
   const page = await context.newPage()
   page.setDefaultTimeout(20000)
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + EDIT)
+  await page.goto(APP + LIBRARY)
   return page
 }
 const button = (p, name) => p.getByRole('button', { name, exact: typeof name === 'string' }).first()
@@ -91,7 +91,7 @@ test('a character saved to the cloud autosaves, and opens on another computer wi
   await first.getByRole('dialog').getByRole('button', { name: 'Create' }).click()
   await button(first, /^Vaults, 1/).waitFor()
   assert.equal((await documents('characters')).length, 1)
-  const address = `${APP}${EDIT}/${(await documents('characters'))[0].name.split('/').pop()}`
+  const address = `${APP}/edit/${(await documents('characters'))[0].name.split('/').pop()}`
 
   const second = await computer()
   await second.getByText('No characters yet').waitFor()
@@ -492,7 +492,7 @@ test('a dead link, a newer format and no connection are full pages with a way to
   const visitor = await computer()
   const leave = async () => {
     await button(visitor, 'Go to my Library').click()
-    await visitor.waitForURL(APP + EDIT)
+    await visitor.waitForURL(APP + LIBRARY)
     await button(visitor, 'New character').waitFor()
   }
   await visitor.goto(`${APP}/view/${'0'.repeat(40)}`)

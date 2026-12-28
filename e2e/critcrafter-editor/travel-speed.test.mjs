@@ -15,7 +15,7 @@ test('the travel speed line under Speed opens its own breakdown, with Hardy Trav
   const context = await browser.newContext({ viewport: { width: 1500, height: 950 } })
   const page = await context.newPage()
   page.setDefaultTimeout(20000)
-  await page.goto(`${APP}/edit`)
+  await page.goto(`${APP}/`)
   await page.getByRole('button', { name: 'Import from Pathbuilder' }).first().click()
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: /choose its JSON file/i }).click()])
   await chooser.setFiles(ALCHEMIST)

@@ -16,7 +16,7 @@ test('two invested apex items both stay invested, and the screen says which one 
   page.setDefaultTimeout(20000)
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + '/edit')
+  await page.goto(APP + '/')
   // A level 20 character, the quick way.
   await page.getByRole('button', { name: 'Import from Pathbuilder' }).first().click()
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: /choose its JSON file/i }).click()])

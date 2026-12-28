@@ -19,7 +19,7 @@ test('Eidolon type and Evolution feats show Close only, and are not steps of the
   page.setDefaultTimeout(30000)
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + '/edit')
+  await page.goto(APP + '/')
   await page.getByRole('button', { name: 'Import from Pathbuilder' }).first().click()
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: /choose its JSON file/i }).click()])
   await chooser.setFiles(SUMMONER)

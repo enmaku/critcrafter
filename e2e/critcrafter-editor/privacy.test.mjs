@@ -35,7 +35,7 @@ test('the page says who can read a shared character and how to delete things', a
 
 test('it is linked from the editor\'s sign-in, account menu and account dialog', async () => {
   await createAccount(AUTH, 'robin@example.com', PW)
-  await page.goto(`${APP}/edit`)
+  await page.goto(`${APP}/`)
   await page.getByRole('button', { name: 'Sign in', exact: true }).first().click()
   await follow(dialog().getByRole('link', { name: 'Privacy' }))
   await dialog().getByLabel('Email').fill('robin@example.com')

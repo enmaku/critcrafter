@@ -6,7 +6,7 @@ import test, { after, before, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
 import { launchBrowser, PROJECT, servers, authAdmin, createAccount, queryAccounts, wipeEmulators } from './harness.mjs'
 
-const EDIT = '/edit'
+const LIBRARY = '/'
 const PW = 'correct horse battery'
 
 const admin = (path, init = {}) => authAdmin(AUTH, path, init)
@@ -36,7 +36,7 @@ const dialog = () => page.getByRole('dialog').last()
 const toast = (text) => page.getByRole('alert').filter({ hasText: text }).first().waitFor()
 const avatar = () => page.getByRole('button', { name: 'Account', exact: true })
 const signInButton = () => page.getByRole('button', { name: 'Sign in', exact: true }).first()
-async function openEditor(path = EDIT) { await page.goto(APP + path) }
+async function openEditor(path = LIBRARY) { await page.goto(APP + path) }
 async function fillIn(email, password) {
   await dialog().getByLabel('Email').fill(email)
   if (password) await dialog().getByLabel('Password', { exact: true }).fill(password)
@@ -102,7 +102,7 @@ test('cancelling leaves nothing waiting', async () => {
   await submit('Sign in')
   await avatar().waitFor()
   await page.waitForTimeout(500)
-  assert.equal(new URL(page.url()).pathname, EDIT)
+  assert.equal(new URL(page.url()).pathname, LIBRARY)
 })
 
 test('email sign-up: confirm the address, then the action goes on', async () => {
@@ -118,7 +118,7 @@ test('email sign-up: confirm the address, then the action goes on', async () => 
   await dialog().getByText('We sent a link to new@example.com.').waitFor()
   await dialog().getByRole('button', { name: "I've confirmed" }).click()
   await toast("isn't confirmed yet")
-  assert.equal(new URL(page.url()).pathname, `${EDIT}/new`)
+  assert.equal(new URL(page.url()).pathname, '/edit/new')
   const [sent] = await codes('new@example.com', 'VERIFY_EMAIL')
   await fetch(sent.oobLink)
   await dialog().getByRole('button', { name: "I've confirmed" }).click()
@@ -175,7 +175,7 @@ test('a cloud character reached by its address, signed out, asks for a sign-in a
   const address = await leftInTheCloud('Ysolde Vane')
   await page.goto(address)
   await dialog().getByText('Sign in to open “Ysolde Vane”.').waitFor()
-  assert.equal(new URL(page.url()).pathname, EDIT)
+  assert.equal(new URL(page.url()).pathname, LIBRARY)
   await fillIn('robin@example.com', PW)
   await submit('Sign in')
   await page.waitForURL(address)

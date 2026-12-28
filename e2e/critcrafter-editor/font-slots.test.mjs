@@ -18,7 +18,7 @@ test('a level 5 cleric of Sarenrae sees the font slots counted apart on rank 3',
   page.setDefaultTimeout(30000)
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  await page.goto(APP + '/edit')
+  await page.goto(APP + '/')
   const data = JSON.parse(readFileSync(CLERIC, 'utf8'))
   ;(data.build ?? data).level = 5
   await page.getByRole('button', { name: 'Import from Pathbuilder' }).first().click()

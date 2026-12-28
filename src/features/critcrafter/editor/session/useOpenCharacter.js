@@ -1,4 +1,4 @@
-// The address decides what is open: /edit the Library, /edit/<id> a character, /view/<share key> someone else's, read-only.
+// The address decides what is open: / the Library, /edit/<id> a character, /view/<share key> someone else's, read-only.
 // This keeps the library's openId and tabs in step with the route, loads the opened character into the store, and fills in the
 // hooks (nav.open, nav.home, nav.write and the rest) that the other modules call. A character waits for the rules and for the list of
 // stored characters; the Library doesn't wait for the rules.

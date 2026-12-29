@@ -36,7 +36,11 @@ function named(book, x) {
   const found = [COMMON, ...book.languages].find((l) => l.id === key || keyOf(l) === key)
   return found ? withoutRarity(found) : key ? { custom: x.trim() } : null
 }
-const withoutRarity = ({ rarity, ...ref }) => ref
+function withoutRarity(language) {
+  const ref = { ...language }
+  delete ref.rarity
+  return ref
+}
 
 export default {
   store(value, { build }) {

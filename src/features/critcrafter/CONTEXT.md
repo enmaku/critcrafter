@@ -18,9 +18,15 @@ _Avoid_: Using it for an **Editor character** (a **Viewer link** opens the **Des
 
 ### Desktop editor
 
-The planned desktop-layout CritCrafter surface: a full PF2e character creator (create, level up, edit, import a **Pathbuilder export**, produce Pathbuilder-compatible JSON), not a Pathbuilder add-on. Remaster only; MVP content boundary is Player Core and Player Core 2, GM Core variant rules, and every remastered class (with its features, class feats, focus spells and multiclass archetype: the dedication and its follow-up feats) and every remastered ancestry (with its heritages and ancestry feats) wherever published, levels 1 to 20, no homebrew. Other archetypes from those books are outside it. Ships as one release once the whole boundary is supported. Content outside the boundary that arrives by import is kept as an **Unsupported entry**. Stores pet data Pathbuilder does not export. Decisions: [desktop editor map](https://github.com/enmaku/portfolio-site/issues/639).
+The planned desktop-layout CritCrafter surface: a full PF2e character creator (create, level up, edit, import a **Pathbuilder export**, produce Pathbuilder-compatible JSON), not a Pathbuilder add-on. Levels 1 to 20. What it offers is its **Content boundary**. Content outside the boundary that arrives by import is kept as an **Unsupported entry**. Stores pet data Pathbuilder does not export. Decisions: [desktop editor map](https://github.com/enmaku/portfolio-site/issues/639).
 
 _Avoid_: Calling it the viewer; describing it as a Pathbuilder extension or sync.
+
+### Content boundary
+
+Which published content the **Desktop editor** offers. Built today: remaster only, namely Player Core and Player Core 2, GM Core variant rules, and every remastered class (with its features, class feats, focus spells and multiclass archetype) and ancestry (with its heritages and ancestry feats) wherever published. Planned ([ADR 0034](../../../docs/adr/0034-critcrafter-boundary-covers-legacy-and-remaster.md)): every published character option from every book, remaster, and **Legacy** where there is no remaster; not Society boons, deity boons, curses, further variant rules or further pet types. No homebrew: that is user-defined content, outside the boundary.
+
+_Avoid_: Reading "in the boundary" as "every effect is applied".
 
 ### Editor character
 
@@ -184,7 +190,7 @@ _Avoid_: "minion" (the rules say a thrall is not one).
 
 ### Legacy
 
-Pre-Remaster rules printings (OGL books such as Secrets of Magic). The corpus prefers remaster entries; a pet the function can tell was built from legacy rules (today only an eidolon) is computed with the legacy numbers and labelled legacy.
+Pre-Remaster rules printings (OGL books such as Secrets of Magic). The corpus prefers remaster entries; a pet the function can tell was built from legacy rules (today only an eidolon) is computed with the legacy numbers and labelled legacy. Planned with the wider **Content boundary**: the **Desktop editor** offers a legacy entry only where there is no remaster, tagged "Legacy"; a renamed or merged one resolves to its remaster.
 
 _Avoid_: "Old rules", "1e".
 

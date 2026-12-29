@@ -62,7 +62,6 @@ export function runeCost(view, { uid, slot, value, index, selections }) {
   }
 }
 
-const CAPITAL = (s) => s[0].toUpperCase() + s.slice(1)
 
 /**
  * What can go in one place of an item, each with every reason it would be refused (`whys`, `k` the part of its row they strike).
@@ -90,7 +89,6 @@ export function runeChoices(view, uid, slot, index, free = false) {
     const whys = []
     if (!current) {
       if (level > view.level) whys.push({ k: 'level', text: `Rune ${level}, above your level` })
-      if (rarity !== 'common') whys.push({ k: 'rarity', text: `${CAPITAL(rarity)}: needs access` })
       if (slot === 'property' && !selections && runes.property.some((r) => r.index !== index && !r.blessed && r.ref.id === entry.id)) whys.push({ k: 'name', text: 'Already on this item: a second copy would not count' })
       const usage = slot === 'property' ? usageProblem(g.entry, entry) : ''
       if (usage) whys.push({ k: 'usage', text: usage })

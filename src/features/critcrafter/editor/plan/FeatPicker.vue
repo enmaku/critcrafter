@@ -5,6 +5,9 @@
 import { ref, computed, nextTick, onMounted } from 'vue'
 import { state, optionsFor, setPick, clearSlot, ackSlot, problemsOf, checksOf, neededBy } from '../store/index.js'
 import { leftFor } from '../importing/imp.js'
+import Rarity from '../protoRarity/Rarity.vue'
+import RarityTag from '../protoRarity/RarityTag.vue'
+import { useRarity } from '../protoRarity/proto.js'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
 
 const props = defineProps({ id: { type: String, required: true } })
@@ -22,7 +25,7 @@ const sort = ref('level')
 const staged = ref(sl.value.value || null)
 const initial = staged.value
 const ORDER = { ok: 0, unchecked: 1, unmet: 2, taken: 3, high: 4, other: 5 }
-const rows = computed(() => {
+const matches = computed(() => {
   const needle = q.value.trim().toLowerCase()
   const out = all.filter((e) => {
     if (tab.value === 'slot' && e.status === 'other') return false
@@ -36,12 +39,15 @@ const rows = computed(() => {
   out.sort((a, b) => (ORDER[a.status] - ORDER[b.status]) || (sort.value === 'name' ? a.name.localeCompare(b.name) : sort.value === 'level' ? b.lvl - a.lvl || a.name.localeCompare(b.name) : a.lvl - b.lvl || a.name.localeCompare(b.name)))
   return out
 })
-const inSlot = computed(() => all.filter((e) => e.status !== 'other').length)
+const rarity = useRarity(matches, (e) => e.rarity, (e) => e.name === initial || e.name === staged.value)
+const rows = rarity.rows
+const inSlot = computed(() => all.filter((e) => e.status !== 'other' && rarity.counts(e)).length)
+const allCount = computed(() => all.filter(rarity.counts).length)
 // Matches a search the filters hide, so "0 shown" can say when Show ineligible or Show higher-level would show some.
 const hidden = computed(() => {
   const needle = q.value.trim().toLowerCase()
   if (!needle) return 0
-  const shown = new Set(rows.value)
+  const shown = new Set(matches.value)
   return all.filter((e) => (tab.value !== 'slot' || e.status !== 'other') && !shown.has(e)
     && (e.name.toLowerCase().includes(needle) || e.traits.some((x) => x.toLowerCase() === needle) || e.text().toLowerCase().includes(needle))).length
 })
@@ -74,23 +80,25 @@ const statusIcon = (c) => (c.ok === true ? 'check_circle' : c.ok === false ? 'wa
       <div class="q-px-md q-pb-xs text-caption text-grey-5">Now: {{ sl.value || 'not selected' }}</div>
       <q-banner v-if="left" dense rounded class="bg-grey-9 q-mx-md q-mb-sm" role="status"><template #avatar><q-icon name="info" /></template>{{ left.name }} was left out: {{ left.why }}. Turn on Show ineligible to take it anyway; it will be flagged.</q-banner>
       <q-tabs v-if="isFeat" v-model="tab" dense no-caps align="left" active-color="primary" class="q-px-md">
-          <q-tab name="slot" :label="sl.label + 's (' + inSlot.toLocaleString() + ')'" /><q-tab name="all" :label="'All feats (' + all.length.toLocaleString() + ')'" />
+          <q-tab name="slot" :label="sl.label + 's (' + inSlot.toLocaleString() + ')'" /><q-tab name="all" :label="'All feats (' + allCount.toLocaleString() + ')'" />
         </q-tabs>
       <q-input ref="search" v-model="q" dense outlined clearable autofocus placeholder="Search names, traits, text  ( / )" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="ep-feats" :aria-activedescendant="cur ? optionId(staged) : undefined" class="q-px-md q-pt-sm"><template #prepend><q-icon name="search" /></template></q-input>
-      <div v-if="!isFeat" class="q-px-md q-pt-sm"><q-toggle v-model="showBad" dense label="Show ineligible" /></div>
+      <div v-if="!isFeat" class="row items-center q-px-md q-pt-sm q-gutter-sm"><q-toggle v-model="showBad" dense label="Show ineligible" /><Rarity :r="rarity" at="bar" /></div>
       <div v-if="isFeat" class="row items-center q-px-md q-pt-sm q-gutter-sm">
         <q-toggle v-model="showBad" dense label="Show ineligible" />
         <q-toggle v-model="showHigh" dense label="Show higher-level" />
+        <Rarity :r="rarity" at="bar" />
         <q-btn-toggle v-model="sort" role="group" aria-label="Sort" dense no-caps unelevated toggle-color="primary" color="grey-9" :options="[{ label: 'Level ↓', value: 'level' }, { label: 'Level ↑', value: 'levelUp' }, { label: 'A–Z', value: 'name' }]" />
       </div>
       <div class="q-px-md q-py-xs text-caption text-grey-6">{{ rows.length.toLocaleString() }} shown<template v-if="hidden"> · {{ hidden.toLocaleString() }} hidden by filters (turn on Show ineligible or Show higher-level)</template> · ↑ ↓ to move, Enter to accept, Shift+Enter forward</div>
       <q-separator />
       <div class="row col no-wrap" style="min-height:0">
-        <div class="col-6" style="height:100%">
-          <q-virtual-scroll ref="vs" role="none" tabindex="-1" :items="rows" virtual-scroll-item-size="52" style="height:100%" v-slot="{ item }">
+        <div class="col-6 column no-wrap" style="height:100%">
+          <Rarity :r="rarity" at="empty" />
+          <q-virtual-scroll class="col" ref="vs" role="none" tabindex="-1" :items="rows" virtual-scroll-item-size="52" style="min-height:0" v-slot="{ item }">
             <q-item :id="optionId(item.name)" :key="item.id || item.name" clickable role="option" :aria-selected="staged === item.name" :tabindex="tabStop === item.name ? '0' : '-1'" dense :active="staged === item.name" active-class="bg-primary text-white" style="min-height:52px" @click="staged = item.name" @dblclick="staged = item.name; emit('next')">
               <q-item-section :class="['ok', 'unchecked'].includes(item.status) || staged === item.name ? '' : 'text-grey-6'">
-                <q-item-label>{{ item.name }}</q-item-label>
+                <q-item-label>{{ item.name }}<RarityTag :rarity="item.rarity" /></q-item-label>
                 <q-item-label caption :class="staged === item.name ? 'text-white' : item.status === 'unmet' ? 'text-warning' : 'text-grey-6'" lines="1">{{ item.why || item.traits.slice(0, 4).join(' · ') }}</q-item-label>
               </q-item-section>
               <q-item-section side class="row no-wrap items-center q-gutter-xs">
@@ -99,11 +107,12 @@ const statusIcon = (c) => (c.ok === true ? 'check_circle' : c.ok === false ? 'wa
               </q-item-section>
             </q-item>
           </q-virtual-scroll>
+          <Rarity :r="rarity" at="foot" />
         </div>
         <q-separator vertical />
         <q-scroll-area class="col-6" style="height:100%"><div class="q-pa-md">
           <template v-if="cur">
-            <div class="row items-baseline"><div class="text-h6 col">{{ cur.name }}</div><div v-if="isFeat" class="text-grey-5">Feat {{ cur.lvl }} · {{ cur.src }}</div></div>
+            <div class="row items-baseline"><div class="text-h6 col">{{ cur.name }}<RarityTag :rarity="cur.rarity" /></div><div v-if="isFeat" class="text-grey-5">Feat {{ cur.lvl }} · {{ cur.src }}</div></div>
             <div class="q-my-xs"><q-chip v-for="t in cur.traits" :key="t" dense outline size="sm">{{ t }}</q-chip></div>
             <div class="text-grey-4 q-mb-md" style="white-space:pre-line">{{ cur.text() }}</div>
             <q-banner v-if="['other', 'high', 'taken'].includes(cur.status)" dense rounded class="bg-grey-9 q-mb-sm"><template #avatar><q-icon name="info" /></template>{{ cur.why }}. You can still take it; it will be flagged.</q-banner>

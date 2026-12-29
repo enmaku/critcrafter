@@ -2,11 +2,12 @@
 // #673: small tags after a rune's name in the pickers: rarity (uncommon, rare), usage (thrown only, melee
 // only ...) and "on it now". A tag is struck through when it is a reason the rune would be refused (owner: every reason a
 // rune shown by a toggle is refused is struck where it shows: name, tags, price, level).
+import RarityTag from '../protoRarity/RarityTag.vue'
 defineProps({ r: { type: Object, required: true } })
 const S = 'text-decoration:line-through'
 </script>
 <template>
-  <span v-if="r.rarity && r.rarity !== 'common'" class="rn-tag" :style="r.struck.rarity ? S : ''">{{ r.rarity }}</span>
+  <RarityTag :rarity="r.rarity" />
   <span v-if="r.usage" class="rn-tag" :style="r.struck.usage ? S : ''">{{ r.usage }} only</span>
   <span v-if="r.current" class="rn-tag rn-tag--now">on it now</span>
 </template>

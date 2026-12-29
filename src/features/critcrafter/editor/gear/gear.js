@@ -126,7 +126,7 @@ export const rarityWhy = (rarity) => `${rarity[0].toUpperCase() + rarity.slice(1
 export function flagWhy(it) {
   const c = cat(it)
   if (!it.id) return ''
-  return [c.lvl > state.level ? levelWhy(c.lvl) : '', c.rarity && c.rarity !== 'common' ? rarityWhy(c.rarity) : ''].filter(Boolean).join(' · ')
+  return [c.lvl > state.level ? levelWhy(c.lvl) : ''].filter(Boolean).join(' · ')
 }
 /* ---------- actions (each one undo entry), all the engine's ---------- */
 const place = (dest) => (dest === 'stash' ? 'not-carried' : dest)

@@ -68,7 +68,7 @@ export const neededBy = (s, entry) => view.value.neededBy(s.id, entry).map(({ id
 /** Every entry for a slot: { id, name, lvl, traits, src, text(), status, why, checks }. */
 export function optionsFor(s) {
   return (view.value.choice(s.id)?.options || []).map((o) => ({
-    id: o.id, name: o.name, lvl: o.entry.system.level?.value ?? 1, traits: [...(o.entry.system.traits?.rarity && o.entry.system.traits.rarity !== 'common' ? [o.entry.system.traits.rarity] : []), ...(o.entry.system.traits?.value || [])],
+    id: o.id, name: o.name, rarity: o.entry.system.traits?.rarity || 'common', lvl: o.entry.system.level?.value ?? 1, traits: [...(o.entry.system.traits?.value || [])],
     src: o.entry.title, status: o.status, why: o.why, checks: o.checks, text: () => plainText(o.entry),
   }))
 }

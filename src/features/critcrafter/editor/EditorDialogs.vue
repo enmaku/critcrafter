@@ -29,6 +29,7 @@ import SpellPicker from './spells/SpellPicker.vue'
 import SlotTableDialog from './spells/SlotTableDialog.vue'
 import CondPicker from './conditions/CondPicker.vue'
 import OfferDialog from './conditions/OfferDialog.vue'
+import PrototypeSwitcher from './protoRarity/PrototypeSwitcher.vue'
 </script>
 <template>
   <LibDialogs />
@@ -55,4 +56,5 @@ import OfferDialog from './conditions/OfferDialog.vue'
   <HpDialog />
   <CondPicker />
   <OfferDialog />
+  <PrototypeSwitcher />
 </template>

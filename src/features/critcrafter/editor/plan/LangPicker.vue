@@ -3,6 +3,10 @@
 // filters the list at once, and text that matches nothing exactly can be added as a custom language.
 import { computed, ref } from 'vue'
 import { slotById, choiceFor } from '../store/index.js'
+import Rarity from '../protoRarity/Rarity.vue'
+import RarityTag from '../protoRarity/RarityTag.vue'
+import { useRarity } from '../protoRarity/proto.js'
+import { languageRarity } from '../protoRarity/languages.js'
 const props = defineProps({ slotId: { type: String, required: true }, modelValue: { type: Array, default: null } })
 const emit = defineEmits(['update:modelValue'])
 const info = computed(() => choiceFor(slotById(props.slotId), props.modelValue))
@@ -10,12 +14,14 @@ const known = computed(() => info.value.options.filter((o) => o.why).map((o) => 
 const chosen = computed(() => (props.modelValue || []).filter((x) => !known.value.includes(x)))
 const full = computed(() => chosen.value.length >= info.value.count)
 const q = ref('')
+const matches = computed(() => info.value.options.map((o) => o.name).filter((n) => !known.value.includes(n) && !chosen.value.includes(n) && n.toLowerCase().includes(q.value.trim().toLowerCase())))
+const rarity = useRarity(matches, languageRarity)
 const options = computed(() => {
   if (full.value) return []
   const typed = q.value.trim()
   const low = typed.toLowerCase()
   const free = info.value.options.map((o) => o.name).filter((n) => !known.value.includes(n) && !chosen.value.includes(n))
-  const list = free.filter((n) => n.toLowerCase().includes(low)).map((n) => ({ label: n, value: n }))
+  const list = rarity.rows.value.map((n) => ({ label: n, value: n }))
   const exists = [...known.value, ...chosen.value, ...free].some((n) => n.toLowerCase() === low)
   return typed && !exists ? [...list, { label: `Add custom: “${typed}”`, value: typed, custom: true }] : list
 })
@@ -36,16 +42,18 @@ const remove = (name) => emit('update:modelValue', chosen.value.filter((x) => x 
   <div class="q-px-md q-pt-sm">
     <div v-for="n in info.notes" :key="n" class="text-caption text-grey-5">{{ n }}</div>
     <div class="text-subtitle2 q-mb-sm" :class="chosen.length < info.count ? 'text-warning' : 'text-positive'">{{ chosen.length }} of {{ info.count }} chosen</div>
+    <div class="q-mb-sm"><Rarity :r="rarity" at="bar" /></div>
     <q-select ref="field" :model-value="null" :options="options" use-input :autofocus="!full" outlined dense emit-value input-debounce="0" :disable="full" :label="full ? 'No picks left' : 'Add a language'" @filter="filter" @update:model-value="add">
       <template #prepend><q-icon name="search" /></template>
       <template #option="{ opt, itemProps }">
-        <q-item v-bind="itemProps" dense><q-item-section :class="{ 'text-amber-5': opt.custom }">{{ opt.label }}</q-item-section></q-item>
+        <q-item v-bind="itemProps" dense><q-item-section :class="{ 'text-amber-5': opt.custom }"><span>{{ opt.label }}<RarityTag v-if="!opt.custom" :rarity="languageRarity(opt.value)" /></span></q-item-section></q-item>
       </template>
-      <template #no-option><q-item dense><q-item-section class="text-grey-5">No matches</q-item-section></q-item></template>
+      <template #no-option><Rarity :r="rarity" at="empty" /><q-item v-if="!rarity.hidden.value.length" dense><q-item-section class="text-grey-5">No matches</q-item-section></q-item></template>
     </q-select>
+    <Rarity :r="rarity" at="foot" />
     <div class="row q-gutter-xs q-mt-sm">
       <q-chip v-for="n in known" :key="n" dense color="grey-9" text-color="grey-5">{{ n }}</q-chip>
-      <q-chip v-for="n in chosen" :key="n" dense removable :remove-aria-label="`Remove ${n}`" color="primary" text-color="white" @remove="remove(n)">{{ n }}</q-chip>
+      <q-chip v-for="n in chosen" :key="n" dense removable :remove-aria-label="`Remove ${n}`" color="primary" text-color="white" @remove="remove(n)">{{ n }}<RarityTag :rarity="languageRarity(n)" /></q-chip>
     </div>
   </div>
 </template>

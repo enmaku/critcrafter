@@ -7,6 +7,9 @@ import { petName } from '../store/index.js'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
 import { vRoving } from '../a11y/roving.js'
 import { choicesFor, setChoice } from './pets.js'
+import Rarity from '../protoRarity/Rarity.vue'
+import RarityTag from '../protoRarity/RarityTag.vue'
+import { useRarity } from '../protoRarity/proto.js'
 const row = computed(() => choicesFor(props.pet).find((r) => r.key === props.choice))
 const props = defineProps({ pet: { type: String, required: true }, choice: { type: String, required: true } })
 const emit = defineEmits(['next'])
@@ -29,7 +32,9 @@ watch(row, (r) => {
 const isStaged = (n) => (Array.isArray(staged.value) ? staged.value.includes(n) : staged.value === n)
 // Why an option doesn't fit; `needs` are options that have to be ticked beside it.
 const whyNot = (o) => o.why || (o.needs && !o.needs.every(isStaged) ? o.needsWhy : '')
-const opts = computed(() => (row.value?.options || []).filter((o) => o.name.toLowerCase().includes((q.value || '').toLowerCase()) && (showBad.value || !whyNot(o) || isStaged(o.name))))
+const matches = computed(() => (row.value?.options || []).filter((o) => o.name.toLowerCase().includes((q.value || '').toLowerCase()) && (showBad.value || !whyNot(o) || isStaged(o.name))))
+const rarity = useRarity(matches, (o) => o.rarity, (o) => isStaged(o.name))
+const opts = rarity.rows
 const ineligible = computed(() => (row.value?.options || []).some(whyNot))
 const cur = computed(() => (row.value?.options || []).find((o) => o.name === focus.value))
 const groups = computed(() => [...new Set(opts.value.map((o) => o.group || ''))])
@@ -67,19 +72,20 @@ defineExpose({ filled, apply, clear, canClear: computed(() => !!row.value && !['
       <template v-else>
         <div class="row items-center q-px-md q-pb-xs"><div class="col text-caption" :class="row.kind === 'multi' && staged.length < row.count ? 'text-warning' : 'text-grey-5'"><template v-if="row.kind === 'multi'">{{ staged.length }} of {{ row.count }} chosen</template></div>
           <q-toggle v-if="ineligible" v-model="showBad" dense size="sm" label="Show ineligible" class="q-mr-md text-caption" />
+          <Rarity v-if="rarity.extra.value.length" :r="rarity" at="bar" class="q-mr-md" />
           <q-input ref="search" v-model="q" dense outlined clearable placeholder="Search" aria-label="Search" style="width:220px"><template #prepend><q-icon name="search" /></template></q-input></div>
         <q-separator />
         <div class="row col no-wrap" style="min-height:0">
-          <q-scroll-area class="col-6" style="height:100%"><q-list ref="list" v-roving dense role="listbox" :aria-label="row.label" :aria-multiselectable="row.kind === 'multi'">
+          <div class="col-6 column no-wrap" style="height:100%"><Rarity :r="rarity" at="empty" /><q-scroll-area class="col"><q-list ref="list" v-roving dense role="listbox" :aria-label="row.label" :aria-multiselectable="row.kind === 'multi'">
             <template v-for="g in groups" :key="g">
               <q-item-label v-if="g" header class="text-primary">{{ g === 'master' ? 'Master abilities' : 'Familiar abilities' }}</q-item-label>
               <q-item v-for="o in opts.filter((x) => (x.group || '') === g)" :key="o.name" clickable v-ripple role="option" :aria-selected="row.kind === 'multi' ? staged.includes(o.name) : staged === o.name" :active="row.kind === 'single' ? staged === o.name : focus === o.name" active-class="bg-primary text-white"
                 @click="row.kind === 'multi' ? toggle(o.name) : (staged = o.name, focus = o.name)">
                 <q-item-section v-if="row.kind === 'multi'" side><q-checkbox :model-value="staged.includes(o.name)" dense tabindex="-1" aria-hidden="true" style="pointer-events:none" /></q-item-section>
-                <q-item-section>{{ o.name }}<q-item-label v-if="o.repeat && takes(o.name) > 1" caption>Taken {{ takes(o.name) }} times</q-item-label><q-item-label v-if="whyNot(o)" caption class="text-warning">{{ whyNot(o) }}</q-item-label></q-item-section>
+                <q-item-section><q-item-label>{{ o.name }}<RarityTag :rarity="o.rarity" /></q-item-label><q-item-label v-if="o.repeat && takes(o.name) > 1" caption>Taken {{ takes(o.name) }} times</q-item-label><q-item-label v-if="whyNot(o)" caption class="text-warning">{{ whyNot(o) }}</q-item-label></q-item-section>
               </q-item>
             </template>
-          </q-list></q-scroll-area>
+          </q-list></q-scroll-area><Rarity :r="rarity" at="foot" /></div>
           <q-separator vertical />
           <q-scroll-area class="col-6" style="height:100%"><div class="q-pa-md">
             <template v-if="cur"><div class="text-h6">{{ cur.name }}</div><div class="text-grey-4 q-my-sm">{{ cur.fx }}</div>

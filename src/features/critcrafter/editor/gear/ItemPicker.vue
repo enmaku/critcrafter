@@ -9,7 +9,10 @@ import { money } from './gearData.js'
 import { catalog, itemInfo, CATS } from './catalog.js'
 import BulkVal from './BulkVal.vue'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
-import { gs, addItem, coinsCp, containers, priceOf, shown, levelWhy, rarityWhy } from './gear.js'
+import { gs, addItem, coinsCp, containers, priceOf, shown, levelWhy } from './gear.js'
+import Rarity from '../protoRarity/Rarity.vue'
+import RarityTag from '../protoRarity/RarityTag.vue'
+import { useRarity } from '../protoRarity/proto.js'
 
 const CATALOG = catalog()
 const tab = ref(gs.picker?.cat || 'All')
@@ -25,29 +28,30 @@ const staged = ref(null)
 // The level and access phrases are the flag's (#918), so the promise the banner makes is the mark the row gets.
 const statusOf = (e) => {
   if (e.lvl > state.level) return { s: 'high', why: levelWhy(e.lvl) }
-  if (e.rarity !== 'common') return { s: 'access', why: rarityWhy(e.rarity) }
   if (mode.value === 'buy' && e.price > left()) return { s: 'poor', why: `Costs ${money(e.price)}; you have ${money(left())}` }
   return { s: 'ok', why: '' }
 }
-const counts = computed(() => Object.fromEntries(['All', ...CATS].map((c) => [c, c === 'All' ? CATALOG.length : CATALOG.filter((e) => e.cat === c).length])))
-const rows = computed(() => {
+const matches = computed(() => {
   const needle = q.value.trim().toLowerCase()
   const out = []
   for (const e of CATALOG) {
     if (tab.value !== 'All' && e.cat !== tab.value) continue
     const st = statusOf(e)
     if (st.s === 'high' && !showHigh.value) continue
-    if ((st.s === 'access' || st.s === 'poor') && !showBad.value) continue
+    if (st.s === 'poor' && !showBad.value) continue
     if (needle && !(e.name.toLowerCase().includes(needle) || e.traits.some((x) => x === needle) || e.fx.toLowerCase().includes(needle))) continue
     out.push({ ...e, st })
   }
   const S = { level: (a, b) => b.lvl - a.lvl || a.name.localeCompare(b.name), levelUp: (a, b) => a.lvl - b.lvl || a.name.localeCompare(b.name), name: (a, b) => a.name.localeCompare(b.name), price: (a, b) => a.price - b.price }
   return out.sort(S[sort.value])
 })
+const rarity = useRarity(matches, (e) => e.rarity, (e) => e.id === staged.value)
+const rows = rarity.rows
+const counts = computed(() => { const list = CATALOG.filter(rarity.counts); return Object.fromEntries(['All', ...CATS].map((c) => [c, c === 'All' ? list.length : list.filter((e) => e.cat === c).length])) })
 const cur = computed(() => rows.value.find((r) => r.id === staged.value) || (staged.value && itemInfo(staged.value)))
 const cost = computed(() => (cur.value ? priceOf(cur.value.id, qty.value) : 0))
 const short = computed(() => mode.value === 'buy' && cost.value > left())
-const BADGE = { high: ['grey-8', 'white', 'higher level'], access: ['deep-purple-4', 'white', 'access'], poor: ['warning', 'black', "can't afford"] }
+const BADGE = { high: ['grey-8', 'white', 'higher level'], poor: ['warning', 'black', "can't afford"] }
 const destOptions = computed(() => [{ label: 'Carried (loose)', value: null }, ...containers().map((c) => ({ label: 'In ' + shown(c), value: c.uid })), { label: 'Not carried (stash)', value: 'stash' }])
 const vs = ref(null); const search = ref(null)
 function move(d) {
@@ -79,16 +83,18 @@ onMounted(() => nextTick(() => search.value?.focus()))
       <div class="row items-center q-px-md q-pt-sm q-gutter-sm">
         <q-toggle v-model="showBad" dense label="Show ineligible" />
         <q-toggle v-model="showHigh" dense label="Show higher-level" />
+        <Rarity :r="rarity" at="bar" />
         <q-btn-toggle v-model="sort" role="group" aria-label="Sort" dense no-caps unelevated toggle-color="primary" color="grey-9" :options="[{ label: 'Level ↓', value: 'level' }, { label: 'Level ↑', value: 'levelUp' }, { label: 'Price', value: 'price' }, { label: 'A–Z', value: 'name' }]" />
       </div>
-      <div class="q-px-md q-py-xs text-caption text-grey-6">{{ rows.length.toLocaleString() }} shown · {{ CATALOG.length.toLocaleString() }} items · ↑ ↓ to move, Enter to add and close, Shift+Enter to add and keep going</div>
+      <div class="q-px-md q-py-xs text-caption text-grey-6">{{ rows.length.toLocaleString() }} shown · {{ counts.All.toLocaleString() }} items · ↑ ↓ to move, Enter to add and close, Shift+Enter to add and keep going</div>
       <q-separator />
       <div class="row col no-wrap" style="min-height:0">
-        <div class="col-6" style="height:100%">
-          <q-virtual-scroll ref="vs" role="none" tabindex="-1" :items="rows" virtual-scroll-item-size="52" style="height:100%" v-slot="{ item }">
+        <div class="col-6 column no-wrap" style="height:100%">
+          <Rarity :r="rarity" at="empty" />
+          <q-virtual-scroll class="col" ref="vs" role="none" tabindex="-1" :items="rows" virtual-scroll-item-size="52" style="min-height:0" v-slot="{ item }">
             <q-item :id="'ep-item-' + item.id" :key="item.id" clickable role="option" :aria-selected="staged === item.id" :tabindex="tabStop === item.id ? '0' : '-1'" dense :active="staged === item.id" active-class="bg-primary text-white" style="min-height:52px" @click="staged = item.id" @dblclick="staged = item.id; accept(false)">
               <q-item-section :class="item.st.s === 'ok' || staged === item.id ? '' : 'text-grey-6'">
-                <q-item-label>{{ item.name }}</q-item-label>
+                <q-item-label>{{ item.name }}<RarityTag :rarity="item.rarity" /></q-item-label>
                 <q-item-label caption lines="1" :class="staged === item.id ? 'text-white' : item.st.s === 'poor' ? 'text-warning' : 'text-grey-6'">{{ item.st.why || [item.cat, ...item.traits.slice(0, 3)].join(' · ') }}</q-item-label>
               </q-item-section>
               <q-item-section side class="row no-wrap items-center q-gutter-xs">
@@ -98,12 +104,13 @@ onMounted(() => nextTick(() => search.value?.focus()))
               </q-item-section>
             </q-item>
           </q-virtual-scroll>
+          <Rarity :r="rarity" at="foot" />
         </div>
         <q-separator vertical />
         <q-scroll-area class="col-6" style="height:100%"><div class="q-pa-md">
           <template v-if="cur">
-            <div class="row items-baseline"><div class="text-h6 col">{{ cur.name }}</div><div class="text-grey-5">Item {{ cur.lvl }} · {{ cur.src }}</div></div>
-            <div class="q-my-xs"><q-chip v-if="cur.rarity !== 'common'" dense size="sm" color="deep-purple-4" text-color="white">{{ cur.rarity }}</q-chip><q-chip v-for="t in cur.traits" :key="t" dense outline size="sm">{{ t }}</q-chip></div>
+            <div class="row items-baseline"><div class="text-h6 col">{{ cur.name }}<RarityTag :rarity="cur.rarity" /></div><div class="text-grey-5">Item {{ cur.lvl }} · {{ cur.src }}</div></div>
+            <div class="q-my-xs"><q-chip v-for="t in cur.traits" :key="t" dense outline size="sm">{{ t }}</q-chip></div>
             <div class="row q-gutter-md text-grey-4 q-mb-sm"><span>Price {{ money(cur.price) }}</span><span v-if="!cur.kit"><BulkVal :v="cur.bulk" /></span><span v-if="cur.usage">Usage: {{ cur.usage }}</span><span v-if="cur.weapon">{{ cur.weapon.hands }} hand{{ cur.weapon.hands > 1 ? 's' : '' }} <template v-if="cur.weapon.text"> · {{ cur.weapon.text }}</template></span><span v-if="cur.armor">AC +{{ cur.armor.ac }} · Dex cap {{ cur.armor.dexCap }}</span><span v-if="cur.shield">AC +{{ cur.shield.ac }} raised · Hardness {{ cur.shield.hardness }}</span></div>
             <div class="text-grey-4 q-mb-md" style="white-space:pre-line">{{ cur.fx }}</div>
             <q-banner v-if="cur.st && cur.st.s !== 'ok'" dense rounded class="bg-grey-9 q-mb-sm"><template #avatar><q-icon name="info" /></template>{{ cur.st.why }}.<template v-if="cur.st.s !== 'poor'"> You can still add it; it will be flagged.</template></q-banner>

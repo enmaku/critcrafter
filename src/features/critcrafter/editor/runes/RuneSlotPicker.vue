@@ -13,6 +13,8 @@ import { kindOf, isSpecific } from './runeRules.js'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
 import { vRoving } from '../a11y/roving.js'
 import RuneTags from './RuneTags.vue'
+import Rarity from '../protoRarity/Rarity.vue'
+import { useRarity } from '../protoRarity/proto.js'
 import { rs, find, choices, etch, transfer, targets, runeName, fundFx } from './runes.js'
 const p = rs.pick
 const search = ref(null); const listEl = ref(null)
@@ -27,7 +29,9 @@ const energy = ref(null)
 const q = ref('')
 const title = { pot: 'Potency rune', str: k === 'weapon' ? 'Striking rune' : 'Resilient rune', reinf: 'Reinforcing rune', props: 'Property rune' }[p.slot]
 const all = computed(() => choices(it.value, p.slot, p.idx, how.value))
-const list = computed(() => all.value.filter((r) => (showBad.value || !r.why) && (!q.value || r.name.toLowerCase().includes(q.value.toLowerCase()))))
+const matches = computed(() => all.value.filter((r) => (showBad.value || !r.why) && (!q.value || r.name.toLowerCase().includes(q.value.toLowerCase()))))
+const rarity = useRarity(matches, (r) => r.rarity, (r) => r.current || r.value === staged.value)
+const list = rarity.rows
 // Everything hidden only because of coins: say so (Give for free and Show ineligible are right there; no shortcut buttons, owner).
 const unaffordable = computed(() => how.value !== 'free' && !list.value.length && all.value.some((r) => r.struck.cost))
 const pick = computed(() => all.value.find((r) => r.value === staged.value))
@@ -57,7 +61,7 @@ function accept() {
       <q-card-section class="q-pb-none">
         <q-banner v-if="specificWarn" dense rounded class="bg-grey-9 text-amber-4 q-mb-sm"><template #avatar><q-icon name="warning" /></template>{{ it.nick || it.name }} is a specific magic item: it can't take property runes (GM Core p. 225). You can still add one; it will be flagged.</q-banner>
         <q-input ref="search" v-model="q" dense outlined clearable placeholder="Search runes" aria-label="Search runes" />
-        <div class="row items-center q-gutter-md q-mt-xs"><q-toggle v-model="showBad" dense label="Show ineligible" /><q-toggle v-model="free" dense label="Give for free" /></div>
+        <div class="row items-center q-gutter-md q-mt-xs"><q-toggle v-model="showBad" dense label="Show ineligible" /><q-toggle v-model="free" dense label="Give for free" /><Rarity :r="rarity" at="bar" /></div>
       </q-card-section>
       <q-list ref="listEl" v-roving role="group" aria-label="Runes" separator class="q-mt-sm" style="max-height:340px;overflow:auto">
         <q-item v-for="g in stones" :key="g.uid" clickable role="button" @click="fromStone(g)">
@@ -70,10 +74,12 @@ function accept() {
           <q-item-section side :class="staged === r.value ? 'text-white' : ''"><div class="text-right"><span :style="free || r.struck.cost ? 'text-decoration:line-through' : ''">{{ money(r.cost) }}</span><div v-if="r.cost !== r.price" class="text-caption">upgrade, price {{ money(r.price) }}</div></div></q-item-section>
           <q-item-section side><q-badge aria-hidden="true" color="blue-grey-8" :label="r.lvl" :style="r.struck.level ? 'text-decoration:line-through' : ''" /><span class="ep-sr">Level {{ r.lvl }}</span></q-item-section>
         </q-item>
-        <q-item v-if="!list.length && !stones.length" role="status"><q-item-section class="text-grey-6">
+        <Rarity :r="rarity" at="empty" />
+        <q-item v-if="!list.length && !stones.length && !rarity.hidden.value.length" role="status"><q-item-section class="text-grey-6">
           {{ unaffordable ? `Nothing you can afford: you have ${money(coinsCp())}.` : 'Nothing eligible.' }}
         </q-item-section></q-item>
       </q-list>
+      <Rarity :r="rarity" at="foot" />
       <q-card-section v-if="pick?.energy" class="q-py-sm"><div class="text-caption text-grey-5 q-mb-xs">Damage type, chosen when it is etched</div>
         <q-btn-toggle v-model="energy" role="group" aria-label="Damage type" no-caps unelevated dense toggle-color="primary" color="grey-9" :options="ENERGY.map((e) => ({ label: e, value: e }))" />
         <div v-if="energy && it.runes.props.some((x, i) => i !== p.idx && x.endsWith(`(${energy})`))" class="text-caption text-amber-4 q-mt-xs"><q-icon name="warning" /> Already resistant to {{ energy }} from this armor: only the higher copy counts.</div></q-card-section>

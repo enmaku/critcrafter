@@ -1,6 +1,6 @@
 # Share Copies of the table's characters
 
-Evidence for [the table parity map](https://github.com/enmaku/critcrafter/issues/5), collected for #21. Not a product input: the import stays export-only.
+Evidence for [the table parity map](https://github.com/enmaku/critcrafter/issues/5), collected for #9. Not a product input: the import stays export-only.
 
 Each file holds `shareCopy` (Pathbuilder's saved character, what was clicked) and `export` (`json.php`, what Pathbuilder computed). Taraan's export was fetched again a day after the Share Copy (see below). Removed: `webID`, portrait filename, character notes. Share and export ids are not recorded.
 

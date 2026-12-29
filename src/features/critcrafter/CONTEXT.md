@@ -90,7 +90,7 @@ _Avoid_: `?c=`; assuming it opens the **Character viewer**.
 
 ### Rarity switch
 
-Planned for the **Desktop editor**: each picker's own switch that reveals uncommon, rare and unique entries. Without it the picker offers only common ones; it is off every time the picker opens. Rarity is shown, never policed: the editor records no GM approval and raises no warning over a non-common pick.
+In the **Desktop editor**: each picker's own switch that reveals uncommon, rare and unique entries. Without it the picker offers only common ones; it is off every time the picker opens. Rarity is shown, never policed: the editor records no GM approval and raises no warning over a non-common pick.
 
 _Avoid_: One setting for the whole character or app; calling a non-common entry "ineligible".
 

@@ -3,7 +3,9 @@
 // the rank cap for that level, spells known already shown (and not offered again). A repertoire learns a lower-rank spell
 // heightened to the level's rank. v-model is the step's list of { id, name }.
 import { computed, ref } from 'vue'
-import { rl, learnRows } from '../spells/spells.js'
+import { rl, learnListing } from '../spells/spells.js'
+import RaritySwitch from '../rarity/RaritySwitch.vue'
+import RarityTag from '../rarity/RarityTag.vue'
 import { view } from '../store/index.js'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
 import { vRoving } from '../a11y/roving.js'
@@ -11,12 +13,13 @@ const props = defineProps({ slotId: { type: String, required: true }, modelValue
 const emit = defineEmits(['update:modelValue'])
 const w = computed(() => view.value.choice(props.slotId))
 const level = computed(() => view.value.slot(props.slotId).level)
-const q = ref(''); const showHigh = ref(false); const showBad = ref(false)
+const q = ref(''); const showHigh = ref(false); const showBad = ref(false); const showRare = ref(false)
 const search = ref(null); const list = ref(null)
 usePickerKeys({ search, list })
 const chosen = computed(() => new Set(props.modelValue.map((r) => r.id)))
+const filtered = computed(() => learnListing(w.value, chosen.value, { q: q.value, showHigh: showHigh.value, showBad: showBad.value, showRare: showRare.value }))
 const groups = computed(() => {
-  const found = learnRows(w.value, chosen.value, { q: q.value, showHigh: showHigh.value, showBad: showBad.value })
+  const found = filtered.value.rows
   return [...new Set(found.map((c) => c.rank))].sort((a, b) => a - b).map((r) => ({ r, items: found.filter((c) => c.rank === r) }))
 })
 const picked = computed(() => {
@@ -46,7 +49,7 @@ const intro = computed(() => {
 })
 const knownAt = (c) => (c.known === 'granted' ? 'from your bloodline' : c.known === 'taught' ? (w.value.taughtNote || 'your familiar knows it already') : c.known === 'added' ? `already in your ${repertoire.value ? 'repertoire' : 'spellbook'}` : `learned at level ${c.known}`)
 const caption = (c) => [c.curriculum ? 'curriculum' : '', repertoire.value && !w.value.mixed && c.rank > 0 && c.rank < w.value.cap ? `heightened to rank ${w.value.cap}` : '',
-  c.entry.system.traits.rarity !== 'common' ? c.entry.system.traits.rarity : '', (c.entry.system.traits.traditions || []).join(', ')].filter(Boolean).join(' · ')
+  (c.entry.system.traits.traditions || []).join(', ')].filter(Boolean).join(' · ')
 const counts = computed(() => [['Cantrips', 'cantrips'], ['Spells', 'spells'], ['Curriculum spells', 'curriculum']].filter(([, k]) => w.value[k]))
 </script>
 <template>
@@ -60,15 +63,16 @@ const counts = computed(() => [['Cantrips', 'cantrips'], ['Spells', 'spells'], [
         <q-input ref="search" v-model="q" dense outlined clearable placeholder="Search spells" aria-label="Search spells" class="col"><template #prepend><q-icon name="search" /></template></q-input>
         <q-toggle v-if="!w.pick" v-model="showHigh" dense label="Show higher-rank" />
         <q-toggle v-if="w.pick?.distinct" v-model="showBad" dense label="Show ineligible" />
+        <RaritySwitch v-model="showRare" :filtered="filtered" />
       </div>
     </div>
-    <q-scroll-area class="col q-mt-xs"><div ref="list" v-roving role="listbox" aria-label="Spells" aria-multiselectable="true" class="q-px-md q-pb-md">
+    <q-scroll-area class="col q-mt-xs"><RaritySwitch v-model="showRare" :filtered="filtered" empty /><div ref="list" v-roving role="listbox" aria-label="Spells" aria-multiselectable="true" class="q-px-md q-pb-md">
       <template v-for="g in groups" :key="g.r">
         <div class="cc-label q-mt-sm">{{ rl(g.r) }}<span v-if="g.r > w.cap" class="text-warning"> · above rank {{ w.cap }}</span></div>
         <q-list dense role="group" :aria-label="rl(g.r)">
           <q-item v-for="c in g.items" :key="c.id" dense :clickable="!closed(c)" role="option" :aria-selected="chosen.has(c.id)" :aria-disabled="closed(c) ? 'true' : undefined" @click="toggle(c)" :class="{ 'text-grey-6': closed(c) }">
             <q-item-section avatar style="min-width:32px"><q-icon :name="chosen.has(c.id) || taken(c) ? 'check_box' : 'check_box_outline_blank'" :color="closed(c) ? 'grey-7' : chosen.has(c.id) ? 'primary' : 'grey-5'" /></q-item-section>
-            <q-item-section><q-item-label>{{ c.name }}</q-item-label><q-item-label caption>{{ caption(c) }}</q-item-label></q-item-section>
+            <q-item-section><q-item-label>{{ c.name }} <RarityTag :rarity="c.entry.system.traits.rarity" /></q-item-label><q-item-label caption>{{ caption(c) }}</q-item-label></q-item-section>
             <q-item-section side><span v-if="closed(c)" class="text-caption">{{ c.why || knownAt(c) }}</span><span v-else-if="c.rank > w.cap" class="text-caption text-warning">too high for level {{ level }}</span></q-item-section>
           </q-item>
         </q-list>

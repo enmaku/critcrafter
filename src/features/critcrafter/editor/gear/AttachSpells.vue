@@ -31,7 +31,7 @@ const why = computed(() => (f.value.spells.length ? draftWhy(it.value, magic.val
 const byRank = computed(() => [...new Set(f.value.spells.map(rankOf))].sort((a, b) => a - b)
   .map((r) => ({ r, names: f.value.spells.map((n, idx) => ({ n, idx })).filter((x) => rankOf(x.n) === r) })))
 function pickSpell(idx = null) {
-  sp.pickFor = { list: 'item', rank: choose.value, idx, draft: { name: it.value.nick || it.value.name, tradition: f.value.tradition, slots: {}, adj: {},
+  sp.pickFor = { list: 'item', rank: choose.value, idx, draft: { name: it.value.nick || it.value.name, tradition: f.value.tradition, slots: {}, adj: {}, spells: [...f.value.spells],
     onPick: (n, i) => { const l = [...f.value.spells]; if (f.value.kind === 'wand') f.value.spells = [n]; else if (i == null) { if (!l.includes(n)) f.value.spells = [...l, n] } else { l[i] = n; f.value.spells = [...new Set(l)] } } } }
 }
 const removeAt = (idx) => { f.value.spells = f.value.spells.filter((_, i) => i !== idx) }

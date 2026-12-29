@@ -139,8 +139,15 @@ test('a rune is refused a place its usage forbids, with the reason', async () =>
   const s = give(await fighter(10), { sword: 'equipment:longsword' })
   const why = (name) => s.view.runeChoices('sword', 'property').find((c) => c.name === name)?.whys.map((w) => w.text)
   assert.deepEqual(why('Returning'), ['Thrown weapons only'])
-  assert.deepEqual(why('Keen'), ['Rune 13, above your level', 'Uncommon: needs access'])
+  assert.deepEqual(why('Keen'), ['Rune 13, above your level'])
   assert.equal(why('Shadow'), undefined)
+})
+
+// Rarity is shown, never policed (#36): an uncommon rune carries its rarity and no reason for it.
+test('a rune’s rarity is no reason to refuse it', async () => {
+  const s = give(await fighter(16), { sword: 'equipment:longsword' })
+  const keen = s.view.runeChoices('sword', 'property').find((c) => c.name === 'Keen')
+  assert.deepEqual([keen.rarity, keen.whys.filter((w) => w.k !== 'cost')], ['uncommon', []])
 })
 
 const invested = (s, uid) => item(s, uid).invested

@@ -6,18 +6,19 @@ import { reactive } from 'vue'
 import { rules } from '../rules/rules.js'
 import { spellRank, traditionsOf, isFocus } from '../../engine/casting/spells.js'
 import { ro } from '../viewerLink/view.js' // #974: a read-only character's prepared spells are not the visitor's to change
+import { rarityFilter } from '../rarity/rarity.js'
 
 /** Set by the store (session.js), which this module must not import: `apply(action)` does an engine action. */
 export const engine = { apply: null }
 
-// Every spell of the rules as the screens show it: { id, n: name, r: rank (0 = cantrip), t: traditions, s: 'focus', a rarity or '' }.
+// Every spell of the rules as the screens show it: { id, n: name, r: rank (0 = cantrip), t: traditions, focus, rarity ('' for a focus spell) }.
 let listed = null
 function spells() {
   const bundle = rules.bundle.value
   if (listed?.bundle !== bundle) {
     const list = (bundle?.entries || []).filter((e) => e.category === 'spell').map((e) => {
-      const rarity = e.system.traits?.rarity
-      return { id: e.id, n: e.name, r: spellRank(e), t: traditionsOf(e), traits: e.system.traits?.value || [], s: isFocus(e) ? 'focus' : rarity && rarity !== 'common' ? rarity : '' }
+      const focus = isFocus(e)
+      return { id: e.id, n: e.name, r: spellRank(e), t: traditionsOf(e), traits: e.system.traits?.value || [], focus, rarity: focus ? '' : e.system.traits?.rarity || '' }
     }).sort((a, b) => a.n.localeCompare(b.n))
     listed = { bundle, list, byName: new Map(list.map((x) => [x.n, x])) }
   }
@@ -210,8 +211,20 @@ export function pickerRows(c, pick, { q = '', offList = false, showHigher = fals
   const isHigher = (s) => s.why.some((w) => w.includes('above your highest slot rank'))
   const out = fromBook
     ? c.book.map(spellInfo).filter(Boolean).filter((s) => (pick.list === 'heighten' ? s.r > 0 && s.r < pick.rank : s.r === pick.rank) && matchesSearch(s.n, q)).map((s) => ({ ...s, why: [] })).sort((a, b) => b.r - a.r || a.n.localeCompare(b.n))
-    : catalog().filter((s) => s.s !== 'focus' && matchesSearch(s.n, q)).map((s) => ({ ...s, why: eligible(c, pick.list, pick.rank, s.n) }))
+    : catalog().filter((s) => !s.focus && matchesSearch(s.n, q)).map((s) => ({ ...s, why: eligible(c, pick.list, pick.rank, s.n) }))
   return out.filter((s) => (pick.list === 'daily' || !wrongKind(s)) && (offList || !offTradition(s)) && (showHigher || !isHigher(s)) && (showBad || !s.why.some((w) => !w.startsWith('Not on the') && !w.includes('above your highest slot rank')))).sort((a, b) => a.r - b.r || a.n.localeCompare(b.n))
+}
+/** The spells a caster already has, or has staged on the item a draft is for: the Rarity switch never hides them. */
+const held = (c) => new Set([...(c.book || []), ...(c.cantrips || []), ...Object.values(c.rep || {}).flat(), ...Object.values(c.prep || {}).flat(),
+  ...(c.spells || []).map((s) => s.n ?? s), ...(c.daily || []).map((d) => d.spell?.name)])
+/** `pickerRows` behind the picker's Rarity switch. Heightening and preparing again choose among known spells, so hide none. */
+export function pickerListing(c, pick, { showRare = false, staged = null, ...filters } = {}) {
+  const mine = held(c)
+  return rarityFilter(pickerRows(c, pick, filters), { rarityOf: (s) => s.rarity, on: showRare, keep: (s) => s.n === staged || mine.has(s.n) })
+}
+/** `learnRows` behind the step's Rarity switch: chosen and already-known spells stay listed. */
+export function learnListing(w, chosen, { showRare = false, ...filters } = {}) {
+  return rarityFilter(learnRows(w, chosen, filters), { rarityOf: (o) => o.entry.system.traits.rarity, on: showRare, keep: (o) => chosen.has(o.id) || o.known !== null })
 }
 export const missingRanks = (c) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((r) => !casterRanks(c).includes(r))
 
@@ -277,7 +290,7 @@ export const stats = (c, engine) => ({ dc: engine.byKey[`spell-dc:${c.key}`]?.va
 export const eligible = (c, list, rank, name) => {
   const s = spellInfo(name); const why = []
   if (!s) return why
-  if (s.s === 'focus') return ['Focus spell, granted by a feature, not chosen here']
+  if (s.focus) return ['Focus spell, granted by a feature, not chosen here']
   if (list === 'item') {
     if (!s.t.includes(c.tradition)) why.push(`Not on the ${c.tradition} list`)
     // A wand holds one spell of its rank, never a cantrip.

@@ -58,6 +58,27 @@ test('a typed language or Lore that exists is that one, however it is written', 
   assert.equal(status(s, 'languages:start'), 'unmet')
 })
 
+// Rarity is Foundry's (#36).
+const offered = async (ancestry, more = {}) => {
+  const s = choose(await open(), { ancestry, ...more })
+  return Object.fromEntries(s.view.choice('languages:start').options.map((o) => [o.name, o.rarity]))
+}
+
+test('every offered language has a rarity, and the ones an ancestry gives by itself keep theirs', async () => {
+  const of = await offered('Dwarf')
+  assert.deepEqual([of.Common, of.Dwarven, of.Elven, of.Petran, of.Strix], [undefined, 'common', 'common', 'uncommon', 'rare'])
+  assert.deepEqual(Object.entries(of).filter(([name, rarity]) => name !== 'Common' && !['common', 'uncommon', 'rare'].includes(rarity)), [])
+  assert.equal((await offered('Strix')).Strix, 'rare')
+})
+
+test('a chosen language is stored without its rarity, however it arrives', async () => {
+  const s = choose(await open(), { ...HUMAN_FIGHTER, 'languages:start': ['petran'] })
+  assert.deepEqual(s.view.slot('languages:start').value, [{ id: 'language:petran', name: 'Petran' }])
+  choose(s, { 'languages:start': [{ id: 'language:strix', name: 'Strix', rarity: 'rare' }] })
+  assert.deepEqual(s.view.slot('languages:start').value, [{ id: 'language:strix', name: 'Strix' }])
+  assert.ok(s.view.sheet.languages.every((l) => !('rarity' in l)))
+})
+
 test('a Lore of any name is a trained skill like the others, and a skill increase can raise it', async () => {
   const s = choose(await open(), { ...HUMAN_FIGHTER, 'skills:class': ['stealth', 'arcana', 'lore:Clockwork'], 'skill-increase-3': 'lore:Clockwork' })
   assert.equal(status(s, 'skills:class'), 'ok')

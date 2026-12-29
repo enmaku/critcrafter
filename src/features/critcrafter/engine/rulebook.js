@@ -105,11 +105,12 @@ class Rulebook {
   // A pet's choices name rows of its own tables, not entries of the bundle.
   has(id) { return this.byId.has(id) || PET_REFS.has(id) || /^(familiarAbility|eidolonType):/.test(id) || this.languages.some((l) => l.id === id) }
 
-  /** Languages named by the ancestries: the bundle has no list of its own. */
+  /** Languages named by the ancestries: the bundle has no list of its own. Those entries carry the rarity of the non-common ones. */
   get languages() {
     if (!this.languageList) {
       const all = new Set(this.list('ancestry').flatMap((a) => [...(a.system.languages?.value || []), ...(a.system.additionalLanguages?.value || [])]))
-      this.languageList = [...all].filter((slug) => slug !== 'common').sort().map((slug) => ({ id: `language:${slug}`, name: languageName(slug) }))
+      const rarity = Object.assign({}, ...this.list('ancestry').map((a) => a.system.languageRarity))
+      this.languageList = [...all].filter((slug) => slug !== 'common').sort().map((slug) => ({ id: `language:${slug}`, name: languageName(slug), rarity: rarity[slug] || 'common' }))
     }
     return this.languageList
   }

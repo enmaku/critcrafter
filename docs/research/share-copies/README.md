@@ -39,7 +39,9 @@ Not answered by Yggostrus: second class key attribute, container contents (one u
 
 ## Taraan
 
-**The export is older than the Share Copy.** It has four spells the saved character no longer has (Forbidding Ward, Helpful Steps, Summon Construct, Torturous Trauma), no handwraps or Healer's Tools, a different shield and different familiar abilities. The findings for Taraan on the map were taken from data like this, so recheck them against a fresh export. Do not use `taraan.json`'s `export` as a fixture.
+The `export` in `taraan.json` was fetched again on 2026-12-29, after the player re-exported (same id). No spell in it is missing from the Share Copy. The earlier fetch was out of date, and Taraan's findings on the map were taken from data like it, so recheck them.
+
+Changed from the earlier fetch: Cleric spells (now Shield, Daze and Admonishing Ray three times), Heavy Rondache in place of Caster's Targe, Manual Dexterity in place of Tough on the familiar, handwraps and Healer's Tools added, +1 striking on Sharp Beak, less gold, no Magambya Lore, and Create Undead now listed in `rituals`.
 
 | Gap | Share Copy |
 | --- | --- |
@@ -49,7 +51,7 @@ Not answered by Yggostrus: second class key attribute, container contents (one u
 | Custom trackers, all switched on | "Margent" (+1 Recall Knowledge holding the book), "Steeped in history +1" (+2 at branch level 11), "Cascade bearers branch implement bonus" (Diplomacy and Society uses) |
 | Custom weapons | Sharp Beak (d6, with +1 potency and striking set on it), Margent (1+ hands, bulk 1, club, d4 B, Mental) |
 | Custom items | Scroll of Augury, Scroll of Fleet Step |
-| Rituals | `listRituals`: Create Undead. The export's `rituals` is empty |
+| Rituals | `listRituals`: Create Undead. The export lists it too |
 | Familiar | Elemental Wisp (Earth); chosen abilities Independent and Manual Dexterity |
 | Planned levels | Feats, boosts and skill increases chosen up to level 5, above the current level 2 |
 | Leftovers | Entries from abandoned choices remain (a psychic cantrip, a Collegiate Attendant cantrip), so not every field is live |

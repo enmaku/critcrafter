@@ -630,7 +630,9 @@
         "Taldan (common)",
         "Tengu"
       ],
-      "rituals": [],
+      "rituals": [
+        "Create Undead"
+      ],
       "resistances": [],
       "inventorMods": [],
       "abilities": {
@@ -854,10 +856,6 @@
         [
           "ancient mwangi expanse",
           2
-        ],
-        [
-          "Magambya",
-          2
         ]
       ],
       "equipmentContainers": {
@@ -980,11 +978,6 @@
           "Invested"
         ],
         [
-          "Scroll of Sure Strike",
-          1,
-          "Invested"
-        ],
-        [
           "Smuggler's Sack II",
           1,
           "Invested"
@@ -1008,6 +1001,16 @@
           "Scroll of Fleet Step",
           1,
           "Invested"
+        ],
+        [
+          "Handwraps of Mighty Blows (+1)",
+          1,
+          "Invested"
+        ],
+        [
+          "Healer's Tools",
+          1,
+          "Invested"
         ]
       ],
       "specificProficiencies": {
@@ -1024,13 +1027,13 @@
           "qty": 1,
           "prof": "unarmed",
           "die": "d6",
-          "pot": 0,
-          "str": "",
+          "pot": 1,
+          "str": "striking",
           "mat": null,
-          "display": "Sharp Beak",
+          "display": "+1 Striking Sharp Beak",
           "runes": [],
           "damageType": "P",
-          "attack": 6,
+          "attack": 7,
           "damageBonus": 0,
           "extraDamage": [],
           "increasedDice": false,
@@ -1090,12 +1093,30 @@
           "increasedDice": false,
           "isInventor": false,
           "grade": ""
+        },
+        {
+          "name": "Fist",
+          "qty": 1,
+          "prof": "unarmed",
+          "die": "d4",
+          "pot": 1,
+          "str": "striking",
+          "mat": null,
+          "display": "+1 Striking Fist",
+          "runes": [],
+          "damageType": "B",
+          "attack": 7,
+          "damageBonus": 0,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
         }
       ],
       "money": {
         "cp": 7,
         "sp": 9,
-        "gp": 84,
+        "gp": 17,
         "pp": 0
       },
       "armor": [
@@ -1112,7 +1133,7 @@
           "grade": ""
         },
         {
-          "name": "Caster's Targe",
+          "name": "Heavy Rondache",
           "qty": 1,
           "prof": "shield",
           "pot": 0,
@@ -1151,8 +1172,8 @@
               "spellLevel": 0,
               "list": [
                 "Stabilize",
-                "Forbidding Ward",
-                "Torturous Trauma",
+                "Shield",
+                "Daze",
                 "Detect Magic",
                 "Divine Lance",
                 "Dancing Lights"
@@ -1161,9 +1182,9 @@
             {
               "spellLevel": 1,
               "list": [
-                "Summon Construct",
                 "Admonishing Ray",
-                "Helpful Steps"
+                "Admonishing Ray",
+                "Admonishing Ray"
               ]
             }
           ],
@@ -1251,7 +1272,16 @@
                 "Pocket Library",
                 "Alarm",
                 "Horizon Thunder Sphere",
-                "True Strike"
+                "True Strike",
+                "Negate Aroma",
+                "Fleet Step"
+              ]
+            },
+            {
+              "spellLevel": 2,
+              "list": [
+                "Exploding Earth",
+                "Sudden Bolt"
               ]
             }
           ],
@@ -1269,8 +1299,8 @@
             {
               "spellLevel": 1,
               "list": [
-                "Shattering Gem",
-                "Pocket Library",
+                "Fleet Step",
+                "Horizon Thunder Sphere",
                 "True Strike"
               ]
             }
@@ -1390,7 +1420,7 @@
             "Speech",
             "Burrower",
             "Independent",
-            "Tough"
+            "Manual Dexterity"
           ]
         }
       ]

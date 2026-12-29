@@ -63,8 +63,8 @@ const counts = computed(() => [['Cantrips', 'cantrips'], ['Spells', 'spells'], [
         <q-input ref="search" v-model="q" dense outlined clearable placeholder="Search spells" aria-label="Search spells" class="col"><template #prepend><q-icon name="search" /></template></q-input>
         <q-toggle v-if="!w.pick" v-model="showHigh" dense label="Show higher-rank" />
         <q-toggle v-if="w.pick?.distinct" v-model="showBad" dense label="Show ineligible" />
+        <RaritySwitch v-model="showRare" :filtered="filtered" />
       </div>
-      <RaritySwitch v-model="showRare" :filtered="filtered" />
     </div>
     <q-scroll-area class="col q-mt-xs"><RaritySwitch v-model="showRare" :filtered="filtered" empty /><div ref="list" v-roving role="listbox" aria-label="Spells" aria-multiselectable="true" class="q-px-md q-pb-md">
       <template v-for="g in groups" :key="g.r">

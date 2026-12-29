@@ -198,6 +198,15 @@ test('evolution feats change its Speeds, senses, size, reach and attacks', async
   assert.equal(pet(s).attacks.at(-1).text, '1d4+4 fire')
 })
 
+test('the innate spell options carry their rarity, and an uncommon or rare one is no less open', async () => {
+  const s = await summoner(8, 'angel', { 'class-8': 'feat:magical-adept' })
+  const { options } = pet(s).choices.find((c) => c.key === 'spell:adept-1')
+  const rarityOf = (name) => options.find((o) => o.name === name)?.rarity
+  assert.equal(rarityOf('Heal'), 'common')
+  assert.equal(rarityOf('Detect Poison'), 'uncommon')
+  assert.deepEqual(options.filter((o) => o.why), [])
+})
+
 test('it keeps conditions of its own, and drained costs no Hit Points', async () => {
   const s = spread(await summoner())
   const hp = value(s, 'hp')

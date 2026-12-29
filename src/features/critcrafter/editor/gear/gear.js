@@ -117,16 +117,14 @@ export { shown }
 export const fullName = (it) => it.nick || (runeLabel(it) ? `${runeLabel(it).replace(/^./, (c) => c.toUpperCase())} ${it.name.toLowerCase()}` : it.name)
 
 /* ---------- flags (#918) ---------- */
-// The item picker tells the player an item above their level, or one needing their GM's access, "can still be added; it will be
-// flagged". These are the phrases it says, and the flag itself: the Gear row's mark, the item dialog's line, and nothing to store.
+// The item picker tells the player an item above their level "can still be added; it will be flagged". This is the phrase it
+// says, and the flag itself: the Gear row's mark, the item dialog's line, and nothing to store. Rarity is never flagged (#36).
 export const levelWhy = (lvl) => `Item ${lvl}, above your level`
-export const rarityWhy = (rarity) => `${rarity[0].toUpperCase() + rarity.slice(1)}: needs access from your GM`
-/** Why this item is flagged: above the character's level, not common, both, or '' for neither. An item the rules don't have has
- * no level or rarity to read, so it is never flagged. */
+/** Why this item is flagged: above the character's level, or '' when it isn't. An item the rules don't have has no level to
+ * read, so it is never flagged. */
 export function flagWhy(it) {
   const c = cat(it)
-  if (!it.id) return ''
-  return [c.lvl > state.level ? levelWhy(c.lvl) : '', c.rarity && c.rarity !== 'common' ? rarityWhy(c.rarity) : ''].filter(Boolean).join(' · ')
+  return it.id && c.lvl > state.level ? levelWhy(c.lvl) : ''
 }
 /* ---------- actions (each one undo entry), all the engine's ---------- */
 const place = (dest) => (dest === 'stash' ? 'not-carried' : dest)

@@ -31,3 +31,25 @@ test('a row names its level "Level N" for assistive tech and keeps the bare numb
   const spoken = all(row).filter((n) => (value(n, 'class') || '').split(/\s+/).includes('ep-sr'))
   assert.ok(spoken.some((n) => text(n).trim() === 'Level {{ item.lvl }}'), `expected a screen-reader "Level {{ item.lvl }}", got ${JSON.stringify(spoken.map((n) => text(n)))}`)
 })
+
+// The Rarity switch (#36, #37): the picker filters, switches and tags through the shared pieces only.
+const SCRIPT = readFileSync(fileURLToPath(new URL('ItemPicker.vue', import.meta.url)), 'utf8').match(/<script setup>([\s\S]*?)<\/script>/)[1]
+const everything = all(ROOT)
+const model = (n) => n.props.find((p) => p.type === 7 && p.name === 'model')?.exp?.content
+
+test('the switch is off each time the picker opens, and the list comes from the shared filter', () => {
+  assert.match(SCRIPT, /const showRare = ref\(false\)/)
+  assert.match(SCRIPT, /rarityFilter\(/)
+  assert.doesNotMatch(SCRIPT, /isRare|uncommon|rarity\s*[!=]==/)
+})
+
+test('the switch sits with the other filters, and again in the list for when every match is hidden', () => {
+  const switches = everything.filter((n) => n.tag === 'RaritySwitch')
+  assert.deepEqual(switches.map((n) => [model(n), !!n.props.find((p) => p.name === 'empty')]), [['showRare', false], ['showRare', true]])
+})
+
+test('the rows and the detail pane carry the shared rarity tag', () => {
+  const tags = everything.filter((n) => n.tag === 'RarityTag').map((n) => value(n, 'rarity'))
+  assert.deepEqual(tags, ['item.rarity', 'cur.rarity'])
+  assert.ok(all(row).some((n) => n.tag === 'RarityTag'), 'the tag is on the row')
+})

@@ -2,7 +2,7 @@
 
 Evidence for [the table parity map](https://github.com/enmaku/critcrafter/issues/5), collected for #21. Not a product input: the import stays export-only.
 
-Each file holds `shareCopy` (Pathbuilder's saved character, what was clicked) and `export` (`json.php`, what Pathbuilder computed), captured together. **Taraan's export is out of date** (see below); the other two match. Removed: `webID`, portrait filename, character notes. Share and export ids are not recorded.
+Each file holds `shareCopy` (Pathbuilder's saved character, what was clicked) and `export` (`json.php`, what Pathbuilder computed). Taraan's export was fetched again a day after the Share Copy (see below). Removed: `webID`, portrait filename, character notes. Share and export ids are not recorded.
 
 Captured: Yggostrus, Lithrei (2026-12-28), Taraan (2026-12-29). Outstanding: Cy'An, Solanum.
 

@@ -2,9 +2,9 @@
 
 Evidence for [the table parity map](https://github.com/enmaku/critcrafter/issues/5), collected for #21. Not a product input: the import stays export-only.
 
-Each file holds `shareCopy` (Pathbuilder's saved character, what was clicked) and `export` (`json.php`, what Pathbuilder computed), captured together. Removed: `webID`, portrait filename, character notes. Share and export ids are not recorded.
+Each file holds `shareCopy` (Pathbuilder's saved character, what was clicked) and `export` (`json.php`, what Pathbuilder computed), captured together. **Taraan's export is out of date** (see below); the other two match. Removed: `webID`, portrait filename, character notes. Share and export ids are not recorded.
 
-Captured: Yggostrus, Lithrei (2026-12-28). Outstanding: Cy'An, Solanum, Taraan.
+Captured: Yggostrus, Lithrei (2026-12-28), Taraan (2026-12-29). Outstanding: Cy'An, Solanum.
 
 ## Yggostrus
 
@@ -36,3 +36,21 @@ Not answered by Yggostrus: second class key attribute, container contents (one u
 | Branch Implement | Custom weapon: 2 hands, bulk 1, flail group, level 1 | d8, attack bonus |
 | Bloodsalt folio | Custom item with no mechanics | Name only |
 | Containers | `hashMapEquipmentContainers` and `inContainerID` | Also there: equipment rows carry the container id |
+
+## Taraan
+
+**The export is older than the Share Copy.** It has four spells the saved character no longer has (Forbidding Ward, Helpful Steps, Summon Construct, Torturous Trauma), no handwraps or Healer's Tools, a different shield and different familiar abilities. The findings for Taraan on the map were taken from data like this, so recheck them against a fresh export. Do not use `taraan.json`'s `export` as a fixture.
+
+| Gap | Share Copy |
+| --- | --- |
+| Session 1 cantrip | Dancing Lights in a bonus Cleric cantrip slot |
+| Second class key attribute | `dualClassKeyAbility: 3` (Int) |
+| Additional Lore | Archaeologist: ancient Mwangi expanse. Custom slot: Fey |
+| Custom trackers, all switched on | "Margent" (+1 Recall Knowledge holding the book), "Steeped in history +1" (+2 at branch level 11), "Cascade bearers branch implement bonus" (Diplomacy and Society uses) |
+| Custom weapons | Sharp Beak (d6, with +1 potency and striking set on it), Margent (1+ hands, bulk 1, club, d4 B, Mental) |
+| Custom items | Scroll of Augury, Scroll of Fleet Step |
+| Rituals | `listRituals`: Create Undead. The export's `rituals` is empty |
+| Familiar | Elemental Wisp (Earth); chosen abilities Independent and Manual Dexterity |
+| Planned levels | Feats, boosts and skill increases chosen up to level 5, above the current level 2 |
+| Leftovers | Entries from abandoned choices remain (a psychic cantrip, a Collegiate Attendant cantrip), so not every field is live |
+| Smuggler's Sack | No item is inside it |

@@ -1,0 +1,1399 @@
+{
+  "shareCopy": {
+    "success": true,
+    "version": "121",
+    "build": {
+      "characterData": {
+        "characterLevel": 2,
+        "hashMapKnownSpellsByCaster": {
+          "Witch": [
+            "Scatter Scree",
+            "Prestidigitation",
+            "Elysian Whimsy",
+            "Charm",
+            "Shattering Gem",
+            "Admonishing Ray",
+            "Pocket Library",
+            "Electric Arc",
+            "Needle Darts",
+            "Alarm",
+            "Artistic Recollection",
+            "Horizon Thunder Sphere",
+            "True Strike",
+            "Exploding Earth",
+            "Sudden Bolt",
+            "Negate Aroma",
+            "Fleet Step"
+          ]
+        },
+        "listSpentSpellSlots": [
+          "Cleric&1&0",
+          "Cleric&1&1",
+          "Cleric Font&3",
+          "Witch&1&1",
+          "Witch&1&2"
+        ],
+        "hashMapBonusSpellSlots": {
+          "Cleric": {
+            "0": 1
+          },
+          "Other Spells (Staves etc)": {
+            "0": 1,
+            "1": 1
+          }
+        },
+        "hashMapBonusSpellPerDay": {
+          "Cleric": {
+            "0": true
+          },
+          "Other Spells (Staves etc)": {
+            "0": true,
+            "1": true
+          }
+        },
+        "hashMapBonusSpellPrepared": {
+          "Cleric": {
+            "0": true
+          },
+          "Other Spells (Staves etc)": {
+            "0": true,
+            "1": true
+          }
+        },
+        "hashMapPlayerSpells": {
+          "PsychicBonusThoughtful Gift": {
+            "spellList": 2,
+            "spellName": "Thoughtful Gift",
+            "heighten": 0
+          },
+          "Cleric&0&0": {
+            "spellList": 1,
+            "spellName": "Stabilize",
+            "heighten": 0
+          },
+          "Cleric&0&1": {
+            "spellList": 1,
+            "spellName": "Shield",
+            "heighten": 0
+          },
+          "Cleric&0&2": {
+            "spellList": 1,
+            "spellName": "Daze",
+            "heighten": 0
+          },
+          "Cleric&0&3": {
+            "spellList": 1,
+            "spellName": "Detect Magic",
+            "heighten": 0
+          },
+          "Cleric&0&4": {
+            "spellList": 1,
+            "spellName": "Divine Lance",
+            "heighten": 0
+          },
+          "Cleric&1&0": {
+            "spellList": 0,
+            "spellName": "Admonishing Ray",
+            "heighten": 0
+          },
+          "Cleric&1&1": {
+            "spellList": 1,
+            "spellName": "Admonishing Ray",
+            "heighten": 0
+          },
+          "Witch&0&0": {
+            "spellList": 4,
+            "spellName": "Prestidigitation",
+            "heighten": 0
+          },
+          "Witch&0&1": {
+            "spellList": 4,
+            "spellName": "Electric Arc",
+            "heighten": 0
+          },
+          "Witch&0&2": {
+            "spellList": 4,
+            "spellName": "Scatter Scree",
+            "heighten": 0
+          },
+          "Witch&0&3": {
+            "spellList": 4,
+            "spellName": "Needle Darts",
+            "heighten": 0
+          },
+          "Witch&0&4": {
+            "spellList": 4,
+            "spellName": "Artistic Recollection",
+            "heighten": 0
+          },
+          "Witch&1&0": {
+            "spellList": 4,
+            "spellName": "Fleet Step",
+            "heighten": 0
+          },
+          "Witch&1&1": {
+            "spellList": 4,
+            "spellName": "Horizon Thunder Sphere",
+            "heighten": 0
+          },
+          "Cleric&1&2": {
+            "spellList": 1,
+            "spellName": "Admonishing Ray",
+            "heighten": 0
+          },
+          "Witch&1&2": {
+            "spellList": 4,
+            "spellName": "True Strike",
+            "heighten": 0
+          },
+          "Cleric Font&0": {
+            "spellList": 1,
+            "spellName": "Heal",
+            "heighten": 0
+          },
+          "Cleric Font&1": {
+            "spellList": 1,
+            "spellName": "Heal",
+            "heighten": 0
+          },
+          "Cleric Font&2": {
+            "spellList": 1,
+            "spellName": "Heal",
+            "heighten": 0
+          },
+          "Cleric Font&3": {
+            "spellList": 1,
+            "spellName": "Heal",
+            "heighten": 0
+          },
+          "ClericuserBonus0&0": {
+            "spellList": 0,
+            "spellName": "Dancing Lights",
+            "heighten": 0
+          },
+          "Collegiate Attendant&0&0": {
+            "spellList": 0,
+            "spellName": "Void Warp",
+            "heighten": 0
+          },
+          "Other Spells (Staves etc)userBonus1&0": {
+            "spellList": 0,
+            "spellName": "Fear",
+            "heighten": 0
+          },
+          "Other Spells (Staves etc)userBonus0&0": {
+            "spellList": 0,
+            "spellName": "Message",
+            "heighten": 0
+          },
+          "Witch&2&0": {
+            "spellList": 4,
+            "spellName": "Exploding Earth",
+            "heighten": 0
+          },
+          "Witch&2&1": {
+            "spellList": 4,
+            "spellName": "Sudden Bolt",
+            "heighten": 0
+          },
+          "Cleric&2&0": {
+            "spellList": 1,
+            "spellName": "Cleanse Affliction",
+            "heighten": 0
+          },
+          "Cleric&2&1": {
+            "spellList": 1,
+            "spellName": "Translate",
+            "heighten": 0
+          }
+        },
+        "spentSpellPoints": 1,
+        "characterName": "Taraan Skyseeker",
+        "age": "25",
+        "deity": "Soralyon",
+        "gender": "masculine, he/him",
+        "ancestry": "Tengu",
+        "className": "Cleric",
+        "background": "BACKGROUND_Archaeologist",
+        "classOptionalTrainedSkill": "Crafting",
+        "gold": 17,
+        "silver": 9,
+        "copper": 7,
+        "hashMapAncestryFreeBoostSelections": {
+          "0": 3
+        },
+        "backgroundBoostLimitedSelection": 3,
+        "getBackgroundBoostFreeSelection": 4,
+        "classKeyAbility": 4,
+        "dualClassKeyAbility": 3,
+        "hashMapFeatSelections": {
+          "Heritage Feat": "TENGU_Skyborn Tengu",
+          "Cleric Feat 4": "CLERIC_Cantrip Expansion",
+          "Witch Feat 4": "ARCHETYPE_Gusting Spell",
+          "Skill Feat 4": "GENERAL_Inventor",
+          "Ancestry Paragon 1": "TENGU_Scavenger's Search",
+          "BACKGROUND_Archaeologistchild1": "GENERAL_Additional Lore",
+          "Cleric Feat 2": "CLERIC_Sap Life",
+          "Skill Feat 2": "GENERAL_Skill Training",
+          "Witch Feat 2": "WITCH_Basic Lesson",
+          "Free Archetype 2": "ARCHETYPE_FAMILIAR MASTER_Familiar Master Dedication",
+          "Tengu Feat 1": "TENGU_Tengu Lore",
+          "c3820eac-11a8-4b44-8d03-31fe24f3e1cf": "GENERAL_Additional Lore",
+          "Ancestry Paragon 3": "TENGU_One-Toed Hop",
+          "General Feat 3": "GENERAL_Magical Crafting"
+        },
+        "hashMapFeatExtraSelections": {
+          "BACKGROUND_Archaeologistchild1": "ancient mwangi expanse",
+          "Tengu Feat 11": "Tengu",
+          "c3820eac-11a8-4b44-8d03-31fe24f3e1cf": "Fey"
+        },
+        "hashMapSpecialSelections": {
+          "Arcane School": {},
+          "Witch Feat 2": {
+            "Select Basic Lesson": "Lesson of the Elements"
+          },
+          "Warpriest": {
+            "Select Deity's Favored Weapon": "Pick"
+          },
+          "Hex Spells": {
+            "Select Initial Hex": "Phase Familiar"
+          },
+          "Divine Font": {
+            "Select Font": "Healing Font"
+          },
+          "Doctrine": {
+            "Select Doctrine": "Warpriest"
+          },
+          "Kinetic Gate": {},
+          "Druidic Order": {},
+          "Single Gate Element": {},
+          "Dual Gate Element 1": {},
+          "Dual Gate Element 2": {},
+          "Deity and Cause": {},
+          "Eidolon": {},
+          "Conscious Mind": {},
+          "Bloodline": {},
+          "Select Draconic Bloodline Type": {},
+          "Patron": {
+            "Select Patron": "The Inscribed One"
+          },
+          "Free Archetype 2": {
+            "Familiar Master Selection": "Enhanced Familiar Feat"
+          },
+          "Sanctification": {
+            "Select Cleric Sanctification": "Holy"
+          },
+          "Skill Feat 2": {
+            "Select Skill": "Intimidation"
+          },
+          "Cleric Feat 2": {},
+          "Free Archetype 2affiliation": {
+            "Select Collegiate Attendant Affiliation": "Arcane Affiliation"
+          },
+          "Free Archetype 2skill": {},
+          "Ancestry Paragon 3": {}
+        },
+        "hashMapAbilityBoosts": {
+          "1": [
+            1,
+            4,
+            3,
+            5
+          ],
+          "2": [],
+          "3": [],
+          "4": [],
+          "5": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "10": [],
+          "15": [],
+          "20": []
+        },
+        "hashMapSkillIncreases": {
+          "1": [],
+          "2": [],
+          "3": [
+            "Crafting"
+          ],
+          "4": [],
+          "5": [
+            "Diplomacy"
+          ],
+          "6": [],
+          "7": [],
+          "8": [],
+          "9": [],
+          "10": [],
+          "11": [],
+          "12": [],
+          "13": [],
+          "14": []
+        },
+        "hashMapTrainedOnlySkillChoices": {
+          "standardSelection": [
+            "Acrobatics",
+            "Diplomacy",
+            "Nature",
+            "Medicine",
+            "Society",
+            "Survival",
+            "Athletics"
+          ],
+          "Tengu Feat 1a": [
+            "Lore: Magambya"
+          ],
+          "Tengu Feat 1b": [
+            "Performance"
+          ]
+        },
+        "listPlayerWeapons": [
+          {
+            "weaponName": "a8a1ea46-39d8-4b92-add1-11ed96878fba",
+            "attackAbilityRef": 1,
+            "itemStriking": 1,
+            "extraTraits": "Finesse, Unarmed",
+            "potency": 1
+          },
+          {
+            "weaponName": "a39a5f71-5c36-4d3d-9373-112cc249941c",
+            "attackAbilityRef": 0
+          },
+          {
+            "weaponName": "Wordreaper",
+            "attackAbilityRef": 1,
+            "potency": 1
+          },
+          {
+            "stowed": true,
+            "weaponName": "Pick",
+            "attackAbilityRef": 0
+          },
+          {
+            "weaponName": "Fist",
+            "attackAbilityRef": 1,
+            "itemStriking": 1,
+            "potency": 1
+          }
+        ],
+        "playerArmor": {
+          "armorName": "Kilted Breastplate"
+        },
+        "playerShieldNew": {
+          "shieldName": "Heavy Rondache",
+          "shieldDamage": 0
+        },
+        "listPlayerEquipment": [
+          {
+            "name": "Artisan's Tools"
+          },
+          {
+            "name": "Basic Crafter's Book"
+          },
+          {
+            "name": "Bedroll"
+          },
+          {
+            "name": "Oilskin Pouch"
+          },
+          {
+            "name": "Religious Symbol (Wooden)"
+          },
+          {
+            "name": "Repair Kit"
+          },
+          {
+            "name": "Religious Text"
+          },
+          {
+            "name": "Rope"
+          },
+          {
+            "name": "Rubbing Set"
+          },
+          {
+            "name": "Ruler"
+          },
+          {
+            "name": "Soap"
+          },
+          {
+            "name": "Spellbook (Blank)"
+          },
+          {
+            "name": "Waterskin"
+          },
+          {
+            "name": "Writing Set"
+          },
+          {
+            "name": "Paint Set"
+          },
+          {
+            "name": "Ring of Discretion"
+          },
+          {
+            "name": "Glasses of Sociability"
+          },
+          {
+            "name": "Shining Symbol"
+          },
+          {
+            "name": "Caltrops"
+          },
+          {
+            "name": "Familiar Satchel"
+          },
+          {
+            "name": "Sack"
+          },
+          {
+            "name": "Merciful Balm"
+          },
+          {
+            "name": "Smuggler's Sack II"
+          },
+          {
+            "name": "Clothing (Explorer's)"
+          },
+          {
+            "name": "Flint and Steel"
+          },
+          {
+            "name": "6b4ae587-bb74-4a32-9b16-9ef51bf1961c"
+          },
+          {
+            "name": "b6053aea-621a-47b8-8cad-af678a7c0d09"
+          },
+          {
+            "name": "Handwraps of Mighty Blows (+1)"
+          },
+          {
+            "name": "Healer's Tools"
+          }
+        ],
+        "listRituals": [
+          {
+            "spellList": 0,
+            "spellName": "RITUAL_Create Undead",
+            "heighten": 0,
+            "firebaseID": "92697475-3f31-432c-be24-4a4a7852e810"
+          }
+        ],
+        "hashMapActiveCustomBuffs": {
+          "2fccefe6-f3be-4fe1-a8da-052f8c5a28d1": 1,
+          "56991953-8634-492b-b6ea-19067d932069": 1,
+          "96774c9e-e29d-4de2-92ba-15c3fbf53d05": 1
+        },
+        "cloudStorage": true,
+        "listDisabledRulebooks": [
+          "Battlezoo Bestiary",
+          "BZA: Dragons"
+        ],
+        "hashMapEquipmentContainers": {
+          "9c8ec35f-e845-486e-81d6-bf57fc9522c3": {
+            "containerName": "Smuggler's Sack"
+          }
+        },
+        "hashMapCustomFeatChoices": {
+          "c3820eac-11a8-4b44-8d03-31fe24f3e1cf": {}
+        },
+        "hashMapPetData": {
+          "9d336a2e-7f7d-4738-b4c2-ba2a3a62c137": {
+            "characterLevel": 2,
+            "playerArmor": {},
+            "hashMapActiveCustomBuffs": {
+              "94d62d4b-0224-4e57-9404-169b47337ac5": 1
+            },
+            "dialects": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "remastered": true,
+            "listOptInBooks": [
+              "PC2"
+            ],
+            "petType": 1,
+            "petName": "Familiar",
+            "nickname": "Erudite (Eru)",
+            "hashMapSelectedFamiliarAbilities": {
+              "Free Archetype 21": "Independent",
+              "Free Archetype 22": "Manual Dexterity"
+            },
+            "familiarSpecific": "Elemental Wisp (Earth)"
+          }
+        },
+        "listLanguages": [
+          "Dwarven",
+          "Elven",
+          "Empyrean",
+          "Pathbuilder Custom Dialect 0",
+          "Pathbuilder Custom Dialect 1",
+          "Pathbuilder Custom Dialect 2",
+          "Tengu"
+        ],
+        "dialects": [
+          "Mwangi",
+          "Xanmba",
+          "Taldan (common)",
+          null,
+          null,
+          null
+        ],
+        "dualClass": "Witch",
+        "freeArchetype": true,
+        "otherCaster": true,
+        "ancestryParagon": true,
+        "booksLastChecked": 27,
+        "remastered": true,
+        "listOptInBooks": [
+          "PC2"
+        ]
+      },
+      "listCustomFiles": [
+        {
+          "type": 5,
+          "json": "{\"databaseID\":1,\"uniqueIdentiier\":\"6b4ae587-bb74-4a32-9b16-9ef51bf1961c\",\"category\":11,\"name\":\"Scroll of Augury\",\"itemLevel\":3,\"bulk\":\"L\",\"traits\":\"Consumable, Magical, Scroll, Concentrate, Manipulate, Prediction\",\"description\":\"<b>Casting</b> <br><b>Cast</b> 10 minutes<br><br>You gain a vague glimpse of the future. During the casting of this spell, ask about the results of a particular course of action. The spell can predict results up to 30 minutes into the future and reveal the GM's best guess among the following outcomes: good, bad, mixed (the results will be a mix of good and bad), and nothing (there won't be particularly good or bad results). The GM rolls a secret DC 6 flat check. On a failure, the result is always “nothing.” This makes it impossible to tell whether a “nothing” result is accurate. If anyone asks about the same topic as the first casting of augury during an additional casting, the GM uses the secret roll result from the first casting. If circumstances change, though, it's possible to get a different result.\",\"src\":\"PC1\"}",
+          "timestamp": "1791664184247",
+          "uniqueIdentifier": "6b4ae587-bb74-4a32-9b16-9ef51bf1961c"
+        },
+        {
+          "type": 5,
+          "json": "{\"databaseID\":1,\"uniqueIdentiier\":\"b6053aea-621a-47b8-8cad-af678a7c0d09\",\"category\":11,\"name\":\"Scroll of Fleet Step\",\"itemLevel\":1,\"bulk\":\"L\",\"traits\":\"Consumable, Magical, Scroll, Concentrate, Manipulate\",\"description\":\"<b>Casting</b> 2 actions <br><b>Duration</b> 1 minute<br><br>You gain a +30-foot status bonus to your Speed.\",\"src\":\"PC1\"}",
+          "timestamp": "1794083796095",
+          "uniqueIdentifier": "b6053aea-621a-47b8-8cad-af678a7c0d09"
+        },
+        {
+          "type": 1,
+          "json": "{\"databaseID\":1,\"timestamp\":\"1791428929593\",\"uniqueIdentifier\":\"2fccefe6-f3be-4fe1-a8da-052f8c5a28d1\",\"name\":\"Margent\",\"description\":\"+1 to recall knowlege when holding book\"}",
+          "timestamp": "1791496473502",
+          "uniqueIdentifier": "2fccefe6-f3be-4fe1-a8da-052f8c5a28d1"
+        },
+        {
+          "type": 1,
+          "json": "{\"databaseID\":1,\"timestamp\":\"1791668643485\",\"uniqueIdentifier\":\"56991953-8634-492b-b6ea-19067d932069\",\"name\":\"Steeped in history +1\",\"description\":\"+1 circumstance bonus to Recall Knowledge about the Magaambya, your branch tenets or history, and members of your branch. Increases to +2 at branch level 11.\"}",
+          "timestamp": "1792867033371",
+          "uniqueIdentifier": "56991953-8634-492b-b6ea-19067d932069"
+        },
+        {
+          "type": 1,
+          "json": "{\"databaseID\":1,\"timestamp\":\"1796502406053\",\"uniqueIdentifier\":\"96774c9e-e29d-4de2-92ba-15c3fbf53d05\",\"name\":\"Cascade bearers branch implement bonus\",\"description\":\"You gain this circumstance bonus to Diplomacy checks to Make an Impression or Request, and to Society checks to Recall Knowledge about settlements and cultures you have visited.\"}",
+          "timestamp": "1798579867067",
+          "uniqueIdentifier": "96774c9e-e29d-4de2-92ba-15c3fbf53d05"
+        },
+        {
+          "type": 3,
+          "json": "{\"timestamp\":\"1720901178845\",\"uniqueIdentiier\":\"a8a1ea46-39d8-4b92-add1-11ed96878fba\",\"name\":\"Sharp Beak\",\"hands\":\"1\",\"src\":\"Custom\",\"action0\":1,\"action0desc\":\"\",\"proficiencyType\":3,\"damage\":6,\"damageType\":\"P\",\"group\":\"Brawling\",\"weaponTraits\":\"3rd Party\"}",
+          "timestamp": "1722813192463",
+          "uniqueIdentifier": "a8a1ea46-39d8-4b92-add1-11ed96878fba"
+        },
+        {
+          "type": 3,
+          "json": "{\"databaseID\":1,\"uniqueIdentiier\":\"a39a5f71-5c36-4d3d-9373-112cc249941c\",\"name\":\"Margent\",\"itemLevel\":1,\"hands\":\"1+\",\"bulk\":\"1\",\"src\":\"Custom\",\"damage\":4,\"damageType\":\"B\",\"group\":\"Club\",\"weaponTraits\":\"Mental, 3rd Party\"}",
+          "timestamp": "1791428948767",
+          "uniqueIdentifier": "a39a5f71-5c36-4d3d-9373-112cc249941c"
+        }
+      ]
+    }
+  },
+  "export": {
+    "success": true,
+    "build": {
+      "name": "Taraan Skyseeker",
+      "class": "Cleric",
+      "dualClass": "Witch",
+      "level": 2,
+      "xp": 0,
+      "ancestry": "Tengu",
+      "heritage": "Skyborn Tengu",
+      "background": "Archaeologist",
+      "alignment": "N",
+      "gender": "masculine, he/him",
+      "age": "25",
+      "deity": "Soralyon",
+      "size": 2,
+      "sizeName": "Medium",
+      "keyability": "wis",
+      "languages": [
+        "Dwarven",
+        "Elven",
+        "Empyrean",
+        "Mwangi",
+        "Xanmba",
+        "Taldan (common)",
+        "Tengu"
+      ],
+      "rituals": [],
+      "resistances": [],
+      "inventorMods": [],
+      "abilities": {
+        "str": 10,
+        "dex": 14,
+        "con": 10,
+        "int": 18,
+        "wis": 16,
+        "cha": 12,
+        "breakdown": {
+          "ancestryFree": [
+            "Int"
+          ],
+          "ancestryBoosts": [
+            "Dex"
+          ],
+          "ancestryFlaws": [],
+          "backgroundBoosts": [
+            "Int",
+            "Wis"
+          ],
+          "classBoosts": [
+            "Wis",
+            "Int"
+          ],
+          "mapLevelledBoosts": {
+            "1": [
+              "Dex",
+              "Wis",
+              "Int",
+              "Cha"
+            ]
+          }
+        }
+      },
+      "attributes": {
+        "ancestryhp": 6,
+        "classhp": 8,
+        "bonushp": 0,
+        "bonushpPerLevel": 0,
+        "speed": 25,
+        "speedBonus": 0
+      },
+      "proficiencies": {
+        "classDC": 2,
+        "perception": 2,
+        "fortitude": 4,
+        "reflex": 2,
+        "will": 4,
+        "heavy": 0,
+        "medium": 2,
+        "light": 2,
+        "unarmored": 2,
+        "advanced": 0,
+        "martial": 0,
+        "simple": 2,
+        "unarmed": 2,
+        "castingArcane": 2,
+        "castingDivine": 2,
+        "castingOccult": 0,
+        "castingPrimal": 0,
+        "acrobatics": 2,
+        "arcana": 2,
+        "athletics": 2,
+        "crafting": 2,
+        "deception": 0,
+        "diplomacy": 2,
+        "intimidation": 2,
+        "medicine": 2,
+        "nature": 2,
+        "occultism": 0,
+        "performance": 2,
+        "religion": 2,
+        "society": 2,
+        "stealth": 0,
+        "survival": 2,
+        "thievery": 0,
+        "piloting": 0,
+        "computers": 0
+      },
+      "mods": {
+        "Diplomacy": {
+          "Item Bonus": 1
+        },
+        "Religion": {
+          "Item Bonus": 1
+        }
+      },
+      "feats": [
+        [
+          "Shield Block",
+          null,
+          "Awarded Feat",
+          1
+        ],
+        [
+          "Additional Lore",
+          null,
+          "Awarded Feat",
+          1
+        ],
+        [
+          "Enhanced Familiar",
+          null,
+          "Awarded Feat",
+          2
+        ],
+        [
+          "Skyborn Tengu",
+          null,
+          "Heritage",
+          1,
+          "Heritage Feat",
+          "standardChoice",
+          null
+        ],
+        [
+          "Additional Lore",
+          null,
+          "General Feat",
+          1,
+          "c3820eac-11a8-4b44-8d03-31fe24f3e1cf",
+          "standardChoice",
+          null
+        ],
+        [
+          "Tengu Lore",
+          null,
+          "Ancestry Feat",
+          1,
+          "Tengu Feat 1",
+          "standardChoice",
+          null
+        ],
+        [
+          "Additional Lore",
+          null,
+          "Skill Feat",
+          1,
+          "BACKGROUND_Archaeologistchild1",
+          "standardChoice",
+          null
+        ],
+        [
+          "Scavenger's Search",
+          null,
+          "Ancestry Feat",
+          1,
+          "Ancestry Paragon 1",
+          "standardChoice",
+          null
+        ],
+        [
+          "Skill Training",
+          "Intimidation",
+          "Skill Feat",
+          2,
+          "Skill Feat 2",
+          "standardChoice",
+          null
+        ],
+        [
+          "Sap Life",
+          null,
+          "Class Feat",
+          2,
+          "Cleric Feat 2",
+          "standardChoice",
+          null
+        ],
+        [
+          "Basic Lesson",
+          null,
+          "Class Feat",
+          2,
+          "Witch Feat 2",
+          "standardChoice",
+          null
+        ],
+        [
+          "Familiar Master Dedication",
+          null,
+          "Archetype Feat",
+          2,
+          "Free Archetype 2",
+          "standardChoice",
+          null
+        ]
+      ],
+      "specials": [
+        "Deity",
+        "Healing Font",
+        "Cleric Spellcasting",
+        "Warpriest",
+        "Anathema",
+        "Holy",
+        "Familiar",
+        "Phase Familiar",
+        "The Inscribed One Patron",
+        "Familiar of Flowing Script",
+        "Witch Spellcasting",
+        "Low-Light Vision",
+        "Sharp Beak",
+        "Lesson of the Elements",
+        "Enhanced Familiar Feat",
+        "Skyborn Tengu"
+      ],
+      "lores": [
+        [
+          "Architecture",
+          2
+        ],
+        [
+          "Fey",
+          2
+        ],
+        [
+          "Tengu",
+          2
+        ],
+        [
+          "ancient mwangi expanse",
+          2
+        ],
+        [
+          "Magambya",
+          2
+        ]
+      ],
+      "equipmentContainers": {
+        "9c8ec35f-e845-486e-81d6-bf57fc9522c3": {
+          "containerName": "Smuggler's Sack",
+          "bagOfHolding": false,
+          "backpack": false,
+          "augmentations": false
+        }
+      },
+      "equipment": [
+        [
+          "Artisan's Tools",
+          1,
+          "Invested"
+        ],
+        [
+          "Basic Crafter's Book",
+          1,
+          "Invested"
+        ],
+        [
+          "Bedroll",
+          1,
+          "Invested"
+        ],
+        [
+          "Oilskin Pouch",
+          1,
+          "Invested"
+        ],
+        [
+          "Religious Symbol (Wooden)",
+          1,
+          "Invested"
+        ],
+        [
+          "Repair Kit",
+          1,
+          "Invested"
+        ],
+        [
+          "Religious Text",
+          1,
+          "Invested"
+        ],
+        [
+          "Rope",
+          1,
+          "Invested"
+        ],
+        [
+          "Rubbing Set",
+          1,
+          "Invested"
+        ],
+        [
+          "Ruler",
+          1,
+          "Invested"
+        ],
+        [
+          "Soap",
+          1,
+          "Invested"
+        ],
+        [
+          "Spellbook (Blank)",
+          1,
+          "Invested"
+        ],
+        [
+          "Waterskin",
+          1,
+          "Invested"
+        ],
+        [
+          "Writing Set",
+          1,
+          "Invested"
+        ],
+        [
+          "Paint Set",
+          1,
+          "Invested"
+        ],
+        [
+          "Ring of Discretion",
+          1,
+          "Invested"
+        ],
+        [
+          "Glasses of Sociability",
+          1,
+          "Invested"
+        ],
+        [
+          "Shining Symbol",
+          1,
+          "Invested"
+        ],
+        [
+          "Caltrops",
+          1,
+          "Invested"
+        ],
+        [
+          "Familiar Satchel",
+          1,
+          "Invested"
+        ],
+        [
+          "Sack",
+          1,
+          "Invested"
+        ],
+        [
+          "Merciful Balm",
+          1,
+          "Invested"
+        ],
+        [
+          "Scroll of Sure Strike",
+          1,
+          "Invested"
+        ],
+        [
+          "Smuggler's Sack II",
+          1,
+          "Invested"
+        ],
+        [
+          "Clothing (Explorer's)",
+          1,
+          "Invested"
+        ],
+        [
+          "Flint and Steel",
+          1,
+          "Invested"
+        ],
+        [
+          "Scroll of Augury",
+          1,
+          "Invested"
+        ],
+        [
+          "Scroll of Fleet Step",
+          1,
+          "Invested"
+        ]
+      ],
+      "specificProficiencies": {
+        "trained": [
+          "Pick"
+        ],
+        "expert": [],
+        "master": [],
+        "legendary": []
+      },
+      "weapons": [
+        {
+          "name": "Sharp Beak",
+          "qty": 1,
+          "prof": "unarmed",
+          "die": "d6",
+          "pot": 0,
+          "str": "",
+          "mat": null,
+          "display": "Sharp Beak",
+          "runes": [],
+          "damageType": "P",
+          "attack": 6,
+          "damageBonus": 0,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        },
+        {
+          "name": "Margent",
+          "qty": 1,
+          "prof": "simple",
+          "die": "d4",
+          "pot": 0,
+          "str": "",
+          "mat": null,
+          "display": "Margent",
+          "runes": [],
+          "damageType": "B",
+          "attack": 4,
+          "damageBonus": 0,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        },
+        {
+          "name": "Wordreaper",
+          "qty": 1,
+          "prof": "simple",
+          "die": "d4",
+          "pot": 1,
+          "str": "",
+          "mat": null,
+          "display": "Wordreaper",
+          "runes": [],
+          "damageType": "S",
+          "attack": 7,
+          "damageBonus": 0,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        },
+        {
+          "name": "Pick",
+          "qty": 1,
+          "prof": "martial",
+          "die": "d6",
+          "pot": 0,
+          "str": "",
+          "mat": null,
+          "display": "Pick",
+          "runes": [],
+          "damageType": "P",
+          "attack": 4,
+          "damageBonus": 0,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        }
+      ],
+      "money": {
+        "cp": 7,
+        "sp": 9,
+        "gp": 84,
+        "pp": 0
+      },
+      "armor": [
+        {
+          "name": "Kilted Breastplate",
+          "qty": 1,
+          "prof": "light",
+          "pot": 0,
+          "res": "",
+          "mat": null,
+          "display": "Kilted Breastplate",
+          "worn": true,
+          "runes": [],
+          "grade": ""
+        },
+        {
+          "name": "Caster's Targe",
+          "qty": 1,
+          "prof": "shield",
+          "pot": 0,
+          "res": "",
+          "mat": null,
+          "display": "",
+          "worn": true,
+          "runes": [],
+          "grade": ""
+        }
+      ],
+      "spellCasters": [
+        {
+          "name": "Cleric",
+          "magicTradition": "divine",
+          "spellcastingType": "prepared",
+          "ability": "wis",
+          "proficiency": 2,
+          "focusPoints": 0,
+          "innate": false,
+          "perDay": [
+            6,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "spells": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Stabilize",
+                "Forbidding Ward",
+                "Torturous Trauma",
+                "Detect Magic",
+                "Divine Lance",
+                "Dancing Lights"
+              ]
+            },
+            {
+              "spellLevel": 1,
+              "list": [
+                "Summon Construct",
+                "Admonishing Ray",
+                "Helpful Steps"
+              ]
+            }
+          ],
+          "prepared": [],
+          "blendedSpells": []
+        },
+        {
+          "name": "Cleric Font",
+          "magicTradition": "divine",
+          "spellcastingType": "prepared",
+          "ability": "wis",
+          "proficiency": 2,
+          "focusPoints": 0,
+          "innate": false,
+          "perDay": [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "spells": [
+            {
+              "spellLevel": 0,
+              "list": []
+            },
+            {
+              "spellLevel": 1,
+              "list": [
+                "Heal",
+                "Heal",
+                "Heal",
+                "Heal"
+              ]
+            }
+          ],
+          "prepared": [],
+          "blendedSpells": []
+        },
+        {
+          "name": "Witch",
+          "magicTradition": "arcane",
+          "spellcastingType": "prepared",
+          "ability": "int",
+          "proficiency": 2,
+          "focusPoints": 0,
+          "innate": false,
+          "perDay": [
+            5,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "spells": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Scatter Scree",
+                "Prestidigitation",
+                "Electric Arc",
+                "Needle Darts",
+                "Artistic Recollection"
+              ]
+            },
+            {
+              "spellLevel": 1,
+              "list": [
+                "Elysian Whimsy",
+                "Charm",
+                "Shattering Gem",
+                "Admonishing Ray",
+                "Pocket Library",
+                "Alarm",
+                "Horizon Thunder Sphere",
+                "True Strike"
+              ]
+            }
+          ],
+          "prepared": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Prestidigitation",
+                "Electric Arc",
+                "Scatter Scree",
+                "Needle Darts",
+                "Artistic Recollection"
+              ]
+            },
+            {
+              "spellLevel": 1,
+              "list": [
+                "Shattering Gem",
+                "Pocket Library",
+                "True Strike"
+              ]
+            }
+          ],
+          "blendedSpells": []
+        },
+        {
+          "name": "Other Spells (Staves etc)",
+          "magicTradition": "arcane",
+          "spellcastingType": "prepared",
+          "ability": "cha",
+          "proficiency": 2,
+          "focusPoints": 0,
+          "innate": false,
+          "perDay": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "spells": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Message"
+              ]
+            },
+            {
+              "spellLevel": 1,
+              "list": [
+                "Fear"
+              ]
+            },
+            {
+              "spellLevel": 2,
+              "list": []
+            },
+            {
+              "spellLevel": 3,
+              "list": []
+            },
+            {
+              "spellLevel": 4,
+              "list": []
+            },
+            {
+              "spellLevel": 5,
+              "list": []
+            },
+            {
+              "spellLevel": 6,
+              "list": []
+            },
+            {
+              "spellLevel": 7,
+              "list": []
+            },
+            {
+              "spellLevel": 8,
+              "list": []
+            },
+            {
+              "spellLevel": 9,
+              "list": []
+            },
+            {
+              "spellLevel": 10,
+              "list": []
+            }
+          ],
+          "prepared": [],
+          "blendedSpells": []
+        }
+      ],
+      "focusPoints": 2,
+      "focus": {
+        "arcane": {
+          "int": {
+            "abilityBonus": 4,
+            "proficiency": 2,
+            "itemBonus": 0,
+            "focusCantrips": [
+              "Discern Secrets"
+            ],
+            "focusSpells": [
+              "Phase Familiar",
+              "Elemental Betrayal"
+            ]
+          }
+        }
+      },
+      "formula": [],
+      "acTotal": {
+        "acProfBonus": 4,
+        "acAbilityBonus": 2,
+        "acItemBonus": 2,
+        "acTotal": 18,
+        "shieldBonus": "1"
+      },
+      "pets": [],
+      "familiars": [
+        {
+          "type": "Familiar",
+          "name": "Elemental Wisp (Earth) (Erudite (Eru))",
+          "equipment": [],
+          "specific": "Elemental Wisp (Earth)",
+          "abilities": [
+            "Accompanist",
+            "Elemental",
+            "Speech",
+            "Burrower",
+            "Independent",
+            "Tough"
+          ]
+        }
+      ]
+    }
+  }
+}

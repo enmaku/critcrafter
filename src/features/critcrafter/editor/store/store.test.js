@@ -35,6 +35,15 @@ test('an open choice offers options, and picking one by name settles it', () => 
   assert.equal(slotStatus(slotById('ancestry-5')), 'ok')
 })
 
+test('an option has its rarity as a field of its own, not as a trait', () => {
+  openPreset('new', '')
+  const options = optionsFor(slotById('ancestry'))
+  const by = (name) => options.find((o) => o.name === name)
+  assert.equal(by('Human').rarity, 'common')
+  assert.equal(by('Catfolk').rarity, 'uncommon')
+  assert.deepEqual(options.filter((o) => o.traits.some((t) => ['common', 'uncommon', 'rare', 'unique'].includes(t))).map((o) => o.name), [])
+})
+
 test('undo, redo and revert walk the same stack', () => {
   setPick(slotById('ancestry-5'), 'Clever Improviser')
   clearSlot(slotById('general-3'))

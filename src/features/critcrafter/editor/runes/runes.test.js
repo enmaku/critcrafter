@@ -172,3 +172,10 @@ test('each potency, resilient and reinforcing row in a picker states its bonus, 
   const refused = choices(find('bonus-mail'), 'pot', null, 'buy').find((r) => r.why)
   assert.ok(refused.caption.startsWith('+') && refused.caption.endsWith(refused.why), refused.caption)
 })
+
+test('a picker row carries the rune’s rarity and gives no access reason', () => {
+  apply({ type: 'addItem', uid: 'rar', item: 'equipment:longsword' })
+  const keen = choices(find('rar'), 'props', null, 'free').find((c) => c.name === 'Keen')
+  assert.equal(keen.rarity, 'uncommon')
+  assert.doesNotMatch(keen.why, /access/)
+})

@@ -8,7 +8,7 @@ Firebase project: `critcrafter` (`.firebaserc`). Region `us-central1`. Firestore
 
 ## What the ingest does
 
-A manually run Node script, `scripts/critcrafter-ingest.mjs`, reads a local clone of `foundryvtt/pf2e` at a **pinned SHA** (`packs/pf2e/` only). One run builds the Desktop editor's static rules bundle (see "Rules bundle" below) and, with `--apply`, writes the `rulesEntries` collection and `rulesMeta/current` with the Admin SDK.
+A manually run Node script, `scripts/critcrafter-ingest.mjs`, reads a local clone of `foundryvtt/pf2e` at a **pinned SHA** (`packs/pf2e/`, `static/lang/`, and the language rarity lists in `src/module/actor/creature/values.ts`). One run builds the Desktop editor's static rules bundle (see "Rules bundle" below) and, with `--apply`, writes the `rulesEntries` collection and `rulesMeta/current` with the Admin SDK.
 
 - Every run upserts every entry that is new or changed (unchanged docs are not rewritten), then deletes documents not seen in that run, so the corpus **mirrors the pinned SHA exactly**. Re-running the same SHA is safe (idempotent).
 - Aliases are built at ingest from AoN `legacy_id`/`remaster_id` pairs (same category, distinct names; fetched server-side from `elasticsearch.aonprd.com`, politely, once per run) plus the committed Pathbuilder label table `scripts/critcrafter-hand-authored/pathbuilder-names.json` (`label -> {type, name}`, shared with the bundle's alias table; the script warns about labels with no matching entry). Aliases are stored as `nameKey`s (lowercase, accents and apostrophes dropped, other punctuation collapsed to a space), the same normalisation as the `nameKey` field.
@@ -23,7 +23,7 @@ A manually run Node script, `scripts/critcrafter-ingest.mjs`, reads a local clon
 | `--compare` | Also prints the target banner, per-type counts, alias counts and the diff against the stored corpus (added, changed, deleted, with the first few ids). Reads Firestore, writes nothing to it. |
 | `--apply` | Everything `--compare` does, then writes the corpus. A bundle error stops the run before Firestore is reached. |
 | `--force` | With `--apply`, bypass the guard below. |
-| `--packs <dir>` | Required. Path to the local `foundryvtt/pf2e` clone (`packs/pf2e/` and `static/lang/` inside it). |
+| `--packs <dir>` | Required. Path to the local `foundryvtt/pf2e` clone (`packs/pf2e/`, `static/lang/` and `src/module/actor/creature/` inside it). |
 | `--sha <sha>` | The full 40-character commit the clone must be at; the script refuses to run if `HEAD` differs. Defaults to `PINNED_FOUNDRY_SHA` in `scripts/critcrafter-ingest-lib.mjs`, the one pin for corpus and bundle. |
 | `--bundle-out <dir>` | Where the bundle goes. Defaults to the gitignored `.tmp-critcrafter-bundle/`. |
 | `--hand-authored <dir>` | The hand-authored layer. Defaults to `scripts/critcrafter-hand-authored/`. |
@@ -92,10 +92,14 @@ Record the SHA you ran in the table at the bottom of this file.
 1. **Clone and pin.**
    ```bash
    git clone --filter=blob:none --sparse https://github.com/foundryvtt/pf2e.git ~/code/foundry-pf2e   # first time only
-   cd ~/code/foundry-pf2e && git sparse-checkout set packs/pf2e static/lang
+   cd ~/code/foundry-pf2e && git sparse-checkout set packs/pf2e static/lang src/module/actor/creature
    git fetch origin && git checkout <sha>
    ```
    Use a full 40-character SHA. Never track a branch.
+   A clone made before the language rarity lists were read needs the folder added once; the run stops until it has it:
+   ```bash
+   git -C <clone> sparse-checkout add src/module/actor/creature
+   ```
 2. **Emulator rehearsal.** In one terminal: `firebase emulators:start --only firestore`. In another:
    ```bash
    FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 npm run critcrafter:ingest -- --packs ~/code/foundry-pf2e --sha <sha> --compare  # diff only

@@ -25,6 +25,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   AON_CATEGORIES,
+  LANGUAGE_VALUES_PATH,
   PACK_TYPES,
   PINNED_FOUNDRY_SHA,
   RULES_ENTRIES_COLLECTION,
@@ -38,6 +39,7 @@ import {
   countByType,
   diffCorpus,
   parseArgs,
+  parseLanguageRarity,
 } from './critcrafter-ingest-lib.mjs'
 import { BUNDLE_PACK_TYPES, buildRulesBundle } from './critcrafter-bundle-lib.mjs'
 import { bundleReportLines } from './critcrafter-bundle-report.mjs'
@@ -188,6 +190,13 @@ function readLang(clone) {
   return ['en.json', 're-en.json'].map((name) => path.join(clone, 'static', 'lang', name)).filter(existsSync).map((file) => JSON.parse(readFileSync(file, 'utf8')))
 }
 
+/** A sparse checkout needs `src/module/actor/creature` added. */
+function readLanguageRarity(clone) {
+  const file = path.join(clone, LANGUAGE_VALUES_PATH)
+  if (!existsSync(file)) throw new Error(`Missing ${file}. Run: git -C ${clone} sparse-checkout add ${path.dirname(LANGUAGE_VALUES_PATH)}`)
+  return parseLanguageRarity(readFileSync(file, 'utf8'))
+}
+
 // ---- AoN (server-side only, polite) --------------------------------------------
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -240,12 +249,13 @@ async function fetchAonAliasPairs() {
 
 // ---- Firestore ----------------------------------------------------------------
 
-function writeRulesBundle(docs, args, lang) {
+function writeRulesBundle(docs, args, lang, languageRarity) {
   const { boundary, attributions, oglText, settingNames, ...handAuthored } = readHandAuthored(path.resolve(args.handAuthored ?? HAND_AUTHORED_DIR))
   const bundle = buildRulesBundle({
     docs,
     sha: args.sha,
     lang,
+    languageRarity,
     handAuthored,
     boundary,
     previous: readManifest(PUBLISHED_BUNDLE_DIR),
@@ -283,7 +293,7 @@ async function main() {
   console.log('Reading pack files…')
   const docs = readPackDocs(clone)
   const { entries, skipped } = buildEntries(docs.filter((d) => PACK_TYPES[d.pack]))
-  writeRulesBundle(docs, args, readLang(clone))
+  writeRulesBundle(docs, args, readLang(clone), readLanguageRarity(clone))
   console.log(`Rules corpus: ${entries.length} entries, ${skipped} skipped (no publication data)`)
   if (!args.apply && !args.compare) {
     console.log('\nDry run: bundle files written, Firestore not contacted. --compare diffs the corpus, --apply writes it.')

@@ -38,6 +38,13 @@ for (const pack of Object.keys({ ...PACK_TYPES, ...BUNDLE_PACK_TYPES })) {
 }
 writeJson(packFile('feats/general/toughness.json'), item('Toughness', 'feat'))
 writeJson(packFile('spells/fireball.json'), item('Fireball', 'spell'))
+writeJson(packFile('ancestries/dwarf.json'), {
+  ...item('Dwarf', 'ancestry'),
+  system: { ...item('Dwarf', 'ancestry').system, languages: { value: ['common', 'dwarven'] }, additionalLanguages: { value: ['petran'] } },
+})
+const valuesTs = path.join(clone, 'src/module/actor/creature/values.ts')
+fs.mkdirSync(path.dirname(valuesTs), { recursive: true })
+fs.writeFileSync(valuesTs, 'const LANGUAGES_BY_RARITY = { pf2e: { common: ["dwarven"], uncommon: ["petran"], rare: [], secret: [] } }')
 git('init', '-q')
 
 const handAuthored = path.join(tmp, 'hand-authored')
@@ -82,14 +89,25 @@ test('a dry run writes the manifest and the files it lists, without Firestore or
   const [entry] = JSON.parse(fs.readFileSync(path.join(out, feats.path), 'utf8')).entries
   assert.equal(entry.id, 'feat:toughness')
   assert.equal(entry.name, 'Tougher')
+  const ancestries = manifest().files.find((f) => f.category === 'ancestry')
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, ancestries.path), 'utf8')).entries[0].system.languageRarity, { petran: 'uncommon' })
+})
+
+test('a clone without the language lists stops the run and says how to add them', () => {
+  const text = fs.readFileSync(valuesTs, 'utf8')
+  fs.rmSync(valuesTs)
+  const run = dryRun()
+  fs.writeFileSync(valuesTs, text)
+  assert.equal(run.status, 1)
+  assert.match(run.stderr, /sparse-checkout add src\/module\/actor\/creature/)
 })
 
 test('the run reports how many entries each book has in each category', () => {
   const { stdout } = dryRun()
-  assert.match(stdout, /^\s*entries\s+feat\s+spell\s+book$/m)
-  assert.match(stdout, /^\s*2\s+1\s+1\s+Pathfinder Player Core$/m)
-  assert.match(stdout, /^\s*2\s+1\s+1\s+total$/m)
-  assert.match(stdout, /0 remastered classes, 0 remastered ancestries/)
+  assert.match(stdout, /^\s*entries\s+ancestry\s+feat\s+spell\s+book$/m)
+  assert.match(stdout, /^\s*3\s+1\s+1\s+1\s+Pathfinder Player Core$/m)
+  assert.match(stdout, /^\s*3\s+1\s+1\s+1\s+total$/m)
+  assert.match(stdout, /0 remastered classes, 1 remastered ancestries/)
 })
 
 test('a reference the packs can not answer stops the run', () => {

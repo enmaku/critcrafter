@@ -167,6 +167,21 @@ function mintBundleDocs(docs, titles) {
   return minted
 }
 
+/**
+ * The bundle has no language list: each ancestry carries the rarity of the non-common languages it lists, so the rating
+ * travels under that entry's licence tags. `common` itself is in none of Foundry's lists.
+ */
+function withLanguageRarity(entry, rarities) {
+  if (entry.category !== 'ancestry') return entry
+  const listed = [...new Set([...(entry.system.languages?.value ?? []), ...(entry.system.additionalLanguages?.value ?? [])])]
+  const rated = listed.filter((slug) => slug !== 'common').sort(byCodePoint).map((slug) => {
+    if (!rarities[slug]) throw new Error(`${entry.id}: language "${slug}" has no rarity`)
+    return [slug, rarities[slug]]
+  })
+  const rare = rated.filter(([, rarity]) => rarity !== 'common')
+  return rare.length ? { ...entry, system: { ...entry.system, languageRarity: Object.fromEntries(rare) } } : entry
+}
+
 // ---- Files and manifest -------------------------------------------------------
 
 /** One licence and one category per file; no date or commit inside, so equal content keeps its name. */
@@ -212,6 +227,7 @@ function buildManifest(files, sha, previous) {
  *   single entries (format in critcrafter-hand-authored/README.md)
  * @param {object | null} [input.previous] the published manifest: its version is kept if nothing changed
  * @param {object[]} [input.previousEntries] all rows of the published files: renamed ids become aliases
+ * @param {Record<string, string>} [input.languageRarity] slug to rarity for every language an ancestry lists
  */
 export function buildRulesBundle({
   docs,
@@ -221,11 +237,14 @@ export function buildRulesBundle({
   previous = null,
   previousEntries = [],
   lang = [],
+  languageRarity = {},
 }) {
   const minted = mintBundleDocs(docs, decisions.titles ?? [])
   const boundary = selectBoundary(minted, systemOf(lang), decisions)
   const packEntries = boundary.selected.map((doc) => toEntry(doc, boundary.linkedSystemOf(doc)))
-  const entries = mergeHandAuthored(packEntries, handAuthored).sort((a, b) => byCodePoint(a.id, b.id))
+  const entries = mergeHandAuthored(packEntries, handAuthored)
+    .map((entry) => withLanguageRarity(entry, languageRarity))
+    .sort((a, b) => byCodePoint(a.id, b.id))
   entries.forEach(assertNoArt)
   assertReferences(entries)
   const { names = {}, ids = [] } = handAuthored

@@ -13,6 +13,7 @@ import {
   applyAliases,
   countByType,
   aliasReportLines,
+  parseLanguageRarity,
 } from './critcrafter-ingest-lib.mjs'
 
 // ---- nameKey ----------------------------------------------------------------
@@ -476,4 +477,33 @@ test('a stray < or an unterminated tag is escaped, never emitted as markup', () 
 test('a tag assembled from fragments of dropped tags does not survive', () => {
   const out = cleanDescriptionHtml('<scr<script></script>ipt>alert(1)</scr<script></script>ipt>')
   assert.doesNotMatch(out, /<[a-zA-Z/]/)
+})
+
+// ---- parseLanguageRarity ----------------------------------------------------
+
+const list = (...slugs) => `[${slugs.map((s) => `\n            "${s}",`).join('')}\n        ] as const`
+const valuesTs = (pf2e) => `const LANGUAGES_BY_RARITY = {
+    pf2e: {
+${Object.entries(pf2e).map(([k, v]) => `        ${k}: ${v},`).join('\n')}
+    },
+    sf2e: {
+        common: ["vesk"] as const,
+        uncommon: ["elven"] as const,
+        rare: [],
+        secret: [] as const,
+    },
+};
+`
+const LISTS = { common: list('elven', 'dwarven'), uncommon: list('petran'), rare: list('ancient-osiriani'), secret: '["wildsong"] as const' }
+
+test('language rarity is read from the pf2e lists, not the sf2e ones; secret is not a rarity', () => {
+  assert.deepEqual(parseLanguageRarity(valuesTs(LISTS)), { elven: 'common', dwarven: 'common', petran: 'uncommon', 'ancient-osiriani': 'rare' })
+})
+
+test('a missing language block or list stops the build', () => {
+  assert.throws(() => parseLanguageRarity('const OTHER = {}'), /LANGUAGES_BY_RARITY\.pf2e/)
+  for (const gone of Object.keys(LISTS)) {
+    const { [gone]: _, ...rest } = LISTS
+    assert.throws(() => parseLanguageRarity(valuesTs(rest)), new RegExp(`no "${gone}" list`))
+  }
 })

@@ -1,7 +1,7 @@
 <script setup>
 // #673: picks a rune for one slot (fundamental, reinforcing or property). Same picker rules as everywhere:
-// ineligible entries (above your level, uncommon, wrong kind of item, already on it, can't afford) are hidden until
-// "Show ineligible", and say why. "Give for free" (next to it, under the search bar) adds the rune without paying; off,
+// ineligible entries (above your level, wrong kind of item, already on it, can't afford) are hidden until
+// "Show ineligible", and say why; non-common ones until the Rarity switch is on. "Give for free" (next to it, under the search bar) adds the rune without paying; off,
 // the rune is bought at its price. No Craft option (owner): crafters give themselves the rune and keep their own books.
 // An upgrade costs the difference. Energy-resistant asks for its damage type.
 import { ref, computed } from 'vue'
@@ -9,7 +9,11 @@ import { state } from '../store/index.js'
 import { money } from '../gear/gearData.js'
 import { ENERGY } from '../../engine/index.js'
 import { fullName, coinsCp } from '../gear/gear.js'
-import { kindOf, isSpecific } from './runeRules.js'
+import { kindOf, isSpecific, baseName, runeDef } from './runeRules.js'
+import { RUNES } from './runeData.js'
+import { rarityFilter } from '../rarity/rarity.js'
+import RaritySwitch from '../rarity/RaritySwitch.vue'
+import RarityTag from '../rarity/RarityTag.vue'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
 import { vRoving } from '../a11y/roving.js'
 import RuneTags from './RuneTags.vue'
@@ -19,7 +23,7 @@ const search = ref(null); const listEl = ref(null)
 usePickerKeys({ search, list: listEl })
 const it = computed(() => find(p.uid))
 const k = kindOf(it.value)
-const showBad = ref(false)
+const showBad = ref(false); const showRare = ref(false)
 const free = ref(p.how === 'free')
 const how = computed(() => (free.value ? 'free' : 'buy'))
 const staged = ref(null)
@@ -27,13 +31,19 @@ const energy = ref(null)
 const q = ref('')
 const title = { pot: 'Potency rune', str: k === 'weapon' ? 'Striking rune' : 'Resilient rune', reinf: 'Reinforcing rune', props: 'Property rune' }[p.slot]
 const all = computed(() => choices(it.value, p.slot, p.idx, how.value))
-const list = computed(() => all.value.filter((r) => (showBad.value || !r.why) && (!q.value || r.name.toLowerCase().includes(q.value.toLowerCase()))))
+// Everything the other filters let through; the Rarity switch has the last word.
+const matches = computed(() => all.value.filter((r) => (showBad.value || !r.why) && (!q.value || r.name.toLowerCase().includes(q.value.toLowerCase()))))
+// Listed whatever its rarity: a rune on the item now, in this slot or another, and the selected one.
+const onItem = (r) => r.current || !!it.value.runes.props?.some((x) => baseName(x) === r.value)
+const filtered = computed(() => rarityFilter(matches.value, { rarityOf: (r) => r.rarity, on: showRare.value, keep: (r) => r.value === staged.value || onItem(r) }))
+const list = computed(() => filtered.value.rows)
 // Everything hidden only because of coins: say so (Give for free and Show ineligible are right there; no shortcut buttons, owner).
 const unaffordable = computed(() => how.value !== 'free' && !list.value.length && all.value.some((r) => r.struck.cost))
 const pick = computed(() => all.value.find((r) => r.value === staged.value))
 const value = computed(() => (pick.value?.energy ? (energy.value ? `${pick.value.name} (${energy.value})` : null) : staged.value))
 // Runes waiting in runestones: moving one out is free and destroys the stone, unless the rune in the slot goes back into it.
 const stones = computed(() => (p.idx != null ? [] : state.gear.filter((g) => g.kind === 'runestone' && g.stone?.k === k && g.stone.slot === p.slot)))
+const stoneRarity = (g) => (p.slot === 'props' ? runeDef(k, g.stone.value) : RUNES[k]?.[p.slot]?.[g.stone.value])?.rarity
 function stoneNote(g) {
   const plan = targets(g, p.slot, null).find((r) => r.uid === p.uid)
   if (!plan?.back) return 'In a runestone you carry: moving it out is free, and the stone is destroyed.'
@@ -57,12 +67,13 @@ function accept() {
       <q-card-section class="q-pb-none">
         <q-banner v-if="specificWarn" dense rounded class="bg-grey-9 text-amber-4 q-mb-sm"><template #avatar><q-icon name="warning" /></template>{{ it.nick || it.name }} is a specific magic item: it can't take property runes (GM Core p. 225). You can still add one; it will be flagged.</q-banner>
         <q-input ref="search" v-model="q" dense outlined clearable placeholder="Search runes" aria-label="Search runes" />
-        <div class="row items-center q-gutter-md q-mt-xs"><q-toggle v-model="showBad" dense label="Show ineligible" /><q-toggle v-model="free" dense label="Give for free" /></div>
+        <div class="row items-center q-gutter-md q-mt-xs"><q-toggle v-model="showBad" dense label="Show ineligible" /><q-toggle v-model="free" dense label="Give for free" /><RaritySwitch v-model="showRare" :filtered="filtered" /></div>
       </q-card-section>
+      <RaritySwitch v-model="showRare" :filtered="filtered" empty />
       <q-list ref="listEl" v-roving role="group" aria-label="Runes" separator class="q-mt-sm" style="max-height:340px;overflow:auto">
         <q-item v-for="g in stones" :key="g.uid" clickable role="button" @click="fromStone(g)">
           <q-item-section avatar><span class="ep-rune text-deep-purple-3" aria-hidden="true">ᚱ</span></q-item-section>
-          <q-item-section><q-item-label>{{ runeName(k, p.slot, g.stone.value) }}</q-item-label><q-item-label v-if="p.slot !== 'props'" caption>{{ fundFx(k, p.slot, g.stone.value) }}</q-item-label><q-item-label caption>{{ stoneNote(g) }}</q-item-label></q-item-section>
+          <q-item-section><q-item-label>{{ runeName(k, p.slot, g.stone.value) }} <RarityTag :rarity="stoneRarity(g)" /></q-item-label><q-item-label v-if="p.slot !== 'props'" caption>{{ fundFx(k, p.slot, g.stone.value) }}</q-item-label><q-item-label caption>{{ stoneNote(g) }}</q-item-label></q-item-section>
           <q-item-section side>free</q-item-section>
         </q-item>
         <q-item v-for="r in list" :key="r.value" :clickable="!r.current" :role="r.current ? 'note' : 'button'" :aria-pressed="r.current ? undefined : staged === r.value" :active="staged === r.value" active-class="bg-primary text-white" @click="!r.current && (staged = r.value, energy = null)" @dblclick="!r.current && (staged = r.value, !r.energy && accept())">
@@ -70,7 +81,7 @@ function accept() {
           <q-item-section side :class="staged === r.value ? 'text-white' : ''"><div class="text-right"><span :style="free || r.struck.cost ? 'text-decoration:line-through' : ''">{{ money(r.cost) }}</span><div v-if="r.cost !== r.price" class="text-caption">upgrade, price {{ money(r.price) }}</div></div></q-item-section>
           <q-item-section side><q-badge aria-hidden="true" color="blue-grey-8" :label="r.lvl" :style="r.struck.level ? 'text-decoration:line-through' : ''" /><span class="ep-sr">Level {{ r.lvl }}</span></q-item-section>
         </q-item>
-        <q-item v-if="!list.length && !stones.length" role="status"><q-item-section class="text-grey-6">
+        <q-item v-if="!list.length && !stones.length && !filtered.message" role="status"><q-item-section class="text-grey-6">
           {{ unaffordable ? `Nothing you can afford: you have ${money(coinsCp())}.` : 'Nothing eligible.' }}
         </q-item-section></q-item>
       </q-list>

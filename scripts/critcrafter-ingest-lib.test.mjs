@@ -503,7 +503,7 @@ test('language rarity is read from the pf2e lists, not the sf2e ones; secret is 
 test('a missing language block or list stops the build', () => {
   assert.throws(() => parseLanguageRarity('const OTHER = {}'), /LANGUAGES_BY_RARITY\.pf2e/)
   for (const gone of Object.keys(LISTS)) {
-    const { [gone]: _, ...rest } = LISTS
+    const rest = Object.fromEntries(Object.entries(LISTS).filter(([k]) => k !== gone))
     assert.throws(() => parseLanguageRarity(valuesTs(rest)), new RegExp(`no "${gone}" list`))
   }
 })

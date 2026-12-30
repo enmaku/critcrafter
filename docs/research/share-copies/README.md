@@ -75,7 +75,7 @@ Export and Share Copy agree on level, spells and gear. Gold differs (103 in the 
 
 ## Solanum
 
-**The export is level 1 and the saved character is level 2.** It lacks the level 2 feats, among other things. Do not use `solanum.json`'s `export` as a fixture.
+**The export is level 1 and the saved character is level 2.** It lacks the level 2 feats, among other things. No newer export is expected (owner, 2026-12-29), so use it as a level 1 import and take level 2 choices from the Share Copy.
 
 | Gap | Share Copy |
 | --- | --- |

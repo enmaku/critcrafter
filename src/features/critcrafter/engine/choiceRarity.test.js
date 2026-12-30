@@ -22,7 +22,10 @@ test('a base weapon type carries the rarity of the weapon it names', async () =>
 })
 
 test('a written list of weapons carries their rarity', async () => {
-  assert.deepEqual(await offered('clanWeapon', { ancestry: 'Dwarf' }), { 'Clan dagger': 'uncommon', 'Clan pistol': 'uncommon' })
+  assert.deepEqual(await offered('clanWeapon', { ancestry: 'Dwarf' }), {
+    'Clan dagger': 'uncommon',
+    'Clan pistol': 'uncommon',
+  })
 })
 
 test('options that are no entry, such as skills, have no rarity', async () => {

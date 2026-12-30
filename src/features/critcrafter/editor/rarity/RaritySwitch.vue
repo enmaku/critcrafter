@@ -25,7 +25,15 @@ function showThem(event) {
     </div>
   </template>
   <div v-else class="row items-center no-wrap">
-    <q-toggle class="rarity-switch" :model-value="modelValue" dense label="Show uncommon &amp; rare" @update:model-value="emit('update:modelValue', $event)" />
-    <span v-if="filtered.hidden" class="text-caption text-grey-5 q-ml-sm">{{ filtered.hidden.toLocaleString() }} hidden</span>
+    <q-toggle
+      class="rarity-switch"
+      :model-value="modelValue"
+      dense
+      label="Show uncommon &amp; rare"
+      @update:model-value="emit('update:modelValue', $event)"
+    />
+    <span v-if="filtered.hidden" class="text-caption text-grey-5 q-ml-sm"
+      >{{ filtered.hidden.toLocaleString() }} hidden</span
+    >
   </div>
 </template>

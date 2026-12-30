@@ -5,7 +5,8 @@ const ORDER = ['uncommon', 'rare', 'unique']
 /** Uncommon, rare or unique. No rarity, `common` and `focus` are not. */
 export const isRare = (rarity) => ORDER.includes(rarity)
 
-const listed = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words.join(''))
+const listed = (words) =>
+  words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words.join('')
 
 /**
  * @param {object[]} matches what the picker's other filters let through, in the order to list it
@@ -23,6 +24,9 @@ export function rarityFilter(matches, { rarityOf, on, keep = () => false }) {
   const hidden = matches.length - rows.length
   const out = new Set(matches.filter((e) => !counts(e)).map(rarityOf))
   const words = listed(ORDER.filter((r) => out.has(r)))
-  const message = hidden && !rows.length ? `${hidden === 1 ? 'The only match is' : `All ${hidden.toLocaleString()} matches are`} ${words}.` : ''
+  const message =
+    hidden && !rows.length
+      ? `${hidden === 1 ? 'The only match is' : `All ${hidden.toLocaleString()} matches are`} ${words}.`
+      : ''
   return { rows, hidden, words, message, counts }
 }

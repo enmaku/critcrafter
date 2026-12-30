@@ -8,17 +8,32 @@ import { parse } from '@vue/compiler-dom'
 function sfc(path) {
   const source = readFileSync(new URL(path, import.meta.url), 'utf8')
   const nodes = []
-  const walk = (n) => { if (n.type === 1) nodes.push(n); (n.children || []).forEach(walk) }
+  const walk = (n) => {
+    if (n.type === 1) nodes.push(n)
+    ;(n.children || []).forEach(walk)
+  }
   walk(parse(source.match(/<template>[\s\S]*<\/template>/)[0]))
   return { script: source.match(/<script setup>([\s\S]*?)<\/script>/)[1], nodes }
 }
-const attr = (n, name) => n.props.find((p) => (p.type === 6 && p.name === name) || (p.type === 7 && p.name === 'bind' && p.arg?.content === name))
+const attr = (n, name) =>
+  n.props.find(
+    (p) =>
+      (p.type === 6 && p.name === name) ||
+      (p.type === 7 && p.name === 'bind' && p.arg?.content === name),
+  )
 const value = (n, name) => attr(n, name)?.value?.content ?? attr(n, name)?.exp?.content
 const directive = (n, name) => n.props.find((p) => p.type === 7 && p.name === name)?.exp?.content
-const switches = (file) => file.nodes.filter((n) => n.tag === 'RaritySwitch').map((n) => [directive(n, 'model'), !!attr(n, 'empty')])
-const tags = (file) => file.nodes.filter((n) => n.tag === 'RarityTag').map((n) => value(n, 'rarity'))
+const switches = (file) =>
+  file.nodes
+    .filter((n) => n.tag === 'RaritySwitch')
+    .map((n) => [directive(n, 'model'), !!attr(n, 'empty')])
+const tags = (file) =>
+  file.nodes.filter((n) => n.tag === 'RarityTag').map((n) => value(n, 'rarity'))
 
-const PICKERS = { 'the rune slot picker': sfc('./RuneSlotPicker.vue'), 'rune learning': sfc('../plan/RuneLearn.vue') }
+const PICKERS = {
+  'the rune slot picker': sfc('./RuneSlotPicker.vue'),
+  'rune learning': sfc('../plan/RuneLearn.vue'),
+}
 
 for (const [name, file] of Object.entries(PICKERS)) {
   test(`${name}: the switch is off on each open, and the list comes from the shared filter`, () => {
@@ -28,7 +43,10 @@ for (const [name, file] of Object.entries(PICKERS)) {
   })
 
   test(`${name}: the switch sits with the other filters, and again for when every match is hidden`, () => {
-    assert.deepEqual(switches(file), [['showRare', false], ['showRare', true]])
+    assert.deepEqual(switches(file), [
+      ['showRare', false],
+      ['showRare', true],
+    ])
   })
 }
 
@@ -52,14 +70,19 @@ test('a rune’s tags use the shared rarity tag, and rarity is never struck', ()
 })
 
 test('the list says nothing of its own when rarity hid every rune', () => {
-  const empty = PICKERS['the rune slot picker'].nodes.find((n) => n.tag === 'q-item' && value(n, 'role') === 'status')
+  const empty = PICKERS['the rune slot picker'].nodes.find(
+    (n) => n.tag === 'q-item' && value(n, 'role') === 'status',
+  )
   assert.equal(directive(empty, 'if'), '!list.length && !stones.length && !filtered.message')
 })
 
 test('choosing from known runes hides nothing and has no switch', () => {
   const { script, nodes } = PICKERS['rune learning']
   assert.match(script, /on: showRare\.value \|\| w\.value\.known/)
-  assert.match(script, /keep: \(c\) => chosen\.value\.has\(c\.id\) \|\| c\.status === 'taken-twice'/)
+  assert.match(
+    script,
+    /keep: \(c\) => chosen\.value\.has\(c\.id\) \|\| c\.status === 'taken-twice'/,
+  )
   const filterRow = nodes.filter((n) => n.tag === 'RaritySwitch' && !attr(n, 'empty'))
   assert.equal(directive(filterRow[0], 'if'), '!w.known')
 })

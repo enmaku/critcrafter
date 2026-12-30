@@ -12,7 +12,8 @@ const ORB = entry('Orb', 'rare')
 const CROWN = entry('Crown', 'unique')
 const ALL = [CROWN, SWORD, ORB, PLAIN, WAND, HEX]
 
-const filter = (matches, { on = false, keep } = {}) => rarityFilter(matches, { rarityOf: (e) => e.rarity, on, keep })
+const filter = (matches, { on = false, keep } = {}) =>
+  rarityFilter(matches, { rarityOf: (e) => e.rarity, on, keep })
 const names = (r) => r.rows.map((e) => e.name)
 
 test('off, only common, focus and unrated entries are listed, in their order, and the rest are counted', () => {
@@ -44,7 +45,10 @@ test('with every match hidden it says so, for one and for many', () => {
   assert.equal(filter([WAND]).message, 'The only match is uncommon.')
   assert.equal(filter([ORB, ORB, ORB]).message, 'All 3 matches are rare.')
   assert.equal(filter([ORB, WAND]).message, 'All 2 matches are uncommon and rare.')
-  assert.equal(filter(Array(1200).fill(ORB)).message, `All ${(1200).toLocaleString()} matches are rare.`)
+  assert.equal(
+    filter(Array(1200).fill(ORB)).message,
+    `All ${(1200).toLocaleString()} matches are rare.`,
+  )
 })
 
 test('there is no message while something is listed, or when nothing matched at all', () => {
@@ -56,6 +60,9 @@ test('there is no message while something is listed, or when nothing matched at 
 test('tab and category counts follow the switch and include kept entries', () => {
   const count = (o) => ALL.filter(filter([], o).counts).map((e) => e.name)
   assert.deepEqual(count(), ['Sword', 'Rock', 'Hex'])
-  assert.deepEqual(count({ on: true }), ALL.map((e) => e.name))
+  assert.deepEqual(
+    count({ on: true }),
+    ALL.map((e) => e.name),
+  )
   assert.deepEqual(count({ keep: (e) => e === CROWN }), ['Crown', 'Sword', 'Rock', 'Hex'])
 })

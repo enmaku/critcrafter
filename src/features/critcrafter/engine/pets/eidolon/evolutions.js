@@ -28,7 +28,7 @@ function spellOptions(book, tradition, rank) {
     lists.get(book).set(key, book.list('spell').filter((s) => {
       const t = s.system.traits
       return t?.traditions?.includes(tradition) && !t.value?.includes('focus') && !s.system.ritual && (rank ? !isCantrip(s) && spellRank(s) === rank : isCantrip(s))
-    }).map((s) => ({ id: s.id, name: s.name, fx: plain(s.description).slice(0, 220), ...(s.system.traits.rarity === 'common' ? {} : { why: `${capital(s.system.traits.rarity)}: needs access` }) }))
+    }).map((s) => ({ id: s.id, name: s.name, fx: plain(s.description).slice(0, 220), rarity: s.system.traits.rarity }))
       .sort((a, b) => a.name.localeCompare(b.name)))
   }
   return lists.get(book).get(key)

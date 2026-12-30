@@ -21,10 +21,9 @@ function grants(build) {
 }
 
 const fromFeat = (e) => `${e.entry.name} (level ${e.level})`
-const legacyNote = (r) => `${r.rarity !== 'common' ? `${r.rarity[0].toUpperCase()}${r.rarity.slice(1)}. ` : ''}`
 const animalOption = (r) => ({
-  id: `animal:${r.key}`, name: r.name,
-  fx: `${legacyNote(r)}${r.sizes.join(' or ')} · ${r.attacks.map((a) => `${a.name} ${a.damage}`).join(', ')} · Speed ${Object.entries(r.speeds).map(([k, v]) => `${k === 'land' ? '' : `${k} `}${v} ft`).join(', ')}.${r.supportBenefit ? ` Support benefit: ${r.supportBenefit}` : ''} (${r.title})`,
+  id: `animal:${r.key}`, name: r.name, rarity: r.rarity,
+  fx: `${r.sizes.join(' or ')} · ${r.attacks.map((a) => `${a.name} ${a.damage}`).join(', ')} · Speed ${Object.entries(r.speeds).map(([k, v]) => `${k === 'land' ? '' : `${k} `}${v} ft`).join(', ')}.${r.supportBenefit ? ` Support benefit: ${r.supportBenefit}` : ''} (${r.title})`,
 })
 const ANIMALS = table.rows.map(animalOption)
 

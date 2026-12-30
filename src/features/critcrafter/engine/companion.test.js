@@ -82,6 +82,15 @@ test('a nimble, ambusher horse at 16 matches the worked numbers', async () => {
   assert.equal(pet(s).name, 'Dusty')
 })
 
+test('the animals carry their rarity as a field, not in words at the start of the description', async () => {
+  const s = await ranger()
+  const { options } = pet(s).choices.find((c) => c.key === 'animal')
+  const of = (name) => options.find((o) => o.name === name)
+  assert.equal(of('Badger').rarity, 'common')
+  assert.equal(of('Air Elemental').rarity, 'uncommon')
+  for (const o of options) assert.doesNotMatch(o.fx, /^(Uncommon|Rare|Unique)\b/, o.name)
+})
+
 test('an option that cannot be taken says why', async () => {
   const s = await druid(16, DRUID_16)
   set(s, 'animal', 'animal:wolf')

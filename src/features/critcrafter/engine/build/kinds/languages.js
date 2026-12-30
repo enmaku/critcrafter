@@ -29,11 +29,17 @@ function repeats({ build, slot, value }) {
   const known = new Set(knownLanguages(build, slot.level, slot).map(keyOf))
   return (value || []).filter((x) => known.has(keyOf(x)))
 }
-/** A typed or picked language: one of the rules', whatever its capitals, or a custom one. */
+/** A typed or picked language: one of the rules', whatever its capitals, or a custom one. Its rarity is never stored. */
 function named(book, x) {
-  if (typeof x !== 'string') return x.custom ? named(book, x.custom) : x
+  if (typeof x !== 'string') return x.custom ? named(book, x.custom) : withoutRarity(x)
   const key = x.trim().toLowerCase()
-  return [COMMON, ...book.languages].find((l) => l.id === key || keyOf(l) === key) || (key ? { custom: x.trim() } : null)
+  const found = [COMMON, ...book.languages].find((l) => l.id === key || keyOf(l) === key)
+  return found ? withoutRarity(found) : key ? { custom: x.trim() } : null
+}
+function withoutRarity(language) {
+  const ref = { ...language }
+  delete ref.rarity
+  return ref
 }
 
 export default {
@@ -59,10 +65,11 @@ export default {
   choice({ build, slot, value, without }) {
     const known = knownLanguages(without, slot.level)
     const has = new Set(known.map(keyOf))
+    const rarityOf = new Map(build.book.languages.map((l) => [keyOf(l), l.rarity]))
     const extra = (value || []).filter((x) => x.custom && !has.has(keyOf(x))).map((x) => ({ id: x.custom, name: x.custom, why: '' }))
     return {
       count: countOf(build, slot), notes: slot.level > 1 || slot.count || ancestryOf(build) ? [] : ['Choose an ancestry first.'],
-      options: [...known.map((x) => ({ id: x.id || x.custom, name: nameOf(x), why: 'Already known' })), ...build.book.languages.filter((l) => !has.has(keyOf(l))).map((l) => ({ ...l, why: '' })), ...extra],
+      options: [...known.map((x) => ({ id: x.id || x.custom, name: nameOf(x), rarity: rarityOf.get(keyOf(x)), why: 'Already known' })), ...build.book.languages.filter((l) => !has.has(keyOf(l))).map((l) => ({ ...l, why: '' })), ...extra],
     }
   },
 }

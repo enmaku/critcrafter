@@ -2,18 +2,19 @@
 // #709: save a copy (name, then where, as on a first save), and a choice shown without its picker.
 import { computed } from 'vue'
 import { lib } from '../library/library.js'
-import { state, slotText, petName, optionsFor } from '../store/index.js'
+import { state, slotText, petName, optionsFor, choiceFor } from '../store/index.js'
 import { choicesFor } from '../pets/pets.js'
 import { DETAIL_FIELDS } from '../plan/details.js'
 import { shownDetails } from '../store/plan.js'
 import { view, ro, saveCopy } from './view.js'
+import RarityTag from '../rarity/RarityTag.vue'
 const slot = computed(() => (ro.value && !state.petChoice && state.picking && state.slots.find((s) => s.id === state.picking)) || null)
 const pet = computed(() => (ro.value && state.petChoice && choicesFor(state.petChoice.pet).find((r) => r.key === state.petChoice.key)) || null)
 const info = computed(() => {
-  if (pet.value) { const names = String(pet.value.value || '').split(', '); return { title: `${petName(pet.value.pet)} · ${pet.value.label}`, value: pet.value.value, text: pet.value.text || (pet.value.options || []).filter((o) => names.includes(o.name)).map((o) => o.fx).join(' ') } }
+  if (pet.value) { const names = String(pet.value.value || '').split(', '); return { title: `${petName(pet.value.pet)} · ${pet.value.label}`, value: pet.value.value, text: pet.value.text || (pet.value.options || []).filter((o) => names.includes(o.name)).map((o) => o.fx).join(' '), rarity: pet.value.options?.find((o) => o.name === pet.value.value)?.rarity } }
   const s = slot.value; if (!s) return null
   const cur = ['feat', 'pick'].includes(s.kind) ? optionsFor(s).find((o) => o.name === s.value) : null
-  return { title: `Level ${s.level} · ${s.label}`, value: s.kind === 'details' ? '' : slotText(s), text: cur?.text(), traits: cur?.traits, sub: s.kind === 'feat' && cur?.lvl ? `Feat ${cur.lvl} · ${cur.src}` : '', details: s.kind === 'details' }
+  return { title: `Level ${s.level} · ${s.label}`, value: s.kind === 'details' ? '' : slotText(s), text: cur?.text(), traits: cur?.traits, rarity: s.kind === 'sub' ? choiceFor(s, s.value).options?.find((o) => o.name === s.value)?.rarity : cur?.rarity, sub: s.kind === 'feat' && cur?.lvl ? `Feat ${cur.lvl} · ${cur.src}` : '', details: s.kind === 'details' }
 })
 const close = () => { state.picking = null; state.petChoice = null }
 </script>
@@ -22,7 +23,7 @@ const close = () => { state.picking = null; state.petChoice = null }
     <q-card-section class="row items-center no-wrap q-pb-sm"><div class="cc-label col">{{ info.title }}</div><q-btn flat round dense icon="close" aria-label="Close" @click="close" /></q-card-section>
     <q-card-section class="q-pt-none">
       <template v-if="info.details"><div v-for="[k, l] in DETAIL_FIELDS.filter(([k]) => shownDetails[k])" :key="k" class="row no-wrap q-mb-xs"><div class="text-grey-6" style="width:130px">{{ l }}</div><div class="col">{{ shownDetails[k] }}</div></div></template>
-      <template v-else><div class="text-h6">{{ info.value || 'Not chosen' }}</div><div v-if="info.sub" class="text-caption text-grey-5">{{ info.sub }}</div>
+      <template v-else><div class="text-h6">{{ info.value || 'Not chosen' }} <RarityTag :rarity="info.rarity" /></div><div v-if="info.sub" class="text-caption text-grey-5">{{ info.sub }}</div>
         <div v-if="info.traits?.length" class="q-my-xs"><q-chip v-for="t in info.traits" :key="t" dense outline size="sm">{{ t }}</q-chip></div>
         <div v-if="info.text" class="text-grey-4 q-mt-sm" style="white-space:pre-line">{{ info.text }}</div></template>
     </q-card-section>

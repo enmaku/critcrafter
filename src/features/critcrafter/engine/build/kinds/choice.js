@@ -2,12 +2,15 @@
 // anything the rules data uses; the character keeps its id (answerId), and the interface names each option by it.
 import { test } from '../../rules/predicate.js'
 import { rolled, answerId } from '../../rules/elements/choiceSet.js'
+import { rarityOf } from '../../rarity.js'
 import { isLore, skillName, RANKS } from '../../text/labels.js'
 import { answerOf } from '../../character.js'
 import { runeHost, runeName } from '../../gear/runes.js'
 import { loreNamed } from '../lores.js'
 
 const idOf = (o) => o.id ?? answerId(o)
+/** The entry an option names, for its rarity: its own, the one its value is, or (a weapon written by its base type) the weapon. */
+const entryOf = (build, { entry, value }) => entry || (typeof value === 'string' ? build.book.get(value) || build.book.get(`equipment:${value}`) : null)
 const find = (slot, id) => slot.options().find((o) => String(idOf(o)) === String(id))
 /** What an answer the rules no longer offer is called: the entry's name, or a rune's by the words the rune list uses ("Greater astral"). */
 const nameOf = (build, value) => {
@@ -53,7 +56,8 @@ export default {
       const id = String(idOf(o))
       const fits = test(o.predicate, have) !== false
       const rank = slot.ranks ? skills[id] || 0 : undefined
-      return { id, name: o.label, rank, why: o.why ? o.why : fits ? '' : slot.ranks ? lack(o, id, rank, have) : 'Not open to this character' }
+      const entry = entryOf(build, o)
+      return { id, name: o.label, rank, ...(entry && { rarity: rarityOf(entry) }), why: o.why ? o.why : fits ? '' : slot.ranks ? lack(o, id, rank, have) : 'Not open to this character' }
     })
     return {
       ...(slot.needs && !shown.length ? { needs: slot.needs } : {}),

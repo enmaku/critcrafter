@@ -5,6 +5,7 @@ import { costOf } from './value.js'
 import { isInvestable } from './items.js'
 import { shownName } from './inventory.js'
 import { omit } from '../omit.js'
+import { rarityOf } from '../rarity.js'
 
 /** The character with `change(runes)` as the runes of one item; what is empty is left out. */
 export function withRunes(character, uid, change) {
@@ -62,8 +63,6 @@ export function runeCost(view, { uid, slot, value, index, selections }) {
   }
 }
 
-const CAPITAL = (s) => s[0].toUpperCase() + s.slice(1)
-
 /**
  * What can go in one place of an item, each with every reason it would be refused (`whys`, `k` the part of its row they strike).
  * `current` marks what is there now. Energy-resistant comes once for each damage type.
@@ -86,11 +85,10 @@ export function runeChoices(view, uid, slot, index, free = false) {
     const current = slot === 'property' ? !!there && there.id === value && there.selections?.damageType === selections?.damageType : there === value
     const { cp } = runeCost(view, { uid, slot, value, index, selections })
     const level = entry.system.level.value
-    const rarity = entry.system.traits.rarity || 'common'
+    const rarity = rarityOf(entry)
     const whys = []
     if (!current) {
       if (level > view.level) whys.push({ k: 'level', text: `Rune ${level}, above your level` })
-      if (rarity !== 'common') whys.push({ k: 'rarity', text: `${CAPITAL(rarity)}: needs access` })
       if (slot === 'property' && !selections && runes.property.some((r) => r.index !== index && !r.blessed && r.ref.id === entry.id)) whys.push({ k: 'name', text: 'Already on this item: a second copy would not count' })
       const usage = slot === 'property' ? usageProblem(g.entry, entry) : ''
       if (usage) whys.push({ k: 'usage', text: usage })

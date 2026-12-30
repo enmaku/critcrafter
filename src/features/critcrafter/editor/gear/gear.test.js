@@ -235,18 +235,17 @@ test('a runed item sells for half its runes, and a kit is bought as what is in i
 })
 
 test('an item the picker promised to flag is flagged on its row and in its dialog (#918)', () => {
-  // The picker says an above-level or uncommon item "can still be added; it will be flagged". Genius Diadem (item 18,
-  // rare) on this level-5 character is both.
+  // The picker says an above-level item "can still be added; it will be flagged". Genius Diadem (item 18, rare) on this
+  // level-5 character is one. Its rarity is shown, never flagged (#36).
   const diadem = add('Genius Diadem')
-  assert.equal(flagWhy(diadem), 'Item 18, above your level · Rare: needs access from your GM')
+  assert.equal(flagWhy(diadem), 'Item 18, above your level')
   // Ordinary items are flagged for nothing.
   const sword = add('Longsword')
   assert.deepEqual([flagWhy(sword), flagWhy(row('Staff'))], ['', ''])
-  // The level half of the flag lifts when the character reaches the item's level; the access half stays.
+  // The flag lifts when the character reaches the item's level.
   apply({ type: 'setLevel', level: 18 })
-  assert.equal(flagWhy(diadem), 'Rare: needs access from your GM')
-  assert.equal(flagWhy(sword), '')
-  // An item the rules don't have is never flagged for its level or rarity: there are none to read.
+  assert.deepEqual([flagWhy(diadem), flagWhy(sword)], ['', ''])
+  // An item the rules don't have is never flagged for its level: there is none to read.
   const horn = { uid: 'x', id: null, name: 'Gunpowder horn (Guns & Gears)', unsupported: 'Gunpowder horn (Guns & Gears)' }
   assert.equal(flagWhy(horn), '')
 })
@@ -255,10 +254,9 @@ test('the row mark, the item dialog and the picker all say the flag the same way
   const src = (name) => readFileSync(new URL(`./${name}`, import.meta.url), 'utf8')
   assert.match(src('GearMarks.vue'), /flagWhy\(/)
   assert.match(src('ItemDialog.vue'), /flagWhy\(/)
-  // The picker's banner promises the flag with the same phrases the flag itself uses.
-  const picker = src('ItemPicker.vue')
-  assert.match(picker, /levelWhy\(/)
-  assert.match(picker, /rarityWhy\(/)
+  // The picker's banner promises the flag with the same phrase the flag itself uses, and neither asks about access (#36).
+  assert.match(src('ItemPicker.vue'), /levelWhy\(/)
+  for (const name of ['ItemPicker.vue', 'GearMarks.vue', 'ItemDialog.vue', 'gear.js']) assert.doesNotMatch(src(name), /needs access|rarityWhy|'access'/, name)
 })
 
 test('the delete confirmation ends its contents sentence and never asks twice (#919)', () => {

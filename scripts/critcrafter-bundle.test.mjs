@@ -355,3 +355,26 @@ test('a key the localisation files lack fails the build and names the entry', ()
   const rules = [{ key: 'ItemAlteration', property: 'description', mode: 'add', value: [{ text: 'PF2E.Nope' }] }]
   assert.throws(() => build([doc('feats', 'breath', { system: { rules } })]), /feat:breath.*PF2E\.Nope/)
 })
+
+// ---- language rarity ----------------------------------------------------------
+
+const ancestry = (slug, languages, more = [], over = {}) =>
+  doc('ancestries', slug, { type: 'ancestry', system: { languages: { value: languages }, additionalLanguages: { value: more } }, ...over })
+const RARITY = { dwarven: 'common', elven: 'common', petran: 'uncommon', strix: 'rare' }
+
+test("each ancestry carries the rarity of the non-common languages it lists, under its own tags", () => {
+  const ogl = { license: 'OGL', remaster: false, title: 'Pathfinder Player Core 2' }
+  const bundle = build(
+    [ancestry('dwarf', ['common', 'dwarven'], ['petran', 'elven']), ancestry('strix', ['common', 'strix'], ['petran'], { publication: ogl }), ancestry('human', ['common'], ['elven'])],
+    { languageRarity: RARITY },
+  )
+  assert.deepEqual(entryOf(bundle, 'ancestry:dwarf').system.languageRarity, { petran: 'uncommon' })
+  assert.deepEqual(entryOf(bundle, 'ancestry:strix').system.languageRarity, { petran: 'uncommon', strix: 'rare' })
+  assert.equal(entryOf(bundle, 'ancestry:human').system.languageRarity, undefined)
+  assert.deepEqual(bundle.manifest.files.map((f) => [f.license, f.category]), [['OGL', 'ancestry'], ['ORC', 'ancestry']])
+})
+
+test('a listed language with no rarity stops the build', () => {
+  assert.throws(() => build([ancestry('dwarf', ['common', 'dwarven'], ['wildsong'])], { languageRarity: RARITY }), /ancestry:dwarf.*"wildsong" has no rarity/)
+  assert.throws(() => build([ancestry('dwarf', ['dwarven'])]), /ancestry:dwarf.*"dwarven" has no rarity/)
+})

@@ -13,6 +13,26 @@ export const RULES_META_DOC = 'current'
  */
 export const PINNED_FOUNDRY_SHA = '909e0d084efa09a58c66da24c75f85d2fcc7ced1'
 
+/** Where Foundry rates languages, in the clone. */
+export const LANGUAGE_VALUES_PATH = 'src/module/actor/creature/values.ts'
+
+/**
+ * Slug to rarity from `LANGUAGES_BY_RARITY.pf2e` (not its `sf2e` sibling). The file is TypeScript, so this reads its text.
+ * The `secret` list has to be there but gives no rarity: an ancestry that lists one of its languages fails the build.
+ */
+export function parseLanguageRarity(source) {
+  const block = source.match(/const LANGUAGES_BY_RARITY\b[^{]*\{\s*pf2e:\s*\{([^}]*)\}/)?.[1]
+  if (!block) throw new Error(`${LANGUAGE_VALUES_PATH}: no LANGUAGES_BY_RARITY.pf2e block`)
+  const slugs = (list) => {
+    const body = block.match(new RegExp(`\\b${list}:\\s*\\[([^\\]]*)\\]`))?.[1]
+    if (body === undefined) throw new Error(`${LANGUAGE_VALUES_PATH}: LANGUAGES_BY_RARITY.pf2e has no "${list}" list`)
+    return [...body.matchAll(/["']([^"']+)["']/g)].map(([, slug]) => slug)
+  }
+  const rated = ['common', 'uncommon', 'rare'].flatMap((rarity) => slugs(rarity).map((slug) => [slug, rarity]))
+  slugs('secret')
+  return Object.fromEntries(rated)
+}
+
 /** Top-level directory under packs/pf2e/ -> corpus type. */
 export const PACK_TYPES = {
   feats: 'feat',

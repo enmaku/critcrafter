@@ -49,6 +49,6 @@ test('the rows and the detail pane carry the shared rarity tag', () => {
 
 test('the choice shown without its picker tags the rarity too', () => {
   const view = read('../viewerLink/ViewDialogs.vue')
-  assert.match(view, /rarity: cur\?\.rarity/)
+  assert.match(view, /cur\?\.rarity/)
   assert.match(view, /<RarityTag :rarity="info\.rarity" \/>/)
 })

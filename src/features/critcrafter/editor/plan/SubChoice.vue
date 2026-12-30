@@ -1,19 +1,29 @@
 <script setup>
 // #669: the choice inside an entry: a skill (rank ladder letters), a Lore (type or pick; custom allowed) or one of its
-// own options. Ineligible ones hidden until "Show ineligible" (site standard); the current answer always listed.
+// own options. Ineligible ones hidden until "Show ineligible" (site standard), non-common ones until the Rarity switch (#36);
+// the current answer always listed.
 import ChipBtn from '../a11y/ChipBtn.vue'
 import { computed, ref } from 'vue'
 import { slotById, choiceFor } from '../store/index.js'
 import RankDot from './RankDot.vue'
 import LoreAdd from './LoreAdd.vue'
 import { loreName } from './lores.js'
+import { rarityFilter } from '../rarity/rarity.js'
+import RaritySwitch from '../rarity/RaritySwitch.vue'
+import RarityTag from '../rarity/RarityTag.vue'
 import { gs } from '../gear/gear.js'
 const props = defineProps({ slotId: { type: String, required: true }, modelValue: { type: String, default: null } })
 const emit = defineEmits(['update:modelValue'])
 const info = computed(() => choiceFor(slotById(props.slotId), props.modelValue))
 const opts = computed(() => info.value.options)
 const showBad = ref(false)
-const rows = computed(() => opts.value.filter((o) => showBad.value || !o.why || o.name === props.modelValue))
+// Everything "Show ineligible" lets through; the Rarity switch has the last word.
+const matches = computed(() => opts.value.filter((o) => showBad.value || !o.why || o.name === props.modelValue))
+const showRare = ref(false)
+const current = computed(() => slotById(props.slotId).value)
+const filtered = computed(() => rarityFilter(matches.value, { rarityOf: (o) => o.rarity, on: showRare.value, keep: (o) => o.name === props.modelValue || o.name === current.value }))
+const rows = computed(() => filtered.value.rows)
+const hasRarity = computed(() => opts.value.some((o) => o.rarity))
 const loreNames = () => opts.value.filter((o) => !o.why || o.name === props.modelValue).map((o) => o.name) // one that can't be chosen can still be typed
 const loreOpts = ref(loreNames())
 function filterLore(val, update) { update(() => { const n = val.toLowerCase(); loreOpts.value = loreNames().filter((x) => x.toLowerCase().includes(n)) }) }
@@ -37,9 +47,11 @@ function addLore(val, done) { const name = loreName(val, opts.value.map((o) => o
       <q-btn unelevated no-caps color="primary" icon="add" label="Add an item" @click="gs.picker = { mode: 'buy', cat: need.cat }" />
     </div>
     <template v-else>
+      <RaritySwitch v-if="hasRarity" v-model="showRare" :filtered="filtered" class="q-mb-sm text-caption" />
+      <RaritySwitch v-if="hasRarity" v-model="showRare" :filtered="filtered" empty />
       <div class="row items-center q-gutter-xs">
         <ChipBtn v-for="o in rows" :key="o.name" dense :aria-pressed="modelValue === o.name" :outline="modelValue !== o.name" :color="modelValue === o.name ? 'primary' : o.why ? 'grey-8' : undefined" :text-color="modelValue === o.name ? 'white' : o.why ? 'grey-5' : undefined" @click="emit('update:modelValue', o.name)">
-          <RankDot v-if="o.rank !== undefined" :rank="o.rank" class="q-mr-xs" />{{ o.name }}<q-tooltip v-if="o.why || o.note">{{ o.why || o.note }}</q-tooltip></ChipBtn>
+          <RankDot v-if="o.rank !== undefined" :rank="o.rank" class="q-mr-xs" />{{ o.name }} <RarityTag :rarity="o.rarity" /><q-tooltip v-if="o.why || o.note">{{ o.why || o.note }}</q-tooltip></ChipBtn>
       </div>
       <LoreAdd v-if="info.lores" class="q-mt-sm" style="max-width:320px" :lores="info.lores" :options="opts" @add="emit('update:modelValue', $event)" />
       <q-toggle v-if="opts.some((o) => o.why)" v-model="showBad" dense size="sm" label="Show ineligible" class="q-mt-xs text-caption" />

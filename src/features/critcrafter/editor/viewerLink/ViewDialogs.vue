@@ -2,7 +2,7 @@
 // #709: save a copy (name, then where, as on a first save), and a choice shown without its picker.
 import { computed } from 'vue'
 import { lib } from '../library/library.js'
-import { state, slotText, petName, optionsFor } from '../store/index.js'
+import { state, slotText, petName, optionsFor, choiceFor } from '../store/index.js'
 import { choicesFor } from '../pets/pets.js'
 import { DETAIL_FIELDS } from '../plan/details.js'
 import { shownDetails } from '../store/plan.js'
@@ -14,7 +14,7 @@ const info = computed(() => {
   if (pet.value) { const names = String(pet.value.value || '').split(', '); return { title: `${petName(pet.value.pet)} · ${pet.value.label}`, value: pet.value.value, text: pet.value.text || (pet.value.options || []).filter((o) => names.includes(o.name)).map((o) => o.fx).join(' '), rarity: pet.value.options?.find((o) => o.name === pet.value.value)?.rarity } }
   const s = slot.value; if (!s) return null
   const cur = ['feat', 'pick'].includes(s.kind) ? optionsFor(s).find((o) => o.name === s.value) : null
-  return { title: `Level ${s.level} · ${s.label}`, value: s.kind === 'details' ? '' : slotText(s), text: cur?.text(), traits: cur?.traits, rarity: cur?.rarity, sub: s.kind === 'feat' && cur?.lvl ? `Feat ${cur.lvl} · ${cur.src}` : '', details: s.kind === 'details' }
+  return { title: `Level ${s.level} · ${s.label}`, value: s.kind === 'details' ? '' : slotText(s), text: cur?.text(), traits: cur?.traits, rarity: s.kind === 'sub' ? choiceFor(s, s.value).options?.find((o) => o.name === s.value)?.rarity : cur?.rarity, sub: s.kind === 'feat' && cur?.lvl ? `Feat ${cur.lvl} · ${cur.src}` : '', details: s.kind === 'details' }
 })
 const close = () => { state.picking = null; state.petChoice = null }
 </script>

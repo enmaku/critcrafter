@@ -11,7 +11,7 @@ import RarityTag from '../rarity/RarityTag.vue'
 const slot = computed(() => (ro.value && !state.petChoice && state.picking && state.slots.find((s) => s.id === state.picking)) || null)
 const pet = computed(() => (ro.value && state.petChoice && choicesFor(state.petChoice.pet).find((r) => r.key === state.petChoice.key)) || null)
 const info = computed(() => {
-  if (pet.value) { const names = String(pet.value.value || '').split(', '); return { title: `${petName(pet.value.pet)} · ${pet.value.label}`, value: pet.value.value, text: pet.value.text || (pet.value.options || []).filter((o) => names.includes(o.name)).map((o) => o.fx).join(' ') } }
+  if (pet.value) { const names = String(pet.value.value || '').split(', '); return { title: `${petName(pet.value.pet)} · ${pet.value.label}`, value: pet.value.value, text: pet.value.text || (pet.value.options || []).filter((o) => names.includes(o.name)).map((o) => o.fx).join(' '), rarity: pet.value.options?.find((o) => o.name === pet.value.value)?.rarity } }
   const s = slot.value; if (!s) return null
   const cur = ['feat', 'pick'].includes(s.kind) ? optionsFor(s).find((o) => o.name === s.value) : null
   return { title: `Level ${s.level} · ${s.label}`, value: s.kind === 'details' ? '' : slotText(s), text: cur?.text(), traits: cur?.traits, rarity: cur?.rarity, sub: s.kind === 'feat' && cur?.lvl ? `Feat ${cur.lvl} · ${cur.src}` : '', details: s.kind === 'details' }

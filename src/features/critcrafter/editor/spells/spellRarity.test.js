@@ -47,7 +47,7 @@ test('heightening and preparing again hide nothing by rarity', () => {
 
 // Picker wiring: both pickers filter, switch and tag through the shared pieces only.
 const part = (file, tag) => readFileSync(new URL(file, import.meta.url), 'utf8').match(new RegExp(`<${tag}[^>]*>([\\s\\S]*)</${tag.split(' ')[0]}>`))[1]
-const PICKERS = [['SpellPicker.vue', 'pickerListing', ['r.rarity', 'cur.rarity']], ['../plan/SpellLearn.vue', 'learnListing', ['c.entry.system.traits.rarity']]]
+const PICKERS = [['SpellPicker.vue', 'pickerListing', ['r.rarity', 'cur.rarity']], ['../plan/SpellLearn.vue', 'learnListing', ['rarityOf(c.entry)']]]
 
 for (const [file, listing, tagged] of PICKERS) {
   test(`${file}: the switch is off each time it opens, with the shared filter, switch and tag`, () => {

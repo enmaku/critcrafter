@@ -65,5 +65,5 @@ test('choosing from known runes hides nothing and has no switch', () => {
 })
 
 test('a learnable rune row carries the shared tag', () => {
-  assert.deepEqual(tags(PICKERS['rune learning']), ['c.entry.system.traits.rarity'])
+  assert.deepEqual(tags(PICKERS['rune learning']), ['rarityOf(c.entry)'])
 })

@@ -5,6 +5,7 @@ import { costOf } from './value.js'
 import { isInvestable } from './items.js'
 import { shownName } from './inventory.js'
 import { omit } from '../omit.js'
+import { rarityOf } from '../rarity.js'
 
 /** The character with `change(runes)` as the runes of one item; what is empty is left out. */
 export function withRunes(character, uid, change) {
@@ -84,7 +85,7 @@ export function runeChoices(view, uid, slot, index, free = false) {
     const current = slot === 'property' ? !!there && there.id === value && there.selections?.damageType === selections?.damageType : there === value
     const { cp } = runeCost(view, { uid, slot, value, index, selections })
     const level = entry.system.level.value
-    const rarity = entry.system.traits.rarity || 'common'
+    const rarity = rarityOf(entry)
     const whys = []
     if (!current) {
       if (level > view.level) whys.push({ k: 'level', text: `Rune ${level}, above your level` })

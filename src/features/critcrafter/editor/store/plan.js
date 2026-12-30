@@ -6,6 +6,7 @@ import { view, apply, keep, draft, repairs } from './session.js'
 import { LEVELS, skillId } from '../../engine/index.js'
 export { LEVELS }
 import { plainText } from './plainText.js'
+import { rarityOf } from '../../engine/rarity.js'
 
 // fresh: the level just reached (its button is marked New). broke: what the last change flagged or removed, for a toast.
 export const lv = reactive({ fresh: null, broke: null })
@@ -68,7 +69,7 @@ export const neededBy = (s, entry) => view.value.neededBy(s.id, entry).map(({ id
 /** Every entry for a slot: { id, name, lvl, rarity, traits, src, text(), status, why, checks }. */
 export function optionsFor(s) {
   return (view.value.choice(s.id)?.options || []).map((o) => ({
-    id: o.id, name: o.name, lvl: o.entry.system.level?.value ?? 1, rarity: o.entry.system.traits?.rarity || 'common', traits: o.entry.system.traits?.value || [],
+    id: o.id, name: o.name, lvl: o.entry.system.level?.value ?? 1, rarity: rarityOf(o.entry), traits: o.entry.system.traits?.value || [],
     src: o.entry.title, status: o.status, why: o.why, checks: o.checks, text: () => plainText(o.entry),
   }))
 }

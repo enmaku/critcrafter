@@ -10,11 +10,11 @@ import { vRoving } from '../a11y/roving.js'
 import { rarityFilter } from '../rarity/rarity.js'
 import RaritySwitch from '../rarity/RaritySwitch.vue'
 import RarityTag from '../rarity/RarityTag.vue'
+import { rarityOf } from '../../engine/rarity.js'
 const props = defineProps({ slotId: { type: String, required: true }, modelValue: { type: Array, default: () => [] } })
 const emit = defineEmits(['update:modelValue'])
 const w = computed(() => view.value.choice(props.slotId))
 const q = ref(''); const showHigh = ref(false); const showRare = ref(false)
-const rarityOf = (c) => c.entry.system.traits.rarity
 const search = ref(null); const list = ref(null)
 usePickerKeys({ search, list })
 const chosen = computed(() => new Set(props.modelValue.map((r) => r.id)))
@@ -24,7 +24,7 @@ const matches = computed(() => {
   return w.value.options.filter((c) => (!needle || c.name.toLowerCase().includes(needle)) && (showHigh.value || c.status !== 'level' || chosen.value.has(c.id)))
 })
 // Listed whatever its rarity: a rune chosen here or learned at another step.
-const filtered = computed(() => rarityFilter(matches.value, { rarityOf, on: showRare.value || w.value.known, keep: (c) => chosen.value.has(c.id) || c.status === 'taken-twice' }))
+const filtered = computed(() => rarityFilter(matches.value, { rarityOf: (c) => rarityOf(c.entry), on: showRare.value || w.value.known, keep: (c) => chosen.value.has(c.id) || c.status === 'taken-twice' }))
 const groups = computed(() => {
   const found = filtered.value.rows
   return [...new Set(found.map((c) => c.level))].sort((a, b) => a - b).map((l) => ({ l, items: found.filter((c) => c.level === l) }))
@@ -58,7 +58,7 @@ const caption = (c) => [c.entry.system.traits.value.filter((t) => t !== 'rune').
         <q-list dense role="group" :aria-label="`Level ${g.l}`">
           <q-item v-for="c in g.items" :key="c.id" dense :clickable="!taken(c)" role="option" :aria-selected="chosen.has(c.id)" :aria-disabled="taken(c) ? 'true' : undefined" @click="toggle(c)" :class="{ 'text-grey-6': taken(c) }">
             <q-item-section avatar style="min-width:32px"><q-icon :name="chosen.has(c.id) || taken(c) ? 'check_box' : 'check_box_outline_blank'" :color="taken(c) ? 'grey-7' : chosen.has(c.id) ? 'primary' : 'grey-5'" /></q-item-section>
-            <q-item-section><q-item-label>{{ c.name }} <RarityTag :rarity="c.entry.system.traits.rarity" /></q-item-label><q-item-label caption>{{ caption(c) }}</q-item-label></q-item-section>
+            <q-item-section><q-item-label>{{ c.name }} <RarityTag :rarity="rarityOf(c.entry)" /></q-item-label><q-item-label caption>{{ caption(c) }}</q-item-label></q-item-section>
             <q-item-section side><span v-if="taken(c)" class="text-caption">learned at level {{ c.learned }}</span><span v-else-if="c.status === 'level'" class="text-caption text-warning">level {{ c.level }} rune</span></q-item-section>
             <q-item-section side><ReadButton :of="c.id" :name="c.name" /></q-item-section>
           </q-item>

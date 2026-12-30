@@ -7,6 +7,7 @@ import { rules } from '../rules/rules.js'
 import { spellRank, traditionsOf, isFocus } from '../../engine/casting/spells.js'
 import { ro } from '../viewerLink/view.js' // #974: a read-only character's prepared spells are not the visitor's to change
 import { rarityFilter } from '../rarity/rarity.js'
+import { rarityOf } from '../../engine/rarity.js'
 
 /** Set by the store (session.js), which this module must not import: `apply(action)` does an engine action. */
 export const engine = { apply: null }
@@ -18,7 +19,7 @@ function spells() {
   if (listed?.bundle !== bundle) {
     const list = (bundle?.entries || []).filter((e) => e.category === 'spell').map((e) => {
       const focus = isFocus(e)
-      return { id: e.id, n: e.name, r: spellRank(e), t: traditionsOf(e), traits: e.system.traits?.value || [], focus, rarity: focus ? '' : e.system.traits?.rarity || '' }
+      return { id: e.id, n: e.name, r: spellRank(e), t: traditionsOf(e), traits: e.system.traits?.value || [], focus, rarity: focus ? '' : rarityOf(e) }
     }).sort((a, b) => a.n.localeCompare(b.n))
     listed = { bundle, list, byName: new Map(list.map((x) => [x.n, x])) }
   }
@@ -224,7 +225,7 @@ export function pickerListing(c, pick, { showRare = false, staged = null, ...fil
 }
 /** `learnRows` behind the step's Rarity switch: chosen and already-known spells stay listed. */
 export function learnListing(w, chosen, { showRare = false, ...filters } = {}) {
-  return rarityFilter(learnRows(w, chosen, filters), { rarityOf: (o) => o.entry.system.traits.rarity, on: showRare, keep: (o) => chosen.has(o.id) || o.known !== null })
+  return rarityFilter(learnRows(w, chosen, filters), { rarityOf: (o) => rarityOf(o.entry), on: showRare, keep: (o) => chosen.has(o.id) || o.known !== null })
 }
 export const missingRanks = (c) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((r) => !casterRanks(c).includes(r))
 

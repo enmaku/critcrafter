@@ -9,6 +9,7 @@ import { money } from './gearData.js'
 import { catalog, itemInfo, CATS } from './catalog.js'
 import BulkVal from './BulkVal.vue'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
+import { moveSelection } from '../a11y/moveSelection.js'
 import { gs, addItem, coinsCp, containers, priceOf, shown, levelWhy } from './gear.js'
 import { rarityFilter } from '../rarity/rarity.js'
 import RaritySwitch from '../rarity/RaritySwitch.vue'
@@ -60,13 +61,7 @@ const short = computed(() => mode.value === 'buy' && cost.value > left())
 const BADGE = { high: ['grey-8', 'white', 'higher level'], poor: ['warning', 'black', "can't afford"] }
 const destOptions = computed(() => [{ label: 'Carried (loose)', value: null }, ...containers().map((c) => ({ label: 'In ' + shown(c), value: c.uid })), { label: 'Not carried (stash)', value: 'stash' }])
 const vs = ref(null); const search = ref(null)
-function move(d) {
-  const i = Math.max(0, Math.min(rows.value.length - 1, rows.value.findIndex((r) => r.id === staged.value) + d))
-  if (!rows.value[i]) return
-  const id = (staged.value = rows.value[i].id)
-  // Leaving a row that was listed only because it was selected shifts the rest up, so the row is found again before scrolling.
-  nextTick(() => vs.value?.scrollTo(rows.value.findIndex((r) => r.id === id)))
-}
+const move = (d) => moveSelection(d, { rows, staged, idOf: (r) => r.id, list: vs })
 function accept(keepOpen) {
   if (!cur.value || short.value) return
   if (!addItem(cur.value.id, { qty: qty.value, buy: mode.value === 'buy', into: into.value })) return

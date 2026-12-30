@@ -4,6 +4,7 @@ import { loreId, words } from './text/labels.js'
 import { PET_REFS } from './pets/index.js'
 import { deityEntries } from './deities.js'
 import { runeEntries, RUNE } from './runesmith.js'
+import { rarityOf } from './rarity.js'
 
 const books = new WeakMap()
 const VALUED = /^(deadly|fatal|fatal-aim|jousting|reload|scatter|thrown|two-hand|versatile|volley)-(?:d?\d+|[bps])$/
@@ -84,7 +85,7 @@ class Rulebook {
       const own = [`item:${slug}`, `item:slug:${slug}`, `item:type:${{ classFeature: 'feature', ancestryFeature: 'feature' }[entry.category] || entry.category}`,
         // A trait with a value ("fatal-d10", "scatter-10") also answers to its name, as in Foundry.
         ...(s.traits?.value || []).flatMap((t) => [`item:trait:${t}`, ...(VALUED.test(t) ? [`item:trait:${t.replace(VALUED, '$1')}`] : [])]), ...(s.traits?.otherTags || []).map((t) => `item:tag:${t}`), ...(s.traits?.traditions || []).map((t) => `item:tradition:${t}`),
-        `item:category:${typeof s.category === 'string' ? s.category : entry.category.toLowerCase()}`, `item:rarity:${s.traits?.rarity || 'common'}`,
+        `item:category:${typeof s.category === 'string' ? s.category : entry.category.toLowerCase()}`, `item:rarity:${rarityOf(entry)}`,
         ...(entry.category === 'equipment' ? gearOptions(entry) : []), ...(entry.category === 'spell' && Object.keys(s.damage || {}).length ? ['item:damaging'] : []), ...(entry.category === 'spell' ? castOptions(s.time?.value) : []), ...(s.ancestry?.slug ? [`item:ancestry:${s.ancestry.slug}`] : [])]
       const level = s.level?.value ?? s.level ?? 0
       this.options.set(entry, new Options(own, (t) => (t === 'item:level' || t === 'item:rank' ? level : null)))

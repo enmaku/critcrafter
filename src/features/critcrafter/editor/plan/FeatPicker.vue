@@ -6,6 +6,7 @@ import { ref, computed, nextTick, onMounted } from 'vue'
 import { state, optionsFor, setPick, clearSlot, ackSlot, problemsOf, checksOf, neededBy } from '../store/index.js'
 import { leftFor } from '../importing/imp.js'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
+import { moveSelection } from '../a11y/moveSelection.js'
 import { rarityFilter } from '../rarity/rarity.js'
 import RaritySwitch from '../rarity/RaritySwitch.vue'
 import RarityTag from '../rarity/RarityTag.vue'
@@ -62,13 +63,7 @@ const checks = computed(() => (cur.value ? checksOf(sl.value, cur.value) : []))
 const needs = computed(() => (cur.value ? neededBy(sl.value, cur.value.id) : []))
 const BADGE = { unmet: ['warning', 'black', 'prereq'], unchecked: ['grey-8', 'white', 'check'], taken: ['grey-8', 'white', 'taken'], high: ['grey-8', 'white', 'too high'], other: ['grey-8', 'white', 'other'] }
 const vs = ref(null); const search = ref(null)
-function move(d) {
-  const i = Math.max(0, Math.min(rows.value.length - 1, rows.value.findIndex((r) => r.name === staged.value) + d))
-  if (!rows.value[i]) return
-  const name = (staged.value = rows.value[i].name)
-  // Leaving a row that was listed only because it was selected shifts the rest up, so the row is found again before scrolling.
-  nextTick(() => vs.value?.scrollTo(rows.value.findIndex((r) => r.name === name)))
-}
+const move = (d) => moveSelection(d, { rows, staged, idOf: (r) => r.name, list: vs })
 // Called by the step dialog when leaving this step (Back, Forward, Accept).
 function apply() {
   if (staged.value && staged.value !== initial) setPick(sl.value, staged.value)

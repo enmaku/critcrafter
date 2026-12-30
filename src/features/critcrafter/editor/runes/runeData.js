@@ -3,6 +3,7 @@
 import { FUNDAMENTAL, REINFORCING, costOf, effectOf, isFundamental, runeHost, runeName, strikingText } from '../../engine/index.js'
 import { rules } from '../rules/rules.js'
 import { plainText } from '../store/plainText.js'
+import { rarityOf } from '../../engine/rarity.js'
 
 // The fields the screens call them by.
 export const SLOT = { pot: 'potency', str: 'striking', reinf: 'reinforcing' }
@@ -22,7 +23,7 @@ function shortText(entry) {
 function read(entry, text = '') {
   const usage = USAGE[entry.system.usage.value.replace('etched-onto-', '')]
   return {
-    id: entry.id, entry, name: runeName(entry), lvl: entry.system.level.value, price: costOf(entry), rarity: entry.system.traits.rarity || 'common',
+    id: entry.id, entry, name: runeName(entry), lvl: entry.system.level.value, price: costOf(entry), rarity: rarityOf(entry),
     ...(usage ? { usage } : {}), get fx() { return text || shortText(entry) },
   }
 }

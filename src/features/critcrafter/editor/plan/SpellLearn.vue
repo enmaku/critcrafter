@@ -6,6 +6,7 @@ import { computed, ref } from 'vue'
 import { rl, learnListing } from '../spells/spells.js'
 import RaritySwitch from '../rarity/RaritySwitch.vue'
 import RarityTag from '../rarity/RarityTag.vue'
+import { rarityOf } from '../../engine/rarity.js'
 import { view } from '../store/index.js'
 import { usePickerKeys } from '../a11y/usePickerKeys.js'
 import { vRoving } from '../a11y/roving.js'
@@ -72,7 +73,7 @@ const counts = computed(() => [['Cantrips', 'cantrips'], ['Spells', 'spells'], [
         <q-list dense role="group" :aria-label="rl(g.r)">
           <q-item v-for="c in g.items" :key="c.id" dense :clickable="!closed(c)" role="option" :aria-selected="chosen.has(c.id)" :aria-disabled="closed(c) ? 'true' : undefined" @click="toggle(c)" :class="{ 'text-grey-6': closed(c) }">
             <q-item-section avatar style="min-width:32px"><q-icon :name="chosen.has(c.id) || taken(c) ? 'check_box' : 'check_box_outline_blank'" :color="closed(c) ? 'grey-7' : chosen.has(c.id) ? 'primary' : 'grey-5'" /></q-item-section>
-            <q-item-section><q-item-label>{{ c.name }} <RarityTag :rarity="c.entry.system.traits.rarity" /></q-item-label><q-item-label caption>{{ caption(c) }}</q-item-label></q-item-section>
+            <q-item-section><q-item-label>{{ c.name }} <RarityTag :rarity="rarityOf(c.entry)" /></q-item-label><q-item-label caption>{{ caption(c) }}</q-item-label></q-item-section>
             <q-item-section side><span v-if="closed(c)" class="text-caption">{{ c.why || knownAt(c) }}</span><span v-else-if="c.rank > w.cap" class="text-caption text-warning">too high for level {{ level }}</span></q-item-section>
           </q-item>
         </q-list>

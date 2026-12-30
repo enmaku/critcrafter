@@ -3,6 +3,7 @@
 import { damageText, isSpecific, isStackable } from '../../engine/index.js'
 import { rules } from '../rules/rules.js'
 import { plainText } from '../store/plainText.js'
+import { rarityOf } from '../../engine/rarity.js'
 
 export const CATS = ['Weapons', 'Armor', 'Shields', 'Worn items', 'Held items', 'Consumables', 'Staves and wands', 'Adventuring gear']
 const COPPER = { pp: 1000, gp: 100, sp: 10, cp: 1 }
@@ -48,7 +49,7 @@ function infoOf(entry) {
   const invested = traits.includes('invested')
   const cat = id === 'equipment:runestone' ? 'Adventuring gear' : categoryOf(entry, invested)
   const info = {
-    entry, kit: type === 'kit', id, name, cat, lvl: s.level?.value || 0, price: price(s.price), bulk: s.bulk?.value || 0, traits, rarity: s.traits?.rarity || 'common', src: title,
+    entry, kit: type === 'kit', id, name, cat, lvl: s.level?.value || 0, price: price(s.price), bulk: s.bulk?.value || 0, traits, rarity: rarityOf(entry), src: title,
     get fx() { return plainText(entry) },
     usage: /^worn/.test(s.usage?.value) ? s.usage.value.replace(/^worn(?=\w)/, 'worn ').replace(/-/g, ' ') : '', invested,
     // Owner, #673: consumables and torches share a row with a quantity, everything else has a row each.

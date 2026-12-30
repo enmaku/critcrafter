@@ -13,7 +13,7 @@ const listed = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} 
  * @param {(e) => string | undefined} o.rarityOf
  * @param {boolean} o.on the picker's switch
  * @param {(e) => boolean} [o.keep] an entry already picked or staged: listed whatever its rarity
- * @returns {{ on: boolean, rows: object[], hidden: number, words: string, message: string, counts: (e) => boolean }}
+ * @returns {{ rows: object[], hidden: number, words: string, message: string, counts: (e) => boolean }}
  *   `words` names the hidden rarities, `message` is what a list says when every match is hidden ('' otherwise),
  *   `counts` says whether any entry belongs in a tab or category count.
  */
@@ -24,5 +24,5 @@ export function rarityFilter(matches, { rarityOf, on, keep = () => false }) {
   const out = new Set(matches.filter((e) => !counts(e)).map(rarityOf))
   const words = listed(ORDER.filter((r) => out.has(r)))
   const message = hidden && !rows.length ? `${hidden === 1 ? 'The only match is' : `All ${hidden.toLocaleString()} matches are`} ${words}.` : ''
-  return { on, rows, hidden, words, message, counts }
+  return { rows, hidden, words, message, counts }
 }

@@ -1,0 +1,747 @@
+{
+  "shareCopy": {
+    "success": true,
+    "version": "121",
+    "build": {
+      "characterData": {
+        "characterLevel": 2,
+        "hashMapKnownSpellsByCaster": {
+          "Archetype Wizard": [
+            "Prestidigitation",
+            "Guidance"
+          ]
+        },
+        "hashMapBonusSpellSlots": {
+          "Archetype Wizard": {
+            "0": 1,
+            "1": 1
+          },
+          "Other Spells (Staves etc)": {
+            "0": 1,
+            "1": 1
+          }
+        },
+        "hashMapBonusSpellPerDay": {
+          "Archetype Wizard": {
+            "0": true,
+            "1": true
+          },
+          "Other Spells (Staves etc)": {
+            "0": true,
+            "1": true
+          }
+        },
+        "hashMapBonusSpellPrepared": {
+          "Archetype Wizard": {
+            "0": true,
+            "1": true
+          },
+          "Other Spells (Staves etc)": {
+            "0": true,
+            "1": true
+          }
+        },
+        "hashMapPlayerSpells": {
+          "Archetype Wizard&0&0": {
+            "spellList": 0,
+            "spellName": "Prestidigitation",
+            "heighten": 0
+          },
+          "Archetype Wizard&0&1": {
+            "spellList": 0,
+            "spellName": "Eat Fire",
+            "heighten": 0
+          },
+          "Archetype WizarduserBonus0&0": {
+            "spellList": 1,
+            "spellName": "Guidance",
+            "heighten": 0
+          },
+          "Caster Arcane Sense&0&0": {
+            "spellList": 0,
+            "spellName": "Detect Magic",
+            "heighten": 0
+          },
+          "Other Spells (Staves etc)userBonus0&0": {
+            "spellList": 1,
+            "spellName": "Stabilize",
+            "heighten": 0
+          },
+          "Other Spells (Staves etc)userBonus1&0": {
+            "spellList": 1,
+            "spellName": "Heal",
+            "heighten": 0
+          }
+        },
+        "characterName": "Cy’An Copperbottom",
+        "age": "25",
+        "ancestry": "Goblin",
+        "className": "Inventor",
+        "background": "BACKGROUND_Cook",
+        "gold": 113,
+        "hashMapAncestryFreeBoostSelections": {
+          "0": 0
+        },
+        "classKeyAbility": 3,
+        "hashMapFeatSelections": {
+          "Goblin Feat 1": "GOBLIN_City Scavenger",
+          "Heritage Feat": "GOBLIN_Irongut Goblin",
+          "Inventor Feat 1": "INVENTOR_Built-In Tools",
+          "Inventor Feat 2": "INVENTOR_Reverse Engineer",
+          "Skill Feat 2": "GENERAL_Quick Repair",
+          "Free Archetype 2": "ARCHETYPE_Wizard Dedication",
+          "General Feat 3": "GENERAL_Arcane Sense",
+          "Inventor Feat 4": "INVENTOR_Gadget Specialist",
+          "Free Archetype 4": "ARCHETYPE_Basic Arcana",
+          "Basic ArcanaFree Archetype 4": "WIZARD_Cantrip Expansion",
+          "Skill Feat 4": "GENERAL_Cooperative Crafting",
+          "90755fd7-eacc-433b-92f4-c37ce2e9c61d": "GENERAL_Additional Lore"
+        },
+        "hashMapFeatExtraSelections": {
+          "90755fd7-eacc-433b-92f4-c37ce2e9c61d": "Academia"
+        },
+        "hashMapSpecialSelections": {
+          "Wizard Archetype Arcane School": {
+            "Select Arcane School": "School of Unified Magical Theory"
+          },
+          "Innovation": {
+            "Select Innovation": "Construct Innovation"
+          }
+        },
+        "hashMapAbilityBoosts": {
+          "1": [
+            3,
+            4,
+            0,
+            2
+          ],
+          "5": [],
+          "10": [],
+          "15": [],
+          "20": []
+        },
+        "hashMapSkillIncreases": {
+          "1": [],
+          "2": [],
+          "3": [
+            "Lore: Cooking"
+          ],
+          "4": [],
+          "5": [],
+          "6": [],
+          "7": [],
+          "8": [],
+          "9": [],
+          "10": [],
+          "11": [],
+          "12": [],
+          "13": [],
+          "14": []
+        },
+        "hashMapTrainedOnlySkillChoices": {
+          "standardSelection": [
+            "Thievery",
+            "Deception",
+            "Arcana",
+            "Society",
+            "Stealth"
+          ],
+          "Free Archetype 2": [
+            "Athletics"
+          ]
+        },
+        "listPlayerWeapons": [
+          {
+            "weaponName": "Dagger",
+            "attackAbilityRef": 0,
+            "listPropertyRunes": [
+              "Authorized"
+            ],
+            "potency": 1
+          },
+          {
+            "weaponName": "Dagger",
+            "attackAbilityRef": 0
+          },
+          {
+            "weaponName": "Club",
+            "attackAbilityRef": 0
+          }
+        ],
+        "playerArmor": {
+          "potency": 1,
+          "armorName": "Armored Coat",
+          "listPropertyRunes": [
+            "Slick"
+          ]
+        },
+        "playerShieldNew": {
+          "shieldName": "Caster's Targe",
+          "shieldDamage": 0,
+          "listPropertyRunes": [
+            "Reinforcing (Minor)"
+          ]
+        },
+        "listPlayerEquipment": [
+          {
+            "name": "Artisan's Toolkit"
+          },
+          {
+            "name": "Necklace of Knives"
+          },
+          {
+            "name": "Bracers of Missile Deflection"
+          }
+        ],
+        "listRituals": [
+          {
+            "spellList": 0,
+            "spellName": "RITUAL_Bonding Meal",
+            "heighten": 0,
+            "firebaseID": "edd921dd-6f68-4635-bfc6-a97e85af41a6"
+          }
+        ],
+        "cloudStorage": true,
+        "listDisabledRulebooks": [
+          "CRB",
+          "APG",
+          "GNG",
+          "TV",
+          "DA",
+          "Battlezoo Bestiary",
+          "BZA: Dragons"
+        ],
+        "hashMapCustomFeatChoices": {
+          "90755fd7-eacc-433b-92f4-c37ce2e9c61d": {}
+        },
+        "hashMapPetData": {
+          "petConstruct": {
+            "characterLevel": 2,
+            "hashMapSpecialSelections": {
+              "Initial Modification": {
+                "No ref": "Projectile Launcher"
+              }
+            },
+            "playerArmor": {},
+            "dialects": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "remastered": true,
+            "listOptInBooks": [
+              "PC2"
+            ],
+            "petType": 3,
+            "petName": "Construct",
+            "hashMapEidolonAttacks": {
+              "0": {
+                "weaponName": "Fist",
+                "attackAbilityRef": 0
+              },
+              "1": {
+                "weaponName": "Spike",
+                "attackAbilityRef": 0
+              },
+              "2": {
+                "weaponName": "Projectile Launcher",
+                "attackAbilityRef": 0
+              }
+            }
+          }
+        },
+        "listLanguages": [
+          "Common",
+          "Goblin",
+          "Orcish"
+        ],
+        "dialects": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "freeArchetype": true,
+        "otherCaster": true,
+        "booksLastChecked": 29,
+        "remastered": true,
+        "useUpdatedSpells": true,
+        "listOptInBooks": [
+          "PC2"
+        ]
+      }
+    }
+  },
+  "export": {
+    "success": true,
+    "build": {
+      "name": "Cy’An Copperbottom",
+      "class": "Inventor",
+      "dualClass": null,
+      "level": 2,
+      "xp": 0,
+      "ancestry": "Goblin",
+      "heritage": "Irongut Goblin",
+      "background": "Cook",
+      "alignment": "N",
+      "gender": "Not set",
+      "age": "25",
+      "deity": "Not set",
+      "size": 1,
+      "sizeName": "Small",
+      "keyability": "int",
+      "languages": [
+        "Common",
+        "Goblin",
+        "Orcish"
+      ],
+      "rituals": [
+        "Bonding Meal"
+      ],
+      "resistances": [],
+      "inventorMods": [
+        {
+          "ref": "Initial Modification",
+          "selection": "Projectile Launcher",
+          "level": 1
+        }
+      ],
+      "abilities": {
+        "str": 16,
+        "dex": 12,
+        "con": 14,
+        "int": 14,
+        "wis": 10,
+        "cha": 12,
+        "breakdown": {
+          "ancestryFree": [
+            "Str"
+          ],
+          "ancestryBoosts": [
+            "Dex",
+            "Cha"
+          ],
+          "ancestryFlaws": [
+            "Wis"
+          ],
+          "backgroundBoosts": [
+            "Con",
+            "Str"
+          ],
+          "classBoosts": [
+            "Int"
+          ],
+          "mapLevelledBoosts": {
+            "1": [
+              "Int",
+              "Wis",
+              "Str",
+              "Con"
+            ]
+          }
+        }
+      },
+      "attributes": {
+        "ancestryhp": 6,
+        "classhp": 8,
+        "bonushp": 0,
+        "bonushpPerLevel": 0,
+        "speed": 25,
+        "speedBonus": 0
+      },
+      "proficiencies": {
+        "classDC": 2,
+        "perception": 2,
+        "fortitude": 4,
+        "reflex": 2,
+        "will": 4,
+        "heavy": 0,
+        "medium": 2,
+        "light": 2,
+        "unarmored": 2,
+        "advanced": 0,
+        "martial": 2,
+        "simple": 2,
+        "unarmed": 2,
+        "castingArcane": 2,
+        "castingDivine": 0,
+        "castingOccult": 0,
+        "castingPrimal": 0,
+        "acrobatics": 0,
+        "arcana": 2,
+        "athletics": 2,
+        "crafting": 2,
+        "deception": 2,
+        "diplomacy": 0,
+        "intimidation": 0,
+        "medicine": 0,
+        "nature": 0,
+        "occultism": 0,
+        "performance": 0,
+        "religion": 0,
+        "society": 2,
+        "stealth": 2,
+        "survival": 2,
+        "thievery": 2,
+        "piloting": 0,
+        "computers": 0
+      },
+      "mods": {},
+      "feats": [
+        [
+          "Shield Block",
+          null,
+          "Awarded Feat",
+          1
+        ],
+        [
+          "Inventor",
+          null,
+          "Awarded Feat",
+          1
+        ],
+        [
+          "Seasoned",
+          null,
+          "Awarded Feat",
+          1
+        ],
+        [
+          "Irongut Goblin",
+          null,
+          "Heritage",
+          1,
+          "Heritage Feat",
+          "standardChoice",
+          null
+        ],
+        [
+          "Additional Lore",
+          null,
+          "General Feat",
+          1,
+          "90755fd7-eacc-433b-92f4-c37ce2e9c61d",
+          "standardChoice",
+          null
+        ],
+        [
+          "Built-In Tools",
+          null,
+          "Class Feat",
+          1,
+          "Inventor Feat 1",
+          "standardChoice",
+          null
+        ],
+        [
+          "City Scavenger",
+          null,
+          "Ancestry Feat",
+          1,
+          "Goblin Feat 1",
+          "standardChoice",
+          null
+        ],
+        [
+          "Quick Repair",
+          null,
+          "Skill Feat",
+          2,
+          "Skill Feat 2",
+          "standardChoice",
+          null
+        ],
+        [
+          "Reverse Engineer",
+          null,
+          "Class Feat",
+          2,
+          "Inventor Feat 2",
+          "standardChoice",
+          null
+        ],
+        [
+          "Wizard Dedication",
+          null,
+          "Archetype Feat",
+          2,
+          "Free Archetype 2",
+          "standardChoice",
+          null
+        ]
+      ],
+      "specials": [
+        "Overdrive",
+        "Construct Innovation",
+        "Explode",
+        "Peerless Inventor",
+        "Darkvision",
+        "School of Unified Magical Theory",
+        "Irongut Goblin"
+      ],
+      "lores": [
+        [
+          "Cooking",
+          2
+        ],
+        [
+          "Academia",
+          2
+        ]
+      ],
+      "equipmentContainers": {},
+      "equipment": [
+        [
+          "Artisan's Toolkit",
+          1,
+          "Invested"
+        ],
+        [
+          "Necklace of Knives",
+          1,
+          "Invested"
+        ],
+        [
+          "Bracers of Missile Deflection",
+          1,
+          "Invested"
+        ]
+      ],
+      "specificProficiencies": {
+        "trained": [],
+        "expert": [],
+        "master": [],
+        "legendary": []
+      },
+      "weapons": [
+        {
+          "name": "Dagger",
+          "qty": 1,
+          "prof": "simple",
+          "die": "d4",
+          "pot": 1,
+          "str": "",
+          "mat": null,
+          "display": "+1 Authorized Dagger",
+          "runes": [
+            "Authorized"
+          ],
+          "damageType": "P",
+          "attack": 8,
+          "damageBonus": 3,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        },
+        {
+          "name": "Dagger",
+          "qty": 1,
+          "prof": "simple",
+          "die": "d4",
+          "pot": 0,
+          "str": "",
+          "mat": null,
+          "display": "Dagger",
+          "runes": [],
+          "damageType": "P",
+          "attack": 7,
+          "damageBonus": 3,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        },
+        {
+          "name": "Club",
+          "qty": 1,
+          "prof": "simple",
+          "die": "d6",
+          "pot": 0,
+          "str": "",
+          "mat": null,
+          "display": "Club",
+          "runes": [],
+          "damageType": "B",
+          "attack": 7,
+          "damageBonus": 3,
+          "extraDamage": [],
+          "increasedDice": false,
+          "isInventor": false,
+          "grade": ""
+        }
+      ],
+      "money": {
+        "cp": 0,
+        "sp": 0,
+        "gp": 103,
+        "pp": 0
+      },
+      "armor": [
+        {
+          "name": "Armored Coat",
+          "qty": 1,
+          "prof": "light",
+          "pot": 1,
+          "res": "",
+          "mat": null,
+          "display": "+1 Slick Armored Coat",
+          "worn": true,
+          "runes": [
+            "Slick"
+          ],
+          "grade": ""
+        },
+        {
+          "name": "Caster's Targe",
+          "qty": 1,
+          "prof": "shield",
+          "pot": 0,
+          "res": "",
+          "mat": null,
+          "display": "",
+          "worn": true,
+          "runes": [
+            "Reinforcing (Minor)"
+          ],
+          "grade": ""
+        }
+      ],
+      "spellCasters": [
+        {
+          "name": "Archetype Wizard",
+          "magicTradition": "arcane",
+          "spellcastingType": "prepared",
+          "ability": "int",
+          "proficiency": 2,
+          "focusPoints": 0,
+          "innate": false,
+          "perDay": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "spells": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Prestidigitation",
+                "Guidance"
+              ]
+            }
+          ],
+          "prepared": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Prestidigitation",
+                "Eat Fire",
+                "Guidance"
+              ]
+            }
+          ],
+          "blendedSpells": []
+        },
+        {
+          "name": "Other Spells (Staves etc)",
+          "magicTradition": "arcane",
+          "spellcastingType": "prepared",
+          "ability": "cha",
+          "proficiency": 2,
+          "focusPoints": 0,
+          "innate": false,
+          "perDay": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "spells": [
+            {
+              "spellLevel": 0,
+              "list": [
+                "Stabilize"
+              ]
+            },
+            {
+              "spellLevel": 1,
+              "list": [
+                "Heal"
+              ]
+            },
+            {
+              "spellLevel": 2,
+              "list": []
+            },
+            {
+              "spellLevel": 3,
+              "list": []
+            },
+            {
+              "spellLevel": 4,
+              "list": []
+            },
+            {
+              "spellLevel": 5,
+              "list": []
+            },
+            {
+              "spellLevel": 6,
+              "list": []
+            },
+            {
+              "spellLevel": 7,
+              "list": []
+            },
+            {
+              "spellLevel": 8,
+              "list": []
+            },
+            {
+              "spellLevel": 9,
+              "list": []
+            },
+            {
+              "spellLevel": 10,
+              "list": []
+            }
+          ],
+          "prepared": [],
+          "blendedSpells": []
+        }
+      ],
+      "focusPoints": 0,
+      "focus": {},
+      "formula": [],
+      "acTotal": {
+        "acProfBonus": 4,
+        "acAbilityBonus": 1,
+        "acItemBonus": 3,
+        "acTotal": 18,
+        "shieldBonus": "1"
+      },
+      "pets": [],
+      "familiars": []
+    }
+  }
+}

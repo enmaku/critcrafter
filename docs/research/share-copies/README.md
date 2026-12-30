@@ -4,7 +4,7 @@ Evidence for [the table parity map](https://github.com/enmaku/critcrafter/issues
 
 Each file holds `shareCopy` (Pathbuilder's saved character, what was clicked) and `export` (`json.php`, what Pathbuilder computed). Taraan's export was fetched again a day after the Share Copy (see below). Removed: `webID`, portrait filename, character notes. Share and export ids are not recorded.
 
-Captured: Yggostrus, Lithrei (2026-12-28), Taraan (2026-12-29). Outstanding: Cy'An, Solanum.
+Captured: Yggostrus, Lithrei (2026-12-28), Taraan, Cy'An, Solanum (2026-12-29). **Solanum's export is out of date** (level 1; see below).
 
 ## Yggostrus
 
@@ -56,3 +56,30 @@ Changed from the earlier fetch: Cleric spells (now Shield, Daze and Admonishing 
 | Planned levels | Feats, boosts and skill increases chosen up to level 5, above the current level 2 |
 | Leftovers | Entries from abandoned choices remain (a psychic cantrip, a Collegiate Attendant cantrip), so not every field is live |
 | Smuggler's Sack | No item is inside it |
+
+## Cy'An
+
+Export and Share Copy agree on level, spells and gear. Gold differs (103 in the export, 113 saved), so one of the two is slightly older.
+
+| Gap | Share Copy |
+| --- | --- |
+| Third Wizard cantrip | Guidance, in a bonus slot |
+| Other bonus spells | Stabilize and Heal, under Other Spells |
+| Additional Lore | Custom slot: Academia |
+| Trained skill picks | Thievery, Deception, Arcana, Society, Stealth; Athletics from the Free Archetype slot |
+| Dagger | +1 with the Authorized rune |
+| Construct companion | Projectile Launcher modification |
+| Rituals | Bonding Meal, in the export too |
+| Second class | None |
+| Planned levels | Picks up to level 4 |
+
+## Solanum
+
+**The export is level 1 and the saved character is level 2.** It lacks the level 2 feats, among other things. Do not use `solanum.json`'s `export` as a fixture.
+
+| Gap | Share Copy |
+| --- | --- |
+| Bonus Magus cantrip | Time Sense |
+| Other bonus spells | Live Wire and Thunderstrike, under Other Spells; neither is in the export |
+| Play state | `heroPoints: 0`, `damageTaken: 9` |
+| Second class, Free Archetype | Neither is on |

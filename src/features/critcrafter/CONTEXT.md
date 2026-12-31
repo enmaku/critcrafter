@@ -64,6 +64,12 @@ Planned for the **Desktop editor** ([table parity map](https://github.com/enmaku
 
 _Avoid_: **Custom modifier** (that adds a number to a stat); "awarded feat" for the whole idea (Pathbuilder's term, which also covers feats the rules grant).
 
+### Dual Class
+
+Planned for the **Desktop editor** ([table parity map](https://github.com/enmaku/critcrafter/issues/5)): the legacy variant rule, switched on per character, under which a character has two different classes from level 1. The two are equals, and their order only matters for display and export. Turning it off leaves the second class and its picks as **Dormant picks**.
+
+_Avoid_: "Multiclass" (that is taking another class's archetype); calling either class the main or primary one.
+
 ### Dormant pick
 
 A pick kept on an **Editor character** while the variant rule that gave its slot is off (a Free Archetype feat, say), along with whatever it grants. Not counted, and used again when the rule is turned back on. Runes beyond an item's slots are dormant in the same sense.

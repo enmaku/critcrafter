@@ -58,11 +58,11 @@ A number the user adds to one stat of an **Editor character** (a weapon's attack
 
 _Avoid_: "Override" (it adds to the computed number, never replaces it); "buff" (Pathbuilder's term).
 
-### GM award
+### Custom entry
 
-Planned for the **Desktop editor** ([table parity map](https://github.com/enmaku/critcrafter/issues/5)): something the GM hands a character beyond what the rules give, with a note saying why. It can grant an extra cantrip or spell, a feat, a trained skill or Lore, or a language, and is filled by a real choice from the rules content.
+Planned for the **Desktop editor** ([table parity map](https://github.com/enmaku/critcrafter/issues/5)): something a player adds to a character beyond what the rules give, with an optional note. It is either a published option outside the rules' slots (an extra cantrip or spell, a feat, a trained skill or Lore, a language), filled by a real choice from the rules content, or just a title and description that changes no number. It records no GM approval.
 
-_Avoid_: **Custom modifier** (that adds a number to a stat); "awarded feat" for the whole idea (Pathbuilder's term, which also covers feats the rules grant).
+_Avoid_: "GM award" or "GM reward"; **Custom modifier** (that adds a number to a stat); using it for homebrew with its own numbers (that is user-defined content, see **Content boundary**) or for a **Ritual**; "awarded feat" for the whole idea (Pathbuilder's term, which also covers feats the rules grant).
 
 ### Dual Class
 
@@ -99,6 +99,10 @@ _Avoid_: `?c=`; assuming it opens the **Character viewer**.
 In the **Desktop editor**: each picker's own switch that reveals uncommon, rare and unique entries. Without it the picker offers only common ones; it is off every time the picker opens. Rarity is shown, never policed: the editor records no GM approval and raises no warning over a non-common pick.
 
 _Avoid_: One setting for the whole character or app; calling a non-common entry "ineligible".
+
+### Ritual
+
+Planned for the **Desktop editor**: a published ritual a character has, listed by name with its rules text on the Spells tab. It uses no slots and changes no numbers. A player picks one like any other published option; it is not a **Custom entry**.
 
 ### Unsupported entry
 
